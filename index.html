@@ -542,6 +542,42 @@ a.u:hover { color: var(--green); }
 .ft .bottom > :nth-child(1) { grid-column: 1 / span 2; } .ft .bottom > :nth-child(2) { grid-column: 3 / span 4; } .ft .bottom > :nth-child(3) { grid-column: 7 / -1; }
 @media (max-width: 800px) { .ft .bottom > :nth-child(1) { grid-column: 1 / span 3; } .ft .bottom > :nth-child(2) { grid-column: 4 / span 3; } .ft .bottom > :nth-child(3) { grid-column: 1 / -1; } }
 
+/* premium web stranice: scroll sektor */
+.pm { position: relative; height: 320vh; background: var(--black); color: var(--white); }
+.pm-st { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1600px; }
+.pm-glow { position: absolute; inset: -20%; background: radial-gradient(40% 40% at 68% 55%, rgba(63,175,127,.55), rgba(15,59,46,.25) 45%, transparent 70%); transform: scale(var(--g, .6)); opacity: var(--go, .4); will-change: transform, opacity; }
+.pm-copy { position: absolute; left: var(--gx); top: 50%; transform: translateY(-50%); width: min(46vw, 640px); z-index: 3; }
+.pm-copy .lbl { color: var(--green); }
+.pm-copy p.lbl { opacity: 1; margin: 0; }
+.pm-copy h2 { margin: 18px 0 22px; font: 700 clamp(42px, 5.4vw, 92px)/.92 var(--mark); letter-spacing: -.035em; }
+.pm-copy h2 span { display: block; opacity: var(--o, .12); transform: translateY(calc((1 - var(--o, .12)) * 24px)); transition: opacity .2s linear; }
+.pm-copy h2 span:last-child { color: #8fe3bd; }
+.pm-copy p { margin: 0 0 26px; max-width: 40ch; color: #cfd8d4; opacity: var(--po, 0); }
+.pm-copy .pm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; opacity: var(--po, 0); }
+.pm-btn { display: inline-flex; padding: 15px 24px; border-radius: 999px; background: var(--white); color: var(--black); font: 500 14px/1 var(--tech); text-transform: uppercase; letter-spacing: .08em; transition: background .3s, transform .3s; }
+.pm-btn:hover { background: #8fe3bd; color: var(--black); transform: translateY(-2px); }
+.pm-stack { position: absolute; left: 70%; top: 52%; width: min(44vw, 640px); aspect-ratio: 16 / 10; transform-style: preserve-3d; will-change: transform; }
+.pm-pl { position: absolute; inset: 0; border-radius: 12px; will-change: transform; }
+.pm-pl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pm-sky { overflow: hidden; background: linear-gradient(180deg, #0f2333 0%, #2c4660 34%, #c9825a 72%, #f2c28b 100%); box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.pm-sky i { position: absolute; left: 58%; top: 52%; width: 15%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6df 0 45%, rgba(255,214,150,.6) 55%, transparent 72%); }
+.pm-txt { display: grid; place-items: center; font: 700 clamp(26px, 4.6vw, 70px)/1 var(--mark); letter-spacing: -.03em; color: #fff; }
+.pm-tag { position: absolute; right: -8px; bottom: -24px; font: 400 11px/1 var(--tech); letter-spacing: .1em; text-transform: uppercase; color: #8fe3bd; opacity: var(--to, 0); white-space: nowrap; }
+@media (max-width: 800px) {
+  .pm { height: 300vh; }
+  .pm-copy { top: auto; bottom: 7svh; transform: none; width: auto; right: var(--gy); }
+  .pm-copy h2 { font-size: clamp(38px, 11vw, 60px); margin: 12px 0 16px; }
+  .pm-copy p { font-size: 16px; margin-bottom: 18px; }
+  .pm-stack { left: 50%; top: 30%; width: 78vw; }
+  .pm-glow { background: radial-gradient(50% 35% at 50% 30%, rgba(63,175,127,.55), rgba(15,59,46,.25) 45%, transparent 70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm { height: auto; }
+  .pm-st { position: relative; }
+  .pm-copy h2 span { opacity: 1; transform: none; }
+  .pm-copy p, .pm-copy .pm-row { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pre { display: none; }
   .hero .bg img.on { animation: none; transform: none; }
@@ -628,6 +664,25 @@ a.u:hover { color: var(--green); }
     </div>
   </section>
 
+  <section class="pm" id="premium" aria-label="Premium web stranice">
+    <div class="pm-st">
+      <div class="pm-glow" aria-hidden="true"></div>
+      <div class="pm-stack" aria-hidden="true">
+        <div class="pm-pl pm-sky"><i></i></div>
+        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 64 C14 58 22 52 34 56 S56 50 70 58 S96 54 108 60 S136 52 160 60 V100 H0Z" fill="#3a5670" opacity=".85"/></svg><span class="pm-tag">Pozadina</span></div>
+        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 70 H160 V100 H0Z" fill="#1b3446"/><path d="M84 72 h28 M88 76 h20 M92 80 h12" stroke="#ffd9a3" stroke-width=".8" opacity=".7"/><path d="M0 74 C20 64 34 62 52 70 S74 78 80 100 H0Z" fill="#132634"/></svg><span class="pm-tag">Subjekt</span></div>
+        <div class="pm-pl pm-txt">Maestral<span class="pm-tag">Tipografija</span></div>
+        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 0 C10 18 6 40 14 56 C18 66 10 82 0 100Z" fill="#06100c"/><path d="M160 10 C146 30 154 50 146 70 C142 82 150 92 160 100Z" fill="#06100c"/></svg><span class="pm-tag">Prednji plan</span></div>
+      </div>
+      <div class="pm-copy">
+        <p class="lbl">Novo · Premium web stranice</p>
+        <h2><span>Web koji se</span><span>ne lista.</span><span>Doživljava se.</span></h2>
+        <p>Slojevi, dubina i pokret koji prati skrolanje. Upravo to vidiš na ovom dijelu stranice, samo što cijela stranica može biti ovakva.</p>
+        <div class="pm-row"><a class="pm-btn" href="/premium-web-stranice/" data-ti="Pogledaj premium stranice" data-vi="Pogledajte premium stranice">Pogledaj premium stranice</a><span class="lbl dim">od 2.490 €</span></div>
+      </div>
+    </div>
+  </section>
+
   <div class="dark" id="paket">
     <section class="paket grid">
       <p class="lbl c1" data-scramble>TMBingo paketi</p>
@@ -676,6 +731,7 @@ a.u:hover { color: var(--green); }
       <h2 class="large" data-ti="Ne treba ti paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidiš u Figmi." data-vi="Ne treba Vam paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidite u Figmi.">Ne treba ti paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidiš u Figmi.</h2>
       <div class="cards full">
           <a class="card xc" href="/usluga/?u=landing"><span class="lbl">Landing page <em>Novo</em></span><b class="amt">od 299 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 299 € (25. 11. 2026.)</small><span class="sub">Web stranica na jednoj stranici: ponuda, galerija, recenzije i kontakt. Dizajn prvo u Figmi.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 7 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
+          <a class="card xc" href="/premium-web-stranice/"><span class="lbl">Premium web stranica <em>Novo</em></span><b class="amt">od 2.490 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 2.490 € (28. 11. 2026.)</small><span class="sub">Kinematografska stranica sa slojevima, dubinom i animacijama na skrolanje. Za brendove koji prodaju dojam.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 3 do 4 tjedna</span><span class="go lbl" data-ti="Pogledaj kako izgleda →" data-vi="Pogledajte kako izgleda →">Pogledaj kako izgleda →</span></a>
           <a class="card xc" href="/usluga/?u=logo"><span class="lbl">Logo</span><b class="amt">290 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena 290 € (5. 11. 2026.)</small><span class="sub">Znak i logotip u dvije-tri varijante, s revizijama dok ne sjedne.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 7 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
           <a class="card xc" href="/usluga/?u=identitet"><span class="lbl">Vizualni identitet</span><b class="amt">690 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena 690 € (5. 11. 2026.)</small><span class="sub">Logo, boje, fontovi, pravila korištenja i predlošci za mreže.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 14 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
           <a class="card xc" href="/usluga/?u=tiskovina"><span class="lbl">Tiskovina</span><b class="amt">od 90 €</b><small class="lbl dim">po dizajnu</small><small class="lbl dim bz">Bazna cijena od 90 € (5. 11. 2026.)</small><span class="sub">Vizitka, letak, jelovnik ili plakat, pripremljeno za tisak.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 3 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
@@ -739,7 +795,7 @@ a.u:hover { color: var(--green); }
   <section class="faq grid" id="pitanja">
     <p class="lbl" data-scramble>Česta pitanja</p>
     <div class="qs">
-      <details><summary><span class="lbl">08</span>Koliko košta izrada web stranice u Zadru?</summary><p>Landing page (web na jednoj stranici) od 299 € i gotov je za 7 dana. Web s podstranicama je 1.490 € za 14 dana, web trgovina od 2.490 €. Web, hosting, održavanje i dizajn zajedno su u TMBingo paketu za 399 € mjesečno, bez obveze trajanja. Više na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
+      <details><summary><span class="lbl">08</span>Koliko košta izrada web stranice u Zadru?</summary><p>Landing page (web na jednoj stranici) od 299 € i gotov je za 7 dana. Web s podstranicama je 1.490 € za 14 dana, web trgovina od 2.490 €, a premium stranica sa scroll animacijama od 2.490 €. Web, hosting, održavanje i dizajn zajedno su u TMBingo paketu za 399 € mjesečno, bez obveze trajanja. Više na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
       <details><summary><span class="lbl">01</span>Razgovaram li s čovjekom ili s AI-jem?</summary><p>Upite, ponude i dogovor vodi Bingo, naš AI asistent. Uvijek se predstavi kao AI asistent, a mi ga od milja zovemo AE asistent, jer je AE u Dalmaciji odgovor na sve. Dizajn i izradu radi Tonći osobno.</p></details>
       <details><summary><span class="lbl">07</span>Imate li cjenik s baznim cijenama?</summary><p>Da. Sve cijene, bazne cijene i rokovi su na stranici <a href="/cjenik/">Cjenik</a>, a isti cjenik je i u CSV datoteci. Ako ga trebaš i za svoj web, CSV cjenik i baznu cijenu postavljamo za 94 € u 2 radna dana.</p></details>
       <details><summary><span class="lbl">02</span>Zašto je tako povoljno?</summary><p>Administraciju, tekstove i komunikaciju radi AI, pa Tonći svaki dan dizajnira umjesto da piše mailove. Ušteda ide <span data-ti="tebi" data-vi="Vama">tebi</span>.</p></details>
@@ -925,6 +981,36 @@ var MJESEC = 'studeni 2026';
     var fallback = function () { var r = document.createRange(); r.selectNodeContents(txt); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     try { navigator.clipboard.writeText(txt.textContent).then(done, fallback); } catch (err) { fallback(); }
   });
+})();
+</script>
+<script>
+(function () {
+  var pm = document.getElementById('premium'); if (!pm) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st = pm.querySelector('.pm-st'), stack = pm.querySelector('.pm-stack'), pls = pm.querySelectorAll('.pm-pl'), spans = pm.querySelectorAll('.pm-copy h2 span'), glow = pm.querySelector('.pm-glow');
+  var c = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sg = function (p, a, b) { return c((p - a) / (b - a)); }, e = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var last = -1;
+  function tick() {
+    var r = pm.getBoundingClientRect(), span = pm.offsetHeight - innerHeight;
+    if (r.bottom > 0 && r.top < innerHeight) {
+      var p = c(-r.top / span);
+      if (p !== last) {
+        last = p;
+        var mob = innerWidth <= 800, ex = e(sg(p, .12, .55)), tilt = e(sg(p, .05, .45));
+        stack.style.transform = 'translate(-50%,-50%) rotateX(' + (tilt * 55) + 'deg) rotateZ(' + (tilt * (-22 + 30 * p)) + 'deg) scale(' + (1 - tilt * .15) + ')';
+        for (var i = 0; i < pls.length; i++) {
+          pls[i].style.transform = 'translate3d(0,0,' + ((i - 2) * (mob ? 55 : 90) * ex) + 'px)';
+          if (i) { pls[i].style.boxShadow = 'inset 0 0 0 1px rgba(143,227,189,' + (ex * .45).toFixed(3) + ')'; pls[i].style.background = i === 3 ? 'rgba(143,227,189,' + (ex * .05).toFixed(3) + ')' : ''; }
+          pls[i].style.setProperty('--to', sg(p, .45 + i * .05, .5 + i * .05).toFixed(3));
+        }
+        for (var j = 0; j < spans.length; j++) spans[j].style.setProperty('--o', (.12 + .88 * sg(p, .1 + j * .14, .22 + j * .14)).toFixed(3));
+        pm.style.setProperty('--po', sg(p, .55, .7).toFixed(3));
+        glow.style.setProperty('--g', (.6 + .6 * p).toFixed(3)); glow.style.setProperty('--go', (.35 + .5 * sg(p, 0, .6)).toFixed(3));
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

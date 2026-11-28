@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Premium web stranice sa scroll animacijama · TMBingo</title>
+<meta name="description" content="Premium web stranice koje se doživljavaju: slojeviti hero s dubinom, animacije na skrolanje i scene koje pričaju priču brenda. Dizajn prvo u Figmi, od 2.490 €.">
+<meta name="theme-color" content="#050807">
+<link rel="canonical" href="https://tmbingo.com/premium-web-stranice/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="TMBingo">
+<meta property="og:url" content="https://tmbingo.com/premium-web-stranice/">
+<meta property="og:title" content="Premium web stranice sa scroll animacijama · TMBingo">
+<meta property="og:description" content="Web koji se ne lista, nego doživljava. Slojevi, dubina i pokret na skrolanje, za brendove koji ne žele izgledati kao predložak.">
+<meta property="og:image" content="https://tmbingo.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   { "@type": "ListItem", "position": 1, "name": "TMBingo", "item": "https://tmbingo.com/" },
+   { "@type": "ListItem", "position": 2, "name": "Usluge", "item": "https://tmbingo.com/usluge/" },
+   { "@type": "ListItem", "position": 3, "name": "Premium web stranice", "item": "https://tmbingo.com/premium-web-stranice/" }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://tmbingo.com/premium-web-stranice/#usluga",
+  "name": "Premium web stranice sa scroll animacijama",
+  "serviceType": "Izrada web stranica",
+  "description": "Premium web stranice sa slojevitim herojem, animacijama na skrolanje i scenama po mjeri brenda. Dizajn prvo u Figmi, stranica radi brzo i na mobitelu.",
+  "url": "https://tmbingo.com/premium-web-stranice/",
+  "provider": { "@id": "https://tmbingo.com/#posao" },
+  "areaServed": [ { "@type": "City", "name": "Zadar" }, { "@type": "Country", "name": "Hrvatska" } ],
+  "offers": [
+   { "@type": "Offer", "name": "Premium web stranica", "price": "2490", "priceCurrency": "EUR", "url": "https://tmbingo.com/usluga/?u=premium" }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   { "@type": "Question", "name": "Hoće li stranica s animacijama biti spora?", "acceptedAnswer": { "@type": "Answer", "text": "Ne bi smjela. Slike i video pripremamo za web, animacije koriste samo ono što preglednik crta brzo, a sav tekst je pravi tekst, ne slika. Prije objave stranicu mjerimo na mobitelu." } },
+   { "@type": "Question", "name": "Radi li sve to na mobitelu?", "acceptedAnswer": { "@type": "Answer", "text": "Da. Za mobitel radimo posebne kadrove i prilagođene pokrete, a ne smanjenu verziju računala. Tko u postavkama ima isključene animacije, dobije mirnu verziju iste stranice." } },
+   { "@type": "Question", "name": "Koliko košta premium web stranica?", "acceptedAnswer": { "@type": "Answer", "text": "Od 2.490 € jednokratno. Točan iznos ovisi o broju scena i o tome radimo li 3D, video ili obradu tvojih fotografija. Ponudu s cijenom i rokom dobiješ e-mailom." } },
+   { "@type": "Question", "name": "Treba li mi ovo ili je dovoljan običan web?", "acceptedAnswer": { "@type": "Answer", "text": "Ako ti web služi za broj telefona i radno vrijeme, dovoljan je landing page od 299 €. Premium stranica ima smisla kad brend prodaje dojam: hotel, vinarija, nekretnine, restoran, moda ili novi proizvod." } }
+  ]
+ }
+]
+</script>
+<style>
+:root {
+  --bg: #050807; --bg2: #0b120f; --ink: #f2f5f3; --soft: #9aa7a1; --line: rgba(242,245,243,.14);
+  --green: #3faf7f; --green2: #8fe3bd;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --tech: "Chakra Petch", ui-monospace, monospace;
+  --mark: "Syne", "Avenir Next", system-ui, sans-serif;
+  --vh: 100svh;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 400 17px/1.6 var(--body); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lbl { font: 400 13px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .1em; }
+.soft { color: var(--soft); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font: 500 14px/1 var(--tech); text-transform: uppercase; letter-spacing: .08em; transition: transform .3s, background .3s; }
+.btn:hover { background: var(--green2); transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); background: transparent; }
+
+/* navigacija */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 18px max(16px, 3vw); pointer-events: none; mix-blend-mode: difference; }
+.nav > * { pointer-events: auto; }
+.nav a { text-decoration: none; }
+.nav .by { color: var(--soft); margin-left: 8px; }
+.nav .go { padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+
+/* scene */
+.scene { position: relative; }
+.stick { position: sticky; top: 0; height: var(--vh); overflow: hidden; }
+
+/* 1. hero sa slojevima */
+.hero { height: 240vh; }
+.hero canvas { position: absolute; display: block; }
+#bg { inset: 0; width: 100%; height: 100%; }
+.h-word { position: absolute; left: 50%; top: 44%; margin: 0; font: 700 clamp(90px, 22vw, 380px)/.8 var(--mark); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(242,245,243,.28); white-space: nowrap; transform: translate(-50%, -50%); will-change: transform; user-select: none; }
+#orb { width: min(80vw, 96svh); height: min(80vw, 96svh); left: 50%; top: 44%; margin: calc(min(80vw, 96svh) / -2) 0 0 calc(min(80vw, 96svh) / -2); will-change: transform; }
+.motes { position: absolute; inset: 0; pointer-events: none; }
+.motes i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(143,227,189,.35) 40%, transparent 70%); filter: blur(1px); will-change: transform; }
+.h-copy { position: absolute; left: max(16px, 5vw); right: max(16px, 5vw); bottom: max(28px, 7svh); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 40px; align-items: end; will-change: transform, opacity; }
+.h-copy h1 { margin: 0; font: 700 clamp(40px, 6.4vw, 104px)/.95 var(--mark); letter-spacing: -.03em; text-wrap: balance; }
+.h-copy h1 em { font-style: normal; color: var(--green2); }
+.h-copy .side p { margin: 0 0 22px; color: #cfd8d4; max-width: 42ch; }
+.h-copy .side .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.h-copy .price { margin-left: 6px; }
+.scrim-b { position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgba(5,8,7,.85), rgba(5,8,7,0)); pointer-events: none; }
+
+/* 2. kinetička rečenica */
+.kin { height: 260vh; background: var(--bg); }
+.kin .stick { display: grid; place-items: center; padding: 0 max(16px, 6vw); }
+.kin p[data-split] { margin: 0; max-width: 18ch; font: 700 clamp(36px, 6.2vw, 96px)/1.02 var(--mark); letter-spacing: -.025em; text-align: left; justify-self: start; }
+.kin .w { display: inline-block; color: rgba(242,245,243,.12); transition: color .25s; }
+.kin .w.on { color: var(--ink); }
+.kin .w.g.on { color: var(--green2); }
+.kin .note { margin: 0; position: absolute; right: max(16px, 6vw); bottom: 8svh; max-width: 30ch; text-align: right; }
+
+/* 3. slojevi (vrhunac) */
+.lay { height: 460vh; background: radial-gradient(120% 80% at 50% 40%, #0d1a15, var(--bg) 70%); }
+.lay .stick { perspective: 1800px; }
+.lay-head { position: absolute; left: max(16px, 5vw); top: 12svh; z-index: 5; max-width: 30ch; }
+.lay-head h2 { margin: 0 0 10px; font: 700 clamp(30px, 4vw, 60px)/1 var(--mark); letter-spacing: -.02em; }
+.lay-head p { margin: 0; color: var(--soft); }
+.stack { position: absolute; left: 50%; top: 54%; width: min(78vw, 980px); aspect-ratio: 16 / 10; transform-style: preserve-3d; will-change: transform; }
+.pl { position: absolute; inset: 0; border-radius: 14px; transform-style: preserve-3d; will-change: transform; }
+.pl .tag { position: absolute; left: calc(100% + 18px); top: 50%; white-space: nowrap; opacity: 0; transform: translateY(-50%); color: var(--green2); display: flex; align-items: center; gap: 10px; }
+.pl .tag::before { content: ""; width: 34px; height: 1px; background: var(--green2); }
+.pl.sky { overflow: hidden; background: linear-gradient(180deg, #0f2333 0%, #2c4660 34%, #c9825a 72%, #f2c28b 100%); box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+.pl.sky .sun { position: absolute; left: 58%; top: 52%; width: 15%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6df 0 45%, rgba(255,214,150,.6) 55%, transparent 72%); }
+.pl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl.copy { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; }
+.pl.copy b { font: 700 clamp(30px, 7vw, 104px)/.9 var(--mark); letter-spacing: -.03em; text-shadow: 0 6px 30px rgba(0,0,0,.25); }
+.pl.copy span { margin-top: 10px; }
+.pl.ui .bar { position: absolute; left: 4%; right: 4%; top: 5%; display: flex; justify-content: space-between; color: #fff; }
+.pl.ui .cta { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: #fff; color: #10202b; font: 500 12px/1 var(--tech); letter-spacing: .1em; text-transform: uppercase; }
+.lay-end { position: absolute; left: 0; right: 0; bottom: 8svh; text-align: center; opacity: 0; padding: 0 16px; }
+.lay-end p { margin: 0 auto; max-width: 34ch; font: 700 clamp(22px, 2.6vw, 38px)/1.15 var(--mark); }
+
+/* 4. horizontalni pomak */
+.pan { height: 380vh; background: var(--bg); }
+.pan .stick { display: flex; flex-direction: column; justify-content: center; }
+.pan-head { padding: 0 max(16px, 5vw); margin-bottom: 4svh; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.pan-head h2 { margin: 0; font: 700 clamp(30px, 4.4vw, 68px)/1 var(--mark); letter-spacing: -.02em; }
+.track { display: flex; gap: 2.4vw; padding-left: max(16px, 5vw); will-change: transform; }
+.world { position: relative; flex: 0 0 auto; width: min(62vw, 92svh); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; isolation: isolate; }
+.world .art { position: absolute; inset: -8%; will-change: transform; }
+.world .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; background: linear-gradient(to top, rgba(0,0,0,.72), transparent); }
+.world h3 { margin: 4px 0 4px; font: 700 clamp(22px, 2.4vw, 36px)/1 var(--mark); }
+.world p { margin: 0; color: #dfe6e2; max-width: 40ch; font-size: 15px; }
+.w-hotel .art { background: radial-gradient(40% 30% at 62% 58%, #ffe2b0, transparent 70%), linear-gradient(180deg, #0e2a3a 0%, #3d6a80 45%, #e7a873 75%, #1a3442 76%, #0b1a22 100%); }
+.w-hotel .art::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 30%; background: repeating-linear-gradient(180deg, rgba(255,226,176,.25) 0 2px, transparent 2px 9px); mask: radial-gradient(30% 60% at 62% 0%, #000, transparent); }
+.w-vino .art { background: radial-gradient(50% 50% at 50% 55%, #7a1430, #2a0712 60%, #120306); }
+.w-vino .art::before { content: ""; position: absolute; left: 40%; top: 22%; width: 20%; height: 42%; border-radius: 0 0 50% 50% / 0 0 60% 60%; background: linear-gradient(180deg, rgba(255,255,255,.12) 0 calc(100% - var(--fill, 40%)), #8c1838 calc(100% - var(--fill, 40%))); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 30px 60px rgba(0,0,0,.5); }
+.w-vino .art::after { content: ""; position: absolute; left: 49.4%; top: 64%; width: 1.2%; height: 16%; background: rgba(255,255,255,.4); box-shadow: -30px 120px 0 30px transparent; }
+.w-dom .art { background: linear-gradient(120deg, #0d1626, #1d2b44 50%, #c9a35f 50.2%, #e9d4a4 64%, #1d2b44 64.2%); }
+.w-dom .art::before { content: ""; position: absolute; inset: 22% 26%; border: 2px solid rgba(233,212,164,.7); transform: perspective(500px) rotateY(-24deg); }
+.w-dom .art::after { content: ""; position: absolute; inset: 30% 36%; border: 2px solid rgba(233,212,164,.45); transform: perspective(500px) rotateY(-24deg); }
+.w-jelo .art { background: radial-gradient(circle at 50% 52%, #f4efe4 0 18%, #d8cfbe 18.4% 26%, transparent 26.4%), radial-gradient(circle at 50% 52%, #2c2018 0 100%); }
+.w-jelo .art::before { content: ""; position: absolute; left: 41%; top: 43%; width: 18%; aspect-ratio: 1; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 40% 40%, #ff8a4c, #c43d1b 60%, #6e1a08); box-shadow: 0 0 0 10px rgba(110,160,70,.55), 0 16px 30px rgba(0,0,0,.4); transform: translateY(var(--drop, 0px)); }
+.w-svj .art { background: conic-gradient(from 200deg at 50% 60%, #050807, #0f3b2e, #3faf7f, #8fe3bd, #0f3b2e, #050807); filter: saturate(1.1); }
+
+/* 5. otkrivanje: predložak i iskustvo */
+.rev { height: 230vh; background: var(--bg); }
+.rev .stick { display: grid; place-items: center; }
+.frame { position: relative; width: min(86vw, 1100px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.frame > div { position: absolute; inset: 0; }
+.tpl { background: #e9e9e9; color: #555; font-family: Arial, sans-serif; display: grid; grid-template-rows: auto 1fr; }
+.tpl .tb { display: flex; justify-content: space-between; padding: 3% 4%; font-size: clamp(10px, 1.2vw, 15px); }
+.tpl .tc { display: grid; place-items: center; text-align: center; padding: 0 8%; }
+.tpl .tc b { display: block; font-size: clamp(18px, 3vw, 40px); color: #333; }
+.tpl .tc i { display: inline-block; margin-top: 14px; padding: 8px 16px; background: #4a7bd0; color: #fff; font-style: normal; font-size: clamp(10px, 1.1vw, 14px); }
+.tpl .ph { width: 40%; aspect-ratio: 16/7; margin: 16px auto 0; background: repeating-linear-gradient(45deg, #d5d5d5 0 10px, #cfcfcf 10px 20px); }
+.pre { clip-path: inset(0 0 0 var(--cut, 100%)); background: radial-gradient(60% 70% at 70% 40%, #1d5a44, #07110d 70%); color: var(--ink); }
+.pre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pre .pc { position: absolute; left: 6%; bottom: 10%; max-width: 70%; }
+.pre .pc b { display: block; font: 700 clamp(22px, 4.2vw, 64px)/.95 var(--mark); letter-spacing: -.03em; }
+.pre .pc span { display: inline-block; margin-top: 14px; }
+.pre .orbmini { position: absolute; right: 9%; top: 16%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 4%, #bff3da 10%, #3faf7f 36%, #0b2b20 70%); box-shadow: 0 40px 80px rgba(0,0,0,.5), inset -20px -30px 60px rgba(0,0,0,.45); transform: translateY(var(--float, 0px)); }
+.seam { position: absolute; top: 0; bottom: 0; left: var(--cut, 100%); width: 2px; background: var(--green2); box-shadow: 0 0 0 1px rgba(5,8,7,.4); }
+.rev-l { position: absolute; top: 9svh; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 max(16px, 7vw); }
+.rev-h { position: absolute; bottom: 8svh; left: 0; right: 0; text-align: center; margin: 0; font: 700 clamp(26px, 3.6vw, 54px)/1 var(--mark); letter-spacing: -.02em; padding: 0 16px; }
+
+/* informacije */
+.info { position: relative; background: var(--bg2); padding: 16vh max(16px, 5vw) 10vh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 16px; }
+.info h2 { grid-column: 1 / -1; margin: 0 0 8vh; font: 700 clamp(34px, 5vw, 80px)/1 var(--mark); letter-spacing: -.025em; max-width: 16ch; }
+.info .blk { grid-column: span 6; padding: 28px 0; border-top: 1px solid var(--line); }
+.info .blk:nth-of-type(odd) { padding-right: 4vw; }
+.info h3 { margin: 0 0 14px; }
+.info ul, .info ol { margin: 0; padding-left: 1.1em; }
+.info li { margin: 0 0 8px; }
+.info li::marker { color: var(--green); }
+.offer { grid-column: 1 / -1; margin-top: 8vh; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; padding: 40px; border-radius: 20px; background: linear-gradient(135deg, #0f3b2e, #08130f); box-shadow: inset 0 0 0 1px rgba(143,227,189,.18); }
+.offer .amt { display: block; font: 700 clamp(44px, 6vw, 96px)/1 var(--mark); letter-spacing: -.03em; margin: 6px 0 8px; }
+.offer p { margin: 0; color: #cfd8d4; max-width: 60ch; }
+.offer .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.faq { grid-column: 1 / -1; margin-top: 10vh; }
+.faq details { border-top: 1px solid var(--line); padding: 18px 0; }
+.faq summary { cursor: pointer; font: 500 clamp(18px, 1.6vw, 22px)/1.3 var(--body); list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; float: right; color: var(--green2); font-family: var(--tech); }
+.faq details[open] summary::after { content: "−"; }
+.faq p { margin: 12px 0 0; color: #cfd8d4; max-width: 70ch; }
+.faq a, .info a:not(.btn) { color: var(--green2); }
+
+/* završetak */
+.close { position: relative; min-height: var(--vh); display: grid; place-items: center; text-align: center; padding: 12vh 16px; overflow: hidden; background: var(--bg); }
+.close canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+.close .in { position: relative; }
+.close h2 { margin: 0 0 28px; font: 700 clamp(40px, 7vw, 120px)/.92 var(--mark); letter-spacing: -.035em; }
+.close p { margin: 0 auto 30px; max-width: 46ch; color: #cfd8d4; }
+.foot { padding: 28px max(16px, 5vw) 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); background: var(--bg); }
+.foot a { text-decoration: none; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 760px) {
+  .h-copy { grid-template-columns: 1fr; bottom: max(22px, 5svh); }
+  .h-copy h1 { font-size: clamp(38px, 11vw, 60px); }
+  .h-copy .side p { font-size: 16px; margin-bottom: 18px; }
+  #orb { width: 120vw; height: 120vw; margin: -60vw 0 0 -60vw; top: 33%; }
+  .h-word { top: 34%; font-size: 34vw; }
+  .kin p[data-split] { font-size: clamp(34px, 10.5vw, 56px); }
+  .kin .note { left: 16px; right: 16px; text-align: left; }
+  .stack { width: 82vw; aspect-ratio: 3 / 4; top: 56%; }
+  .pl .tag { left: auto; right: -6px; top: auto; bottom: -26px; transform: none; font-size: 11px; }
+  .pl .tag::before { width: 18px; }
+  .pl.copy b { font-size: 15vw; }
+  .lay-head { top: 9svh; }
+  .world { width: 80vw; aspect-ratio: 3 / 4; }
+  .pan-head { flex-direction: column; align-items: start; }
+  .frame { width: 90vw; aspect-ratio: 3 / 4; }
+  .pre .pc { max-width: 88%; }
+  .pre .orbmini { width: 48%; right: 8%; top: 12%; }
+  .info .blk { grid-column: 1 / -1; padding-right: 0 !important; }
+  .offer { grid-template-columns: 1fr; padding: 26px; }
+  .nav .by { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .kin, .lay, .pan, .rev { height: auto; }
+  .stick { position: relative; height: var(--vh); }
+  .kin .w { color: var(--ink); }
+  .pan .stick { height: auto; padding: 12vh 0; }
+  .track { flex-wrap: wrap; gap: 16px; padding: 0 16px; }
+  .pre { --cut: 50%; }
+}
+</style>
+</head>
+<body>
+<header class="nav lbl">
+  <span><a href="/">TMBingo</a><a class="by" href="https://studio23k.eu" target="_blank" rel="noopener">by Studio23k</a></span>
+  <a class="go" href="/usluga/?u=premium">Pošalji upit</a>
+</header>
+
+<main>
+  <section class="scene hero" id="vrh" data-s="hero">
+    <div class="stick">
+      <canvas id="bg" aria-hidden="true"></canvas>
+      <p class="h-word" aria-hidden="true">dubina</p>
+      <canvas id="orb" aria-hidden="true"></canvas>
+      <div class="motes" aria-hidden="true"></div>
+      <div class="scrim-b"></div>
+      <div class="h-copy">
+        <h1>Web koji se ne lista. <em>Doživljava se.</em></h1>
+        <div class="side">
+          <p>Premium stranice sa slojevima, dubinom i pokretom koji prati skrolanje. Za brendove koji ne žele izgledati kao predložak.</p>
+          <div class="row"><a class="btn" href="/usluga/?u=premium">Pošalji upit</a><span class="lbl soft price">od 2.490 €</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene kin" data-s="kin" aria-label="Zašto">
+    <div class="stick">
+      <p data-split>Posjetitelj odluči za tri sekunde. Predložak mu da razlog da ode. <span class="g">Mi mu damo razlog da ostane.</span></p>
+      <p class="note lbl soft">Svaka scena radi nešto drugo, pa se skrola dalje da se vidi što slijedi.</p>
+    </div>
+  </section>
+
+  <section class="scene lay" data-s="lay" aria-label="Kako nastaje dubina">
+    <div class="stick">
+      <div class="lay-head">
+        <h2>Svaki kadar ima slojeve.</h2>
+        <p>Jedan hero, rastavljen na dijelove. Ovako gradimo dubinu.</p>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="pl sky"><div class="sun"></div><span class="tag lbl">Nebo i svjetlo</span></div>
+        <div class="pl far"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 64 C14 58 22 52 34 56 S56 50 70 58 S96 54 108 60 S136 52 160 60 V100 H0Z" fill="#3a5670" opacity=".85"/></svg><span class="tag lbl">Daleki otoci</span></div>
+        <div class="pl sea"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 70 H160 V100 H0Z" fill="#1b3446"/><path d="M84 72 h28 M88 76 h20 M92 80 h12 M95 84 h6" stroke="#ffd9a3" stroke-width=".8" opacity=".7"/><path d="M0 74 C20 64 34 62 52 70 S74 78 80 100 H0Z" fill="#132634"/></svg><span class="tag lbl">More i obala</span></div>
+        <div class="pl copy"><b>Maestral</b><span class="lbl">Boutique hotel · koncept</span><span class="tag lbl">Tipografija</span></div>
+        <div class="pl ui"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 0 C10 18 6 40 14 56 C18 66 10 82 0 100Z" fill="#06100c"/><path d="M160 10 C146 30 154 50 146 70 C142 82 150 92 160 100Z" fill="#06100c"/><path d="M2 20 l12 6 M4 34 l14 4 M3 48 l12 2 M156 30 l-12 6 M158 50 l-14 3" stroke="#0e2018" stroke-width="2"/></svg><div class="bar lbl"><span>Maestral</span><span>Sobe · Rezervacija</span></div><span class="cta">Rezerviraj</span><span class="tag lbl">Prednji plan i sučelje</span></div>
+      </div>
+      <div class="lay-end"><p>Slojevi se miču različitom brzinom. Oko to čita kao dubinu, a posjetitelj kao kvalitetu.</p></div>
+    </div>
+  </section>
+
+  <section class="scene pan" data-s="pan" aria-label="Primjeri ideja">
+    <div class="stick">
+      <div class="pan-head"><h2>Isti alat, drugi svijet.</h2><p class="lbl soft">Ideje za scene, po vrsti posla</p></div>
+      <div class="track">
+        <article class="world w-hotel"><div class="art"></div><div class="cap"><span class="lbl soft">Hotel uz more</span><h3>Jutro iznad otoka</h3><p>Sunce izlazi kako posjetitelj skrola, a sobe se otvaraju jedna za drugom.</p></div></article>
+        <article class="world w-vino"><div class="art"></div><div class="cap"><span class="lbl soft">Vinarija</span><h3>Čaša koja se puni</h3><p>Svaki pomak kotačića dolije malo vina i otkrije priču o berbi.</p></div></article>
+        <article class="world w-dom"><div class="art"></div><div class="cap"><span class="lbl soft">Nekretnine</span><h3>Šetnja kroz stan</h3><p>Kamera prolazi sobu po sobu, a tlocrt se crta usput.</p></div></article>
+        <article class="world w-jelo"><div class="art"></div><div class="cap"><span class="lbl soft">Restoran</span><h3>Tanjur se slaže</h3><p>Jelo nastaje sloj po sloj, kao u kuhinji, pa tek onda jelovnik.</p></div></article>
+        <article class="world w-svj"><div class="art"></div><div class="cap"><span class="lbl soft">Tvoj brend</span><h3>Nešto što nitko nema</h3><p>Jedan potez koji postoji samo na tvojoj stranici. Smislimo ga zajedno, pisanim putem.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rev" data-s="rev" aria-label="Predložak i premium">
+    <div class="stick">
+      <div class="rev-l lbl"><span class="soft">Predložak</span><span style="color:var(--green2)">Premium</span></div>
+      <div class="frame" aria-hidden="true">
+        <div class="tpl"><div class="tb"><span>LOGO</span><span>Početna · O nama · Kontakt</span></div><div class="tc"><div><b>Dobrodošli na našu stranicu</b><span>Kvaliteta i tradicija od 1998.</span><div class="ph"></div><i>Saznaj više</i></div></div></div>
+        <div class="pre"><div class="orbmini"></div><div class="pc"><b>Isti sadržaj.<br>Drugi dojam.</b><span class="lbl soft">Ista firma, isti tekst, druga stranica</span></div></div>
+        <div class="seam"></div>
+      </div>
+      <p class="rev-h">Razlika se vidi prije prve rečenice.</p>
+    </div>
+  </section>
+
+  <section class="info" id="usluga">
+    <h2>Što dobiješ s premium stranicom</h2>
+    <div class="blk">
+      <h3 class="lbl" style="color:var(--green2)">U cijeni</h3>
+      <ul>
+        <li>Scenarij skrola: što posjetitelj vidi, osjeća i radi, scenu po scenu</li>
+        <li>Slojeviti hero s dubinom: pozadina, subjekt, tipografija i prednji plan</li>
+        <li>4 do 6 scena, svaka s drugim pokretom (pinanje, otkrivanje, horizontalni pomak, video na skrolanje)</li>
+        <li>Vizuali po mjeri: obrada tvojih fotografija, 3D, ilustracija ili generirane scene</li>
+        <li>Posebni kadrovi za mobitel, ne smanjena verzija računala</li>
+        <li>Pravi tekst za Google i AI pretrage, osnovni SEO i brzo učitavanje</li>
+        <li>Mirna verzija za one koji u postavkama isključe animacije</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3 class="lbl" style="color:var(--green2)">Kako radimo</h3>
+      <ol>
+        <li>Upit e-mailom: opišeš brend, publiku i što posjetitelj treba napraviti</li>
+        <li>Pisani scenarij skrola i moodboard, na odobrenje</li>
+        <li>Dizajn ključnih kadrova u Figmi, s ispravcima</li>
+        <li>Izrada i animacija, uz link za pregled na mobitelu i računalu</li>
+        <li>Objava, hosting i održavanje kroz TMBingo paket ako želiš</li>
+      </ol>
+      <p class="soft" style="margin:18px 0 0">Sve ide online i pisanim putem, pa svaku odluku imaš zapisanu.</p>
+    </div>
+    <div class="offer">
+      <div>
+        <span class="lbl soft">Premium web stranica</span>
+        <b class="amt">od 2.490 €</b>
+        <p class="lbl soft" style="margin-bottom:12px">Bazna cijena od 2.490 € (28. 11. 2026.) · jednokratno · rok 3 do 4 tjedna</p>
+        <p>Točan iznos ovisi o broju scena i o tome radimo li 3D, video ili obradu tvojih fotografija. Ponudu s cijenom i rokom dobiješ e-mailom. Nismo u sustavu PDV-a, pa je cijena konačna.</p>
+      </div>
+      <div class="row"><a class="btn" href="/usluga/?u=premium">Pošalji upit</a><a class="btn ghost" href="/izrada-web-stranica-zadar/">Obični web</a></div>
+    </div>
+    <div class="faq">
+      <details><summary>Hoće li stranica s animacijama biti spora?</summary><p>Ne bi smjela. Slike i video pripremamo za web, animacije koriste samo ono što preglednik crta brzo, a sav tekst je pravi tekst, ne slika. Prije objave stranicu mjerimo na mobitelu.</p></details>
+      <details><summary>Radi li sve to na mobitelu?</summary><p>Da. Za mobitel radimo posebne kadrove i prilagođene pokrete, a ne smanjenu verziju računala. Tko u postavkama ima isključene animacije, dobije mirnu verziju iste stranice.</p></details>
+      <details><summary>Koliko košta premium web stranica?</summary><p>Od 2.490 € jednokratno. Točan iznos ovisi o broju scena i o tome radimo li 3D, video ili obradu tvojih fotografija. Ponudu s cijenom i rokom dobiješ e-mailom.</p></details>
+      <details><summary>Treba li mi ovo ili je dovoljan običan web?</summary><p>Ako ti web služi za broj telefona i radno vrijeme, dovoljan je <a href="/izrada-web-stranica-zadar/">landing page od 299 €</a>. Premium stranica ima smisla kad brend prodaje dojam: hotel, vinarija, nekretnine, restoran, moda ili novi proizvod.</p></details>
+      <details><summary>Može li ovo za veći projekt ili cijelu platformu?</summary><p>Može, kroz <a href="https://studio23k.eu" target="_blank" rel="noopener">Studio23k</a>, s ponudom po mjeri projekta.</p></details>
+    </div>
+  </section>
+
+  <section class="close" aria-label="Upit">
+    <canvas id="bg2" aria-hidden="true"></canvas>
+    <div class="in">
+      <h2>Tvoja priča,<br>scena po scenu.</h2>
+      <p>Napiši nam čime se baviš i kakav dojam stranica treba ostaviti. Scenarij skrola dobiješ pisano, prije prvog piksela.</p>
+      <a class="btn" href="/usluga/?u=premium">Pošalji upit</a>
+      <p class="lbl soft rec-url" hidden>tmbingo.com</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot lbl">
+  <span class="soft">TMBingo by Studio23k · Jakova Gotovca 18, Zadar · <a href="mailto:info@tmbingo.com">info@tmbingo.com</a></span>
+  <nav aria-label="Više"><a href="/usluge/">Usluge</a><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="/uvjeti.html">Uvjeti</a><a href="/privatnost.html">Privatnost</a></nav>
+</footer>
+
+<script src="/assets/js/lenis.min.js"></script>
+<script>
+(function () {
+  var REC = /[?&]rec=1/.test(location.search);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !REC;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+  var mobile = function () { return innerWidth < 761; };
+
+  /* ---------- WebGL ---------- */
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var NOISE = 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}';
+  var FS_BG = 'precision highp float;uniform vec2 r;uniform float t,p;' + NOISE +
+    'void main(){vec2 q=(gl_FragCoord.xy-.5*r)/r.y;q.y+=p*.35;float w=fbm(q*1.3+vec2(t*.025,-t*.018)+fbm(q*2.2-t*.04));' +
+    'vec3 c=mix(vec3(.012,.02,.018),vec3(.03,.14,.1),smoothstep(.25,.75,w));' +
+    'float band=pow(clamp(1.-abs(w-.56)*5.,0.,1.),5.);c+=band*vec3(.16,.55,.4)*(1.-p*.7);' +
+    'float rim=pow(clamp(1.-abs(q.y+.32-w*.3)*2.4,0.,1.),8.);c+=rim*vec3(.35,.8,.62)*.35;' +
+    'c*=1.-.55*length(q*vec2(.8,1.1));c*=1.-p*.5;c+=(h(gl_FragCoord.xy+t)-.5)*.025;gl_FragColor=vec4(c,1.);}';
+  var FS_ORB = 'precision highp float;uniform vec2 r;uniform float t,p;' +
+    'mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}' +
+    'float sd(vec3 q){q.xz*=R(t*.25+p*2.4);q.xy*=R(.3+p*.8);float d=length(q)-.56;d+=.055*sin(3.1*q.x+t*.9)*sin(2.7*q.y+t*.7)*sin(3.3*q.z+t*.6+p*4.);return d*.8;}' +
+    'vec3 env(vec3 d){float y=d.y;vec3 c=mix(vec3(.01,.03,.02),vec3(.05,.22,.15),smoothstep(-.6,.4,y));c+=vec3(.6,1.,.82)*pow(max(0.,1.-abs(y-.35)*6.),6.)*1.4;c+=vec3(1.)*pow(max(0.,dot(d,normalize(vec3(-.5,.6,.6)))),40.)*2.;c+=vec3(.25,.7,.5)*pow(max(0.,1.-abs(d.x+.7)*3.),4.)*.5;return c;}' +
+    'void main(){vec2 u=(gl_FragCoord.xy-.5*r)/r.y;vec3 ro=vec3(0,0,2.6),rd=normalize(vec3(u,-1.55));float d=0.;bool hit=false;for(int i=0;i<72;i++){float s=sd(ro+rd*d);if(s<.001){hit=true;break;}d+=s;if(d>5.)break;}' +
+    'if(!hit){gl_FragColor=vec4(0.);return;}vec3 pos=ro+rd*d;vec2 e=vec2(.0015,0.);vec3 nn=normalize(vec3(sd(pos+e.xyy)-sd(pos-e.xyy),sd(pos+e.yxy)-sd(pos-e.yxy),sd(pos+e.yyx)-sd(pos-e.yyx)));' +
+    'float f=pow(1.-max(0.,dot(nn,-rd)),3.);vec3 c=env(reflect(rd,nn))*(.55+.45*f)+vec3(.05,.2,.14)*(1.-f)*.6;c+=vec3(.4,.9,.7)*f*.35;c=c/(1.+c*.35);gl_FragColor=vec4(c,1.);}';
+
+  function GL(canvas, fs, dprCap) {
+    var gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: true, antialias: true });
+    if (!gl) return null;
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), up = gl.getUniformLocation(pr, 'p');
+    function size() { var d = Math.min(devicePixelRatio || 1, dprCap); var w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); } }
+    return { draw: function (t, p) { size(); gl.uniform2f(ur, canvas.width, canvas.height); gl.uniform1f(ut, t); gl.uniform1f(up, p); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+  }
+  var bg = GL(document.getElementById('bg'), FS_BG, 1);
+  var orb = GL(document.getElementById('orb'), FS_ORB, 1.5);
+  var bg2 = GL(document.getElementById('bg2'), FS_BG, 1);
+
+  /* ---------- elementi ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var scenes = {}; $$('[data-s]').forEach(function (el) { scenes[el.dataset.s] = { el: el, top: 0, span: 1 }; });
+  function measure() { var vh = innerHeight; Object.keys(scenes).forEach(function (k) { var s = scenes[k]; s.top = s.el.offsetTop; s.span = Math.max(1, s.el.offsetHeight - vh); }); }
+  function prog(k, y) { var s = scenes[k]; return clamp((y - s.top) / s.span, 0, 1); }
+
+  // čestice prednjeg plana
+  var motesEl = $('.motes'), motes = [];
+  for (var i = 0; i < 14; i++) { var m = document.createElement('i'); var sz = 4 + ((i * 37) % 19); m.style.width = m.style.height = sz + 'px'; m.style.left = ((i * 61) % 100) + '%'; m.style.top = (10 + (i * 43) % 85) + '%'; m.style.opacity = .25 + ((i * 17) % 10) / 20; motesEl.appendChild(m); motes.push({ el: m, z: .6 + ((i * 13) % 10) / 6, ph: i }); }
+
+  // riječi kinetičke rečenice
+  var kinP = $('[data-split]'), words = [];
+  (function split(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) { var frag = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; } var s = document.createElement('span'); s.className = 'w' + (node.classList && node.classList.contains('g') ? ' g' : ''); s.textContent = w; frag.appendChild(s); words.push(s); }); node.replaceChild(frag, c); }
+      else if (c.nodeType === 1) split(c);
+    });
+  })(kinP);
+
+  var hWord = $('.h-word'), orbEl = $('#orb'), hCopy = $('.h-copy');
+  var stack = $('.stack'), planes = $$('.stack .pl'), tags = $$('.stack .tag'), layEnd = $('.lay-end'), layHead = $('.lay-head');
+  var track = $('.track'), worlds = $$('.world'), arts = $$('.world .art');
+  var pre = $('.frame'), orbmini = $('.orbmini'), revH = $('.rev-h');
+  var kinNote = $('.kin .note');
+  var mx = 0, my = 0, tmx = 0, tmy = 0;
+  addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive: true });
+
+  function frame(t, y) {
+    var vh = innerHeight, mob = mobile();
+    mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+
+    /* 1. hero */
+    var ph = prog('hero', y);
+    if (y < scenes.hero.top + scenes.hero.el.offsetHeight) {
+      bg && bg.draw(t, ph);
+      var e1 = ease(seg(ph, 0, 1));
+      orbEl.style.transform = 'translate3d(' + (mx * -30) + 'px,' + (my * -20 + e1 * vh * (mob ? .18 : .32)) + 'px,0) scale(' + (1 + e1 * (mob ? .35 : .6)) + ')';
+      orb && orb.draw(t, ph);
+      hWord.style.transform = 'translate(-50%,-50%) translate3d(' + (mx * -12 - e1 * 22) + 'vw,' + (my * -8) + 'px,0) scale(' + (1 + e1 * .25) + ')';
+      hWord.style.opacity = 1 - seg(ph, .55, .95);
+      hCopy.style.transform = 'translate3d(0,' + (-e1 * vh * .5) + 'px,0)';
+      hCopy.style.opacity = 1 - seg(ph, .25, .6);
+      motes.forEach(function (m, i) { m.el.style.transform = 'translate3d(' + (mx * -60 * m.z + Math.sin(t * .4 + m.ph) * 10) + 'px,' + (-ph * vh * .9 * m.z + Math.cos(t * .3 + m.ph) * 12 + my * -40 * m.z) + 'px,0)'; });
+    }
+
+    /* 2. kinetika */
+    var pk = prog('kin', y), lit = Math.floor(seg(pk, .05, .82) * (words.length + .01));
+    words.forEach(function (w, i) { var on = i < lit; if (w._on !== on) { w._on = on; w.classList.toggle('on', on); } });
+    kinNote.style.opacity = seg(pk, .82, .95);
+
+    /* 3. slojevi */
+    var pl = prog('lay', y);
+    var ex = ease(seg(pl, .1, .4)) * (1 - ease(seg(pl, .82, .97)));
+    var tilt = ease(seg(pl, .08, .36)) * (1 - ease(seg(pl, .84, .98)));
+    var spin = mix(-26, 26, seg(pl, .1, .9));
+    stack.style.transform = 'translate(-50%,-50%) rotateX(' + (tilt * (mob ? 52 : 58)) + 'deg) rotateZ(' + (tilt * spin * (mob ? .5 : 1)) + 'deg) scale(' + (1 - tilt * (mob ? .12 : .2)) + ')';
+    var gap = mob ? 60 : 95;
+    planes.forEach(function (p, i) {
+      var z = (i - 2) * gap * ex;
+      var drift = i * (mx * 8) * (1 - ex);
+      p.style.transform = 'translate3d(' + drift + 'px,0,' + z + 'px)';
+      if (i) { p.style.boxShadow = 'inset 0 0 0 1px rgba(143,227,189,' + (ex * .45).toFixed(3) + ')'; p.style.background = 'rgba(143,227,189,' + (ex * .05).toFixed(3) + ')'; }
+    });
+    tags.forEach(function (tg, i) { var a = seg(pl, .38 + i * .07, .44 + i * .07) * (1 - seg(pl, .8, .86)); tg.style.opacity = a; });
+    layHead.style.opacity = 1 - seg(pl, .3, .4) + seg(pl, .9, 1) * 0;
+    layEnd.style.opacity = seg(pl, .86, .94);
+
+    /* 4. horizontalno */
+    var pp = prog('pan', y);
+    var maxX = track.scrollWidth - innerWidth + (mob ? 16 : innerWidth * .05);
+    var tx = -ease(seg(pp, .04, .96)) * maxX;
+    track.style.transform = 'translate3d(' + tx + 'px,0,0)';
+    worlds.forEach(function (w, i) {
+      var r = w.getBoundingClientRect(); var c = (r.left + r.width / 2) / innerWidth - .5;
+      arts[i].style.transform = 'translate3d(' + (c * -60) + 'px,0,0) scale(1.06)';
+      if (i === 1) arts[i].style.setProperty('--fill', (20 + clamp(.5 - c, 0, 1) * 55) + '%');
+      if (i === 3) arts[i].style.setProperty('--drop', (clamp(c, 0, .6) * -260) + 'px');
+    });
+
+    /* 5. otkrivanje */
+    var pr = prog('rev', y);
+    var cut = 100 - ease(seg(pr, .12, .78)) * 100;
+    pre.style.setProperty('--cut', cut + '%');
+    orbmini.style.setProperty('--float', (Math.sin(t * 1.2) * 8) + 'px');
+    revH.style.opacity = seg(pr, .72, .86);
+
+    /* završetak */
+    var cl = $('.close'), cr = cl.getBoundingClientRect();
+    if (cr.top < vh && cr.bottom > 0) bg2 && bg2.draw(t * .8 + 40, .2);
+  }
+
+  measure(); addEventListener('resize', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+
+  if (reduce) { frame(0, 0); return; }
+
+  if (REC) {
+    // snimanje videa: vrijeme i skrol zadaje skripta
+    var u = document.querySelector('.rec-url'); u.hidden = false; u.style.margin = '26px 0 0';
+    window.__frame = function (t, y) { tmx = Math.sin(t * .6) * .12; tmy = Math.cos(t * .5) * .08; window.scrollTo(0, y); frame(t, y); };
+    window.__measure = measure;
+    return;
+  }
+
+  var lenis = null;
+  if (window.Lenis) { lenis = new Lenis({ lerp: .085 }); }
+  var t0 = performance.now();
+  (function loop(now) {
+    if (lenis) lenis.raf(now);
+    frame((now - t0) / 1000, window.scrollY);
+    requestAnimationFrame(loop);
+  })(t0);
+})();
+</script>
+</body>
+</html>
