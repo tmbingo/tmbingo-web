@@ -46,7 +46,7 @@ Paketi se naručuju na stranici, u sekciji "Paket" (tmbingo.com/#paket), gumbom 
 
 Pojedinačne usluge van paketa (jednokratno, bez pretplate):
 ${opisUsluga()}
-Kad netko pita koliko košta izrada web stranice: landing page (web na jednoj stranici) je od 299 €, web s podstranicama 1.490 € za 14 dana, web trgovina od 2.490 €, a web s hostingom i održavanjem je u TMBingo paketu.
+Kad netko pita koliko košta izrada web stranice: landing page (web na jednoj stranici) je od 299 €, web s podstranicama 1.490 € za 14 dana, web trgovina od 2.490 €, premium stranica sa slojevima i animacijama na skrolanje od 2.490 € (https://tmbingo.com/premium-web-stranice/), a web s hostingom i održavanjem je u TMBingo paketu.
 
 U svakom mjesečnom paketu: jedan zahtjev dnevno, objave gotove za 48 sati, neograničeno brendova i slika, logo s neograničenim revizijama, dva korisnika.
 Usluge: web stranice, logo, branding, društvene mreže, tiskani materijali, web banneri, newsletter, SEO, hosting, održavanje.
