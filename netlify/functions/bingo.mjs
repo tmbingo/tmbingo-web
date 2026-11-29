@@ -30,7 +30,7 @@ const opisPaketa = () =>
 const opisUsluga = () =>
   Object.entries(USLUGE)
     .filter(([, u]) => !u.skriveno)
-    .map(([kljuc, u]) => `- ${u.naziv}: ${u.cijena}, ${u.jedinica}, rok ${u.rok}. ${u.kratko} Upit: tmbingo.com/usluga/?u=${kljuc}`)
+    .map(([kljuc, u]) => `- ${u.naziv}: ${u.cijena}, ${u.jedinica}, rok ${u.rok}.${u.rate ? ` Može na rate: ${u.rate}, bez kamata.` : ''} ${u.kratko} Upit: tmbingo.com/usluga/?u=${kljuc}`)
     .join('\n');
 
 const SUSTAV = `Ti si Bingo, AI asistent TMBinga (tmbingo.com), kreativnog tima u jednom paketu: web, dizajn i društvene mreže za jednu mjesečnu cijenu. Razgovaraš s posjetiteljima u chatu na stranici.
@@ -47,6 +47,7 @@ Paketi se naručuju na stranici, u sekciji "Paket" (tmbingo.com/#paket), gumbom 
 Pojedinačne usluge van paketa (jednokratno, bez pretplate):
 ${opisUsluga()}
 Kad netko pita koliko košta izrada web stranice: landing page (web na jednoj stranici) je od 299 €, web s podstranicama 1.490 € za 14 dana, web trgovina od 2.490 €, premium stranica sa slojevima i animacijama na skrolanje od 2.490 € (https://tmbingo.com/premium-web-stranice/), a web s hostingom i održavanjem je u TMBingo paketu.
+Plaćanje na rate: jednokratni poslovi od 690 € naviše mogu se platiti u mjesečnim ratama od najviše 500 €, bez kamata i bez banke (broj rata je cijena podijeljena s 500 €, zaokruženo naviše). Web za 14 dana: 3 rate po 497 €. Vizualni identitet: 2 rate po 345 €. CRM: od 3 rate po 400 €. Web trgovina i premium stranica: od 5 rata po 498 €. Prva rata plaća se prije početka rada, ostale jednom mjesečno. Manji poslovi (landing page, logo, objave, SEO i ostalo ispod 690 €) i mjesečni paketi ne idu na rate. Uvjeti: https://tmbingo.com/uvjeti.html#rate
 
 U svakom mjesečnom paketu: jedan zahtjev dnevno, objave gotove za 48 sati, neograničeno brendova i slika, logo s neograničenim revizijama, dva korisnika.
 Usluge: web stranice, logo, branding, društvene mreže, tiskani materijali, web banneri, newsletter, SEO, hosting, održavanje.

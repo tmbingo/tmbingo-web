@@ -88,7 +88,7 @@ var izbor = odabir(document.getElementById('picker'), {
     var bz = STAVKE.find(function (s) { return s.sifra === sf; });
     document.getElementById('selBazna').textContent = bz ? 'Bazna cijena ' + eur(bz.bazna) + ' (' + datumHr(bz.datum) + ')' : '';
     document.getElementById('selNapomena').textContent = o.period === 'jednokratno'
-      ? 'Plaća se jednom, bez pretplate. Održavanje poslije možeš nastaviti kroz Start paket.'
+      ? 'Plaća se jednom, bez pretplate, ili u 3 rate po 497 € mjesečno bez kamata: napiši „rate“ u napomeni i dobiješ uplatu za prvu ratu. Održavanje poslije možeš nastaviti kroz Start paket.'
       : o.period === 'godisnje' ? 'Plaćaš 10 mjeseci, dobivaš 12.' : 'Bez obveze trajanja. Pauza ili otkaz bilo kada.';
     if (o.p.mjesta > 1) document.getElementById('selNapomena').textContent += ' Zauzima 2 od 10 mjesečnih mjesta.';
   },

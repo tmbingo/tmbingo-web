@@ -246,3 +246,6 @@ textarea.input { min-height: 140px; resize: vertical; border: 1px solid var(--li
 @media (max-width: 1000px) { .plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan ul { display: none; } .plan.on ul { display: grid; } }
 .captcha:empty{display:none}
+
+/* Plaćanje na rate */
+.rt { color: #1f7a52; margin-top: 4px; }
