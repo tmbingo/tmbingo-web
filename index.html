@@ -530,15 +530,15 @@ a.u:hover { color: var(--green); }
 .usl-head .dim { color: #9aa6a1; }
 .usl-head a.u:hover { color: #8fe3bd; }
 @media (max-width: 800px) { .usl-head .c7 { grid-column: 1 / -1; margin-top: 16px; } .usl-head { margin-bottom: 32px; } .usl-tabs .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-tabs button { flex: none; } }
-.usl-track { --w: min(420px, 78vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px calc(50vw - var(--w) / 2) 48px; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.usl-track { --w: min(460px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px calc(50vw - var(--w) / 2) 48px; min-height: max(80svh, 560px); align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
 .usl-track::-webkit-scrollbar { display: none; }
-.uk { flex: 0 0 var(--w); min-height: 480px; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
+.uk { flex: 0 0 var(--w); min-height: clamp(480px, 64svh, 640px); scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
 .uk.on { transform: none; opacity: 1; cursor: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
 .uk-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
 .uk-top i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .uk.on .uk-top { color: var(--ink); }
 .uk.on .uk-top i { background: var(--green); }
-.uk h3 { margin: 56px 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
+.uk h3 { margin: clamp(56px, 9svh, 110px) 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
 .uk h3 a:hover { color: var(--green); }
 .uk-t { align-self: end; margin: 24px 0 0; max-width: 34ch; color: #444; font-size: 16px; line-height: 1.45; }
 .uk-c { display: grid; gap: 4px; margin: 22px 0 22px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -557,7 +557,7 @@ a.u:hover { color: var(--green); }
 .usl-note { margin-top: 40px; color: #333; }
 .usl-note .note { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; max-width: 70ch; }
 .usl-note a { border-bottom: 1px solid currentColor; }
-@media (max-width: 800px) { .uk { min-height: 440px; } .uk h3 { margin-top: 40px; } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
+@media (max-width: 800px) { .uk { min-height: clamp(440px, 62svh, 560px); } .uk h3 { margin-top: 40px; } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
 
 /* Paketi: tri kartice */
 .paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
