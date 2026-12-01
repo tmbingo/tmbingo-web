@@ -17,13 +17,14 @@ export const OBRT = {
 };
 
 // verzija CSV-a: povećaj za 1 kod svake objave novog cjenika
-export const VERZIJA = 3;
+export const VERZIJA = 4;
 // kada cjenik stupa na snagu (ide u ime datoteke, oblik GGGGMMDD_SSMM)
-export const VRIJEDI_OD = { datum: '2026-11-28', vrijeme: '16:00' };
+export const VRIJEDI_OD = { datum: '2026-12-01', vrijeme: '18:00' };
 
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
   jednokratno: 'Jednokratne usluge',
+  seo: 'SEO optimizacija (mjesečno bez obveze trajanja, promjene se vide nakon otprilike 3 mjeseca)',
   zakon: 'Cjenik i bazna cijena za tvoj web',
 };
 
@@ -46,6 +47,11 @@ export const STAVKE = [
   { sifra: 'TMB-TRGOVINA', grupa: 'jednokratno', naziv: 'Web trgovina', opseg: 'Katalog, košarica, kartično plaćanje i dostava, rok oko 30 dana', jedinica: 'jednokratno', od: true, cijena: 2490, bazna: 2490, datum: '2026-11-05' },
   { sifra: 'TMB-CRM', grupa: 'jednokratno', naziv: 'CRM po mjeri', opseg: 'Sustav za upite, zadatke i klijente', jedinica: 'jednokratno', od: true, cijena: 1200, bazna: 1200, datum: '2026-11-05' },
   { sifra: 'TMB-SAT', grupa: 'jednokratno', naziv: 'Rad po satu', opseg: 'Izmjene na postojećem webu i hitni popravci', jedinica: 'po satu', cijena: 40, bazna: 40, datum: '2026-11-05' },
+  { sifra: 'TMB-SEO-AUDIT', grupa: 'seo', naziv: 'SEO audit', opseg: 'Pregled weba do 50 stranica, tehničke greške, analiza 3 konkurenta, ključne riječi i plan rada u PDF-u, rok 5 radnih dana. Odbija se od prvog mjeseca ako u 30 dana kreneš s mjesečnim SEO paketom', jedinica: 'jednokratno', cijena: 447, bazna: 447, datum: '2026-12-01' },
+  { sifra: 'TMB-SEO-LOKALNO', grupa: 'seo', naziv: 'SEO Lokalno', opseg: 'Jedna lokacija: Google Business profil, do 10 ključnih riječi, tehničko održavanje, 1 SEO tekst mjesečno, imenici, AI vidljivost, mjesečni pisani izvještaj', jedinica: 'mjesečno', cijena: 447, bazna: 447, datum: '2026-12-01' },
+  { sifra: 'TMB-SEO-LOKALNO-P', grupa: 'seo', naziv: 'SEO Lokalno za klijente paketa', opseg: 'Isto kao SEO Lokalno, za klijente koji imaju TMBingo ili Pro paket', jedinica: 'mjesečno', cijena: 349, bazna: 349, datum: '2026-12-01' },
+  { sifra: 'TMB-SEO-RAST', grupa: 'seo', naziv: 'SEO Rast', opseg: 'Sve iz SEO Lokalno, do 25 ključnih riječi, 3 SEO teksta ili nove podstranice mjesečno, interno povezivanje, 2 kvalitetna linka mjesečno, praćenje konkurencije', jedinica: 'mjesečno', cijena: 774, bazna: 774, datum: '2026-12-01' },
+  { sifra: 'TMB-SEO-PREMIUM', grupa: 'seo', naziv: 'SEO Premium', opseg: 'Sve iz SEO Rast, do 50 ključnih riječi, 5 tekstova mjesečno, SEO za kategorije i proizvode, više lokacija, linkovi s autoritativnih portala, prednost u redu', jedinica: 'mjesečno', cijena: 1123, bazna: 1123, datum: '2026-12-01' },
   { sifra: 'TMB-CJENIK', grupa: 'zakon', naziv: 'CSV cjenik i sidrena cijena', opseg: 'CSV cjenik na webu i bazna cijena uz cijene, do 50 stavki, jedna lokacija, rok 2 radna dana', jedinica: 'jednokratno', cijena: 94, bazna: 94, datum: '2026-11-17' },
   { sifra: 'TMB-CJENIK-LOK', grupa: 'zakon', naziv: 'CSV cjenik, dodatna lokacija', opseg: 'Svaka dodatna poslovnica ili prodajno mjesto s drugim cijenama', jedinica: 'po lokaciji', cijena: 49, bazna: 49, datum: '2026-11-17' },
 ];
