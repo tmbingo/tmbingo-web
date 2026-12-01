@@ -39,8 +39,8 @@
       <p class="price" id="selCijena">290 €<small>jednokratno</small></p>
       <p class="lbl dim" id="selBazna">Bazna cijena 290 € (5. 11. 2026.)</p>
       <p class="lbl rt" id="selRate" hidden></p>
-      <p class="rok lbl"><span class="dim">Rok isporuke</span><span id="selRok">7 dana</span></p>
-      <p class="hint">Plaća se jednom, bez pretplate. Poslovi od 690 € naviše mogu i na <a href="/uvjeti.html#rate">mjesečne rate</a>. Nismo u sustavu PDV-a, cijena je konačna. Točan opseg, cijenu i rok potvrđujemo u ponudi e-mailom u roku 24 sata (radnim danom), prije bilo kakve uplate. <a href="/cjenik/">Sve cijene i bazne cijene</a></p>
+      <p class="rok lbl"><span class="dim" id="selRokNaziv">Rok isporuke</span><span id="selRok">7 dana</span></p>
+      <p class="hint"><span id="selPlacanje">Plaća se jednom, bez pretplate.</span> Poslovi od 690 € naviše mogu i na <a href="/uvjeti.html#rate">mjesečne rate</a>. Nismo u sustavu PDV-a, cijena je konačna. Točan opseg, cijenu i rok potvrđujemo u ponudi e-mailom u roku 24 sata (radnim danom), prije bilo kakve uplate. <a href="/cjenik/">Sve cijene i bazne cijene</a></p>
     </aside>
 
     <form class="form" id="f" novalidate>
@@ -91,6 +91,8 @@ function crtaj() {
   document.getElementById('selNaziv').textContent = u.naziv;
   document.getElementById('selCijena').innerHTML = esc(u.cijena) + '<small>' + esc(u.jedinica) + '</small>';
   document.getElementById('selRok').textContent = u.rok;
+  document.getElementById('selRokNaziv').textContent = u.rokNaziv || 'Rok isporuke';
+  document.getElementById('selPlacanje').textContent = u.mjesecno ? 'Plaća se mjesečno, bez obveze trajanja; otkaz vrijedi od idućeg mjeseca.' : 'Plaća se jednom, bez pretplate.';
   var bz = document.getElementById('selBazna'); bz.textContent = u.bazna ? 'Bazna cijena ' + u.bazna : ''; bz.hidden = !u.bazna;
   var rt = document.getElementById('selRate'); rt.textContent = u.rate ? 'Ili ' + u.rate + ', bez kamata' : ''; rt.hidden = !u.rate;
   document.getElementById('opis').placeholder = u.pitanje;
