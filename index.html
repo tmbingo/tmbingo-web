@@ -511,6 +511,9 @@ a.u:hover { color: var(--green); }
 .hero-glow { position: absolute; inset: -20%; background: radial-gradient(38% 45% at 78% 70%, rgba(63,175,127,.28), transparent 70%), radial-gradient(30% 35% at 10% 20%, rgba(63,175,127,.10), transparent 70%); pointer-events: none; }
 .hero h1.h1-big { grid-column: 1 / span 10; max-width: 18ch; align-self: end; font: 500 clamp(44px, 6.4vw, 112px)/.98 var(--body); letter-spacing: -.035em; text-wrap: balance; }
 .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 36px; }
+.hero-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.55) 38%, rgba(5,5,5,0) 70%), linear-gradient(0deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,0) 45%); }
+@media (max-width: 800px) { .hero-shade { background: linear-gradient(0deg, rgba(5,5,5,.96) 0%, rgba(5,5,5,.8) 50%, rgba(5,5,5,.1) 80%); } }
 .hero .side { grid-column: 6 / -1; max-width: none; display: grid; justify-items: start; gap: 22px; }
 .hero .lead { font: 400 clamp(19px, 1.7vw, 27px)/1.35 var(--body); color: #d6d6d6; max-width: 40ch; text-wrap: pretty; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
@@ -657,6 +660,8 @@ a.u:hover { color: var(--green); }
 
 <header class="hero" id="vrh">
   <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="hero-cv" id="heroCv" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="top grid">
     <a class="lbl c1" href="#vrh">TMBingo</a>
     <span class="lbl c3">Kreativni tim · <a class="by" href="https://studio23k.eu" target="_blank" rel="noopener">by Studio23k</a></span>
@@ -1188,6 +1193,84 @@ var MJESEC = 'studeni 2026';
   addEventListener('pointerup', function () { if (!down) return; down = false; tr.style.scrollSnapType = ''; go(cur); });
   tr.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   kat(tabs[0].dataset.k);
+})();
+</script>
+<script>
+/* HERO POZADINA: slojevi "stranica" (okviri weba, kartice, logotip) lebde u dubini,
+   prate miš i razmiču se na skrolanje, kao premium scroll stranice. Bez animacije uz smanjeno kretanje. */
+(function () {
+  var cv = document.getElementById('heroCv'); if (!cv || !cv.getContext) return;
+  var hero = cv.parentNode, ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, mob = false, mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now();
+  var vrste = ['web', 'web', 'kartica', 'mob', 'logo', 'web', 'kartica', 'mob', 'web', 'kartica', 'logo', 'web', 'mob', 'kartica'];
+  var P = vrste.map(function (v, i) {
+    var z = .25 + (i % 7) / 7 * .75;
+    return { v: v, z: z, x: Math.random(), y: Math.random(), f: Math.random() * 6.28, r: (Math.random() - .5) * .18, s: .6 + Math.random() * .5 };
+  });
+  P.sort(function (a, b) { return a.z - b.z; });
+  function size() {
+    var r = hero.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; mob = W <= 800;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function crtaj(p, w, h, a) {
+    var g = 'rgba(143,227,189,', line = g + (a * .55) + ')', soft = g + (a * .16) + ')';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(14,32,25,' + (a * .55) + ')'; ctx.strokeStyle = line;
+    if (p.v === 'logo') {
+      ctx.beginPath(); ctx.arc(0, 0, w * .22, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, w * .12, 0, 6.283); ctx.strokeStyle = soft; ctx.stroke(); return;
+    }
+    rr(-w / 2, -h / 2, w, h, Math.min(10, w * .04)); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = soft;
+    if (p.v === 'web') {
+      ctx.fillRect(-w / 2 + 10, -h / 2 + 10, w * .18, 5);
+      for (var i = 0; i < 3; i++) ctx.fillRect(w / 2 - 10 - (i + 1) * w * .09, -h / 2 + 10, w * .06, 5);
+      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .22, w * .5, h * .07);
+      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .34, w * .36, h * .035);
+      ctx.fillStyle = g + (a * .28) + ')'; ctx.fillRect(-w / 2 + 10, -h / 2 + h * .45, w * .16, h * .07);
+      ctx.fillStyle = soft; rr(w * .06, -h / 2 + h * .2, w * .38, h * .42, 6); ctx.fill();
+      for (var k = 0; k < 3; k++) ctx.fillRect(-w / 2 + 10 + k * (w - 20) / 3, h * .2, (w - 20) / 3 - 8, h * .22);
+    } else if (p.v === 'mob') {
+      ctx.fillRect(-w * .3, -h / 2 + 10, w * .6, 4);
+      rr(-w / 2 + 8, -h / 2 + 24, w - 16, h * .36, 5); ctx.fill();
+      for (var j = 0; j < 4; j++) ctx.fillRect(-w / 2 + 8, -h / 2 + h * .48 + j * h * .08, (w - 16) * (j % 2 ? .6 : .9), 4);
+    } else {
+      ctx.fillStyle = g + (a * .3) + ')'; ctx.fillRect(-w / 2 + 12, -h / 2 + 12, 8, 8);
+      ctx.fillStyle = soft; ctx.fillRect(-w / 2 + 12, -h / 2 + h * .35, w * .6, 7); ctx.fillRect(-w / 2 + 12, -h / 2 + h * .5, w * .4, 5);
+      ctx.fillStyle = g + (a * .45) + ')'; ctx.font = '500 ' + Math.round(h * .2) + 'px "Instrument Sans", sans-serif'; ctx.fillText('€', -w / 2 + 12, h / 2 - 12);
+    }
+  }
+  function frame(now) {
+    if (!vis) return;
+    var t = (now - t0) / 1000;
+    tx += (mx - tx) * .05; ty += (my - ty) * .05;
+    var sc = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / H));
+    ctx.clearRect(0, 0, W, H);
+    var cx = mob ? W * .5 : W * .7, cy = mob ? H * .28 : H * .46, sw = mob ? W * .9 : W * .58, sh = mob ? H * .42 : H * .9;
+    P.forEach(function (p) {
+      var base = mob ? 110 : 190, w = base * p.s * (.55 + p.z * .75);
+      var h = p.v === 'mob' ? w * 1.9 : p.v === 'kartica' ? w * .8 : p.v === 'logo' ? w : w * .62;
+      if (p.v === 'mob') w *= .5;
+      var drift = reduce ? 0 : t * (4 + p.z * 10);
+      var yy = ((p.y * sh - drift) % sh + sh) % sh - sh / 2;
+      var x = cx + (p.x - .5) * sw + tx * 40 * p.z, y = cy + yy + ty * 30 * p.z;
+      x += (p.x - .5) * sc * 380 * p.z; y -= sc * 260 * p.z;
+      var a = (.25 + p.z * .75) * (1 - sc * .6);
+      var edge = Math.min(1, (yy + sh / 2) / 90, (sh / 2 - yy) / 90); a *= Math.max(0, edge);
+      if (!mob) { var fy = Math.min(1, Math.max(0, (y - H * .55) / (H * .25))); a *= 1 - fy * .75; }
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p.r + (reduce ? 0 : Math.sin(t * .4 + p.f) * .04));
+      crtaj(p, w, h, a); ctx.restore();
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', function () { size(); if (reduce) frame(performance.now()); });
+  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !vis) { vis = true; requestAnimationFrame(frame); } vis = v; }).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
