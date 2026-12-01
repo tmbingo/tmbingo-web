@@ -19,6 +19,10 @@
 .rok { border-top: 1px solid var(--line); padding-top: 12px; }
 .rok .dim { color: var(--mid); margin-right: 8px; }
 .plan .rokk { color: var(--mid); font-size: 12px; }
+.picker .tabs { margin: 0; }
+.picker .tabs button { font: inherit; letter-spacing: inherit; text-transform: inherit; min-height: 40px; padding: 9px 14px; }
+.picker .kat-opis { color: var(--mid); margin: -4px 0 0; }
+@media (max-width: 560px) { .picker .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .picker .tabs button { flex: none; } }
 @media (max-width: 900px) { .order { grid-template-columns: 1fr; gap: 40px; } .sum { position: static; } }
 @media (max-width: 560px) { .plan .kratko { display: none; } .plan.on .kratko { display: block; } }
 </style>
@@ -30,7 +34,7 @@
   <div class="head"><p class="lbl dim">Usluge van paketa</p><h1 id="naslov">Odaberi uslugu</h1></div>
 
   <div id="order">
-  <div class="picker"><div class="plans" id="plans" role="radiogroup" aria-label="Usluga"></div></div>
+  <div class="picker"><div class="tabs lbl" id="kats" role="tablist" aria-label="Kategorije usluga"></div><p class="kat-opis" id="katOpis"></p><div class="plans" id="plans" role="radiogroup" aria-label="Usluga"></div></div>
 
   <div class="order">
     <aside class="sum">
@@ -74,12 +78,38 @@ var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { ret
 var captcha = window.TMB_CAPTCHA(document.getElementById('captcha'));
 var f = document.getElementById('f'), e = document.getElementById('e'), plans = document.getElementById('plans');
 var usluga = new URLSearchParams(location.search).get('u');
-if (!USLUGE[usluga]) usluga = 'logo';
+if (!USLUGE[usluga]) usluga = 'landing';
 var prije = new URLSearchParams(location.search).get('opis'); // tekst iz kalkulatora na /cjenik/
 
-plans.innerHTML = Object.keys(USLUGE).filter(function (k) { return !USLUGE[k].skriveno; }).map(function (k) {
+// Kategorije kao u klizaču usluga na naslovnoj.
+var KAT = [
+  { k: 'web', naziv: 'Web stranice', opis: 'Od landing stranice do web trgovine.', u: ['landing', 'premium', 'trgovina'] },
+  { k: 'dizajn', naziv: 'Dizajn i tisak', opis: 'Logo, vizualni identitet i tiskovine.', u: ['logo', 'identitet', 'tiskovina'] },
+  { k: 'mreze', naziv: 'Mreže, oglasi i SEO', opis: 'Objave, oglasi i bolje mjesto na Googleu.', u: ['objave', 'banneri', 'seo_audit', 'seo_lokalno', 'seo_rast', 'seo_premium'] },
+  { k: 'ostalo', naziv: 'Alati i održavanje', opis: 'Cjenik, CRM, izmjene po satu i besplatni pregled weba.', u: ['cjenik', 'crm', 'sat', 'pregled'] }
+];
+var vidljive = Object.keys(USLUGE).filter(function (k) { return !USLUGE[k].skriveno; });
+var ostale = vidljive.filter(function (k) { return !KAT.some(function (c) { return c.u.indexOf(k) > -1; }); });
+KAT[KAT.length - 1].u = KAT[KAT.length - 1].u.concat(ostale); // nova usluga bez kategorije ide u zadnju
+KAT.forEach(function (c) { c.u = c.u.filter(function (k) { return vidljive.indexOf(k) > -1; }); });
+function katOd(k) { for (var i = 0; i < KAT.length; i++) if (KAT[i].u.indexOf(k) > -1) return KAT[i].k; return KAT[0].k; }
+var kats = document.getElementById('kats'), katOpis = document.getElementById('katOpis');
+kats.innerHTML = KAT.map(function (c) { return '<button type="button" role="tab" data-k="' + c.k + '" aria-controls="plans">' + esc(c.naziv) + ' <span>' + c.u.length + '</span></button>'; }).join('');
+var kat = katOd(usluga);
+function crtajKat() {
+  var c = KAT.filter(function (x) { return x.k === kat; })[0];
+  kats.querySelectorAll('button').forEach(function (b) { var on = b.dataset.k === kat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  plans.querySelectorAll('.plan').forEach(function (l) { l.hidden = c.u.indexOf(l.dataset.u) < 0; });
+  katOpis.textContent = c.opis;
+}
+kats.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b || b.dataset.k === kat) return;
+  kat = b.dataset.k; crtajKat();
+});
+
+plans.innerHTML = KAT.reduce(function (a, c) { return a.concat(c.u); }, []).map(function (k) {
   var u = USLUGE[k];
-  return '<label class="plan"><input type="radio" name="usluga" value="' + k + '">' +
+  return '<label class="plan" data-u="' + k + '"><input type="radio" name="usluga" value="' + k + '">' +
     '<span class="lbl">' + esc(u.naziv) + '</span><b class="iznos">' + esc(u.cijena) + '<small>' + esc(u.jedinica) + '</small></b>' +
     (u.rate ? '<span class="lbl rt">ili ' + esc(u.rate) + '</span>' : '') +
     '<span class="kratko">' + esc(u.kratko) + '</span><span class="lbl rokk">Rok ' + esc(u.rok) + '</span></label>';
@@ -99,6 +129,7 @@ function crtaj() {
   history.replaceState(null, '', '?u=' + usluga);
 }
 plans.addEventListener('change', function (ev) { usluga = ev.target.value; crtaj(); });
+crtajKat();
 crtaj();
 if (prije) document.getElementById('opis').value = prije.slice(0, 4000);
 
