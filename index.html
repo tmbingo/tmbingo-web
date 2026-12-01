@@ -853,6 +853,29 @@ a.u:hover { color: var(--green); }
 <script src="assets/js/bingo-osoba.js?v=2" defer></script>
 <script src="assets/js/bingo-chat.js?v=3" defer></script>
 <script>
+/* BLAGDANSKE LAMPICE: Bingo Djed Mraz se pojavljuje od 15. 12. do 6. 1. (zagrebačko vrijeme).
+   Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), isključivanje pregleda: ?bozic=0 */
+(function () {
+  var LAMPICE = true; /* false = isključi lampice i izvan pregleda */
+  var q = location.search, pregled = false;
+  try {
+    if (/[?&]bozic=1/.test(q)) sessionStorage.setItem('tmb-bozic', '1');
+    if (/[?&]bozic=0/.test(q)) sessionStorage.removeItem('tmb-bozic');
+    pregled = sessionStorage.getItem('tmb-bozic') === '1';
+  } catch (e) {}
+  var m, d, n = new Date();
+  try {
+    var dijelovi = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', month: 'numeric', day: 'numeric' }).formatToParts(n);
+    dijelovi.forEach(function (x) { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
+  } catch (e) { m = n.getMonth() + 1; d = n.getDate(); }
+  var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
+  if (!pregled && !(LAMPICE && sezona)) return;
+  var s = document.createElement('script');
+  s.src = '/assets/js/bingo-bozic.js?v=1'; s.defer = true;
+  document.body.appendChild(s);
+})();
+</script>
+<script>
 /* BROJ SLOBODNIH MJESTA: Tonći ovdje upisuje koliko je mjesta još slobodno ovaj mjesec (0 do 10). */
 var SLOBODNA_MJESTA = 10;
 var MJESEC = 'studeni 2026';
