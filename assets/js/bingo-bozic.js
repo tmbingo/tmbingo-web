@@ -305,7 +305,7 @@
     bocno(desno, 'd').forEach((p) => zarulja(desno, p.x, p.y, 90, i++, vidljivo(p) ? red++ : red));
 
     box.append(lijevo, gore, desno);
-    postaviJelke(box, W);
+    try { postaviJelke(box, W); } catch (e) {}
     if (!lampice) { lampice = box; document.body.append(box); }
   };
 
@@ -431,7 +431,8 @@
 
   /* ---------- Bingo Djed Mraz i Bingo Rudolf povremeno provire sa strane i mahnu ---------- */
   let viriT = 0, viriBroj = 0;
-  const provir = () => {
+  const provir = () => { try { provirSad(); } catch (e) {} };
+  const provirSad = () => {
     if (!upaljeno || document.hidden) return zakaziProvir();
     pripremiScenu();
     const kostim = viriBroj % 2 ? 'rudolf' : 'mraz';
@@ -557,8 +558,9 @@
       void lampice.offsetWidth;
       lampice.classList.add('upaljeno');
       if (!mirno) setTimeout(() => lampice && upaljeno && lampice.classList.add('trepere'), odmah ? 300 : 2200);
-      setTimeout(() => { if (upaljeno) pokreniSnijeg(); }, odmah ? 0 : 1400);
-      zakaziProvir(true);
+      // dodaci (pahulje, provirivanje) nikad ne smiju srušiti glavnog Binga
+      setTimeout(() => { try { if (upaljeno) pokreniSnijeg(); } catch (e) {} }, odmah ? 0 : 1400);
+      try { zakaziProvir(true); } catch (e) {}
     };
     if (odmah) kraj(); else { sakrij(); pomakni(UTIKAC_OFF, UTIKAC_ON, () => { kraj(); kazi('Eto, sad svijetli! Sretni blagdani od TMBinga.', 4500); }); }
   };

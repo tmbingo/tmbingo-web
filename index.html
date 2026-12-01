@@ -854,7 +854,7 @@ a.u:hover { color: var(--green); }
 <script src="assets/js/bingo-chat.js?v=3" defer></script>
 <script>
 /* BLAGDANSKE LAMPICE: Bingo Djed Mraz se pojavljuje od 15. 12. do 6. 1. (zagrebačko vrijeme).
-   Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), isključivanje pregleda: ?bozic=0 */
+   Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), na Netlify pregledima uvijek, isključivanje pregleda: ?bozic=0 */
 (function () {
   var LAMPICE = true; /* false = isključi lampice i izvan pregleda */
   var q = location.search, pregled = false;
@@ -863,6 +863,8 @@ a.u:hover { color: var(--green); }
     if (/[?&]bozic=0/.test(q)) sessionStorage.removeItem('tmb-bozic');
     pregled = sessionStorage.getItem('tmb-bozic') === '1';
   } catch (e) {}
+  /* Netlify pregledi (deploy-preview-…netlify.app) uvijek prikazuju lampice, osim uz ?bozic=0 */
+  if (/\.netlify\.app$/.test(location.hostname) && !/[?&]bozic=0/.test(q)) pregled = true;
   var m, d, n = new Date();
   try {
     var dijelovi = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', month: 'numeric', day: 'numeric' }).formatToParts(n);
@@ -871,7 +873,7 @@ a.u:hover { color: var(--green); }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
   if (!pregled && !(LAMPICE && sezona)) return;
   var s = document.createElement('script');
-  s.src = '/assets/js/bingo-bozic.js?v=2'; s.defer = true;
+  s.src = '/assets/js/bingo-bozic.js?v=3'; s.defer = true;
   document.body.appendChild(s);
 })();
 </script>
