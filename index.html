@@ -509,20 +509,14 @@ a.u:hover { color: var(--green); }
 .hero { background: #050505; }
 .hero::after { display: none; }
 .hero-glow { position: absolute; inset: -20%; background: radial-gradient(38% 45% at 78% 70%, rgba(63,175,127,.28), transparent 70%), radial-gradient(30% 35% at 10% 20%, rgba(63,175,127,.10), transparent 70%); pointer-events: none; }
-.hero h1.h1-rot { grid-column: 1 / -1; max-width: none; align-self: end; font: 700 clamp(46px, 8.4vw, 150px)/.95 var(--mark); letter-spacing: -.045em; text-wrap: initial; }
-.rot { display: inline-block; position: relative; color: var(--green); }
-.rot-w { display: inline-block; }
-.rot-w.van { animation: rotVan .4s cubic-bezier(.7,0,.84,0) forwards; }
-.rot-w.u { animation: rotU .55s cubic-bezier(.16,1,.3,1); }
-@keyframes rotVan { to { transform: translateY(-.35em); opacity: 0; filter: blur(6px); } }
-@keyframes rotU { from { transform: translateY(.45em); opacity: 0; filter: blur(6px); } to { transform: none; opacity: 1; filter: none; } }
+.hero h1.h1-big { grid-column: 1 / span 10; max-width: 18ch; align-self: end; font: 500 clamp(44px, 6.4vw, 112px)/.98 var(--body); letter-spacing: -.035em; text-wrap: balance; }
 .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 36px; }
-.hero .side { grid-column: 1 / -1; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
-.hero .side > p.lbl { max-width: 36ch; color: #bdbdbd; }
+.hero .side { grid-column: 6 / -1; max-width: none; display: grid; justify-items: start; gap: 22px; }
+.hero .lead { font: 400 clamp(19px, 1.7vw, 27px)/1.35 var(--body); color: #d6d6d6; max-width: 40ch; text-wrap: pretty; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 /* Hero: tri činjenice + upit */
 .facts li::before { content: "● "; color: var(--green); }
-@media (max-width: 800px) { .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 20px; } .hero h1.h1-rot { font-size: clamp(44px, 14vw, 72px); } .hero .side { display: grid; justify-items: start; grid-column: 1 / -1; align-self: start; gap: 14px; margin-bottom: 8px; } .hero .side > p.lbl { display: none; } .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; } }
+@media (max-width: 800px) { .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 20px; } .hero h1.h1-big { grid-column: 1 / -1; font-size: clamp(38px, 11vw, 60px); } .hero .lead { font-size: 17px; } .hero .side { display: grid; justify-items: start; grid-column: 1 / -1; align-self: start; gap: 14px; margin-bottom: 8px; } .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; } }
 
 /* Kako radimo: jedan red */
 .steps { list-style: none; margin: -72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); }
@@ -670,10 +664,10 @@ a.u:hover { color: var(--green); }
     <button class="burger c11 open-menu" type="button" aria-label="Otvori izbornik"><i></i><i></i></button>
   </div>
   <div class="grid stage">
-    <h1 class="h1-rot"><span data-ti="Tvoj" data-vi="Vaš">Tvoj</span> <span class="rot" id="rot"><span class="rot-w">web</span></span><br>gotov za 7&nbsp;dana.</h1>
+    <h1 class="h1-big" data-ti="Web, brend i dizajn koji podižu vrijednost tvoje firme." data-vi="Web, brend i dizajn koji podižu vrijednost Vaše firme.">Web, brend i dizajn koji podižu vrijednost tvoje firme.</h1>
     <div class="side">
-      <p class="lbl">Kreativni tim u jednom paketu. Izrada web stranica, dizajn i društvene mreže u Zadru.</p>
-      <ul class="facts lbl"><li>20 godina iskustva</li><li>Bez obveze trajanja</li><li>Ponuda u 24 h</li></ul>
+      <p class="lead">TMBingo je kreativni studio iz Zadra. Radimo web stranice, web trgovine, vizualne identitete, tiskovine i društvene mreže za firme, obrte i turizam diljem Hrvatske. AI nam ubrzava posao, a Tonći, dizajner i programer s 20 godina iskustva, osobno vodi i dorađuje svaki projekt.</p>
+      <ul class="facts lbl"><li>Ponuda u 24 h</li><li>Bez obveze trajanja</li><li>Plaćanje na rate</li></ul>
       <a class="btn light" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a>
     </div>
     <div class="foot"><span class="lbl">Web od 299 € · paket od 199 € / mj</span><a class="lbl" href="#usluge">Usluge i cijene ↓</a></div>
@@ -1038,12 +1032,7 @@ var MJESEC = 'studeni 2026';
     document.querySelectorAll('[data-scramble]').forEach(function (el) { io.observe(el); });
   }
 
-  /* hero: riječ koja se mijenja (svi pojmovi su muškog roda: "gotov") */
-  var rw = document.querySelector('#rot .rot-w'), rijeci = ['web', 'logo', 'jelovnik', 'letak', 'banner', 'plakat'], ri = 0;
-  if (rw && !reduce) setInterval(function () {
-    rw.classList.remove('u'); rw.classList.add('van');
-    setTimeout(function () { ri = (ri + 1) % rijeci.length; rw.textContent = rijeci[ri]; rw.classList.remove('van'); void rw.offsetWidth; rw.classList.add('u'); }, 400);
-  }, 2600);
+
 
   /* smooth scroll */
   var lenis = null;
