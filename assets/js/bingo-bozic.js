@@ -70,8 +70,28 @@
 @keyframes bb-trep { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 .bb-lampice .bb-kugla { transform-box: view-box; animation: bb-njihaj 3.4s ease-in-out infinite; }
 @keyframes bb-njihaj { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+.bb-jelka { position: absolute; bottom: env(safe-area-inset-bottom, 0px); transform-origin: 50% 100%; transform: scale(.6); opacity: 0; transition: transform .6s cubic-bezier(.3,1.6,.5,1) 1.2s, opacity .3s 1.2s; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.bb-lampice.upaljeno .bb-jelka { transform: none; opacity: 1; }
+.bb-jelka svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bb-lampice.trepere .bb-jelka .bb-t0, .bb-lampice.trepere .bb-jelka .bb-t2 { animation: bb-trep 1.6s ease-in-out infinite; }
+.bb-lampice.trepere .bb-jelka .bb-t1, .bb-lampice.trepere .bb-jelka .bb-t3 { animation: bb-trep 1.6s ease-in-out .8s infinite; }
+.bb-scena { position: fixed; inset: 0; z-index: 38; pointer-events: none; overflow: hidden; contain: strict; }
+.bb-scena * { pointer-events: none; }
+.bb-scena canvas { position: absolute; left: 0; top: 0; }
+.bb-viri { position: absolute; width: 130px; height: 162px; transition: transform .8s cubic-bezier(.3,1.35,.5,1); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.bb-viri svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bb-viri-l { left: 0; transform-origin: 0 100%; transform: translateX(-115%) rotate(28deg); }
+.bb-viri-l.van { transform: translateX(-30%) rotate(24deg); }
+.bb-viri-d { right: 0; transform-origin: 100% 100%; transform: translateX(115%) rotate(-28deg); }
+.bb-viri-d.van { transform: translateX(30%) rotate(-24deg); }
+.bb-viri-d svg { transform: scaleX(-1); }
+.bb-viri .bb-ruka { transform-box: view-box; transform-origin: 1160px 650px; animation: bb-mase-brzo 1.1s ease-in-out infinite; }
+@keyframes bb-mase-brzo { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(10deg); } }
+.bb-viri .bb-nos-sjaj { animation: bb-trep 1s ease-in-out infinite; }
+@media (max-width: 600px) { .bb-viri { width: 100px; height: 125px; } }
 @media (prefers-reduced-motion: reduce) {
   .bb-lik .bb-ruka, .bb-lampice.trepere [class*="bb-t"], .bb-lampice .bb-kugla, .bb-lik.upaljeno .bb-iskra { animation: none !important; }
+  .bb-jelka { transition: none; }
   .bb-lampice .bb-b, .bb-lampice .bb-b .bb-g { transition: none; }
 }
 `;
@@ -82,11 +102,83 @@
   const UTIKAC_ON = { x: 600, y: 716, r: 0 };  // zataknut u utičnicu
   const crvena = '#c8313a', tamnoCrvena = '#97222b', bijela = '#ffffff', teal = '#0e4f47', zelena = '#3faf7f', ink = '#112116';
 
+  // Bingo u kostimu. kostim: 'mraz' (Djed Mraz) ili 'rudolf' (sob Rudolf); lice: 'oba' (iskopčan + sretan) ili 'sretan'
+  const figura = (kostim, lice) => {
+    const r = kostim === 'rudolf';
+    const odijelo = r ? '#8a5a2f' : crvena, sjena = r ? '#6b4220' : tamnoCrvena, saka = r ? '#3a2614' : zelena;
+    const manzeta = r ? '' : bijela;
+    const antler = (m) => {
+      const x = (v) => (m ? 2000 - v : v);
+      const d = `M${x(905)} 300 C${x(895)} 250 ${x(870)} 215 ${x(832)} 186 M${x(874)} 226 C${x(884)} 198 ${x(880)} 176 ${x(866)} 158 M${x(892)} 262 C${x(866)} 252 ${x(846)} 254 ${x(826)} 266`;
+      return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="36"/><path d="${d}" fill="none" stroke="#a8743f" stroke-width="20"/>`;
+    };
+    return `
+  <g stroke="${ink}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    ${r ? antler(false) + antler(true) : ''}
+    <!-- noge i čizme / kopita -->
+    <path d="M868 820 L990 820 L955 918 L905 918 Z" fill="${r ? odijelo : teal}"/>
+    <path d="M1010 820 L1132 820 L1095 918 L1045 918 Z" fill="${r ? odijelo : teal}"/>
+    ${r ? `<path d="M896 880 L966 880 L955 918 L905 918 Z" fill="${saka}"/><path d="M1034 880 L1104 880 L1095 918 L1045 918 Z" fill="${saka}"/>`
+        : `<path d="M893 880 L968 880 L960 918 L878 918 Q868 896 893 880 Z" fill="${ink}"/><path d="M1032 880 L1108 880 Q1132 896 1122 918 L1040 918 Z" fill="${ink}"/>`}
+    <!-- lijeva ruka -->
+    <path d="M840 612 C790 640 760 700 752 770 C748 800 760 820 785 822 C808 824 818 806 820 785 C826 740 840 705 872 680 Z" fill="${odijelo}"/>
+    <path d="M756 760 C748 800 760 822 786 822 C808 822 818 806 820 784 Z" fill="${saka}"/>
+    ${manzeta ? `<path d="M751 748 L823 768 L820 792 L753 772 Z" fill="${manzeta}" stroke-width="10"/>` : ''}
+    <!-- desna ruka (maše) -->
+    <g class="bb-ruka">
+      <path d="M1150 618 L1170 720 C1215 700 1255 668 1282 620 C1300 588 1305 560 1290 540 C1272 520 1245 528 1236 550 C1222 590 1196 612 1150 618 Z" fill="${odijelo}"/>
+      <path d="M1236 552 C1245 528 1272 520 1290 540 C1306 560 1300 590 1284 616 Z" fill="${saka}"/>
+      ${manzeta ? `<path d="M1228 566 L1294 598 L1282 622 L1222 590 Z" fill="${manzeta}" stroke-width="10"/>` : ''}
+    </g>
+    <!-- trup -->
+    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="${odijelo}"/>
+    <path d="M1000 690 L1175 600 L1140 830 L1060 830 Z" fill="${sjena}" stroke="none"/>
+    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="none"/>
+    ${r ? `<path d="M930 830 L930 700 Q1000 660 1070 700 L1070 830 Z" fill="#e2c39b"/>
+           <path d="M958 815 L958 745 L1000 790 L1042 745 L1042 815" fill="none" stroke-width="14" stroke-linejoin="miter"/>`
+        : `<path d="M846 742 L1154 742 L1149 774 L851 774 Z" fill="${ink}" stroke-width="6"/>
+           <path d="M857 796 L1143 796 L1140 830 L860 830 Z" fill="${bijela}" stroke-width="10"/>
+           <path d="M944 772 L944 720 L1000 696 L1056 720 L1056 772 Z" fill="#f2c14e"/>
+           <path d="M962 762 L962 732 L1000 756 L1038 732 L1038 762" fill="none" stroke-width="11" stroke-linejoin="miter"/>`}
+    <!-- glava -->
+    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="${teal}"/>
+    <path d="M1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L1060 595 L1150 470 L1130 330 Z" fill="#93beb2" stroke="none"/>
+    ${r ? `<path d="M885 285 L1115 285 L1090 330 L910 330 Z" fill="${zelena}" stroke="none"/>` : ''}
+    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="none"/>
+    ${r ? `<path d="M818 360 C770 330 740 300 735 270 C770 270 810 290 838 330 Z" fill="#a8743f"/><path d="M1182 360 C1230 330 1260 300 1265 270 C1230 270 1190 290 1162 330 Z" fill="#a8743f"/>`
+        : `<path d="M800 400 L765 420 L758 480 L795 505 Z" fill="${zelena}"/><path d="M1200 400 L1235 420 L1242 480 L1205 505 Z" fill="${zelena}"/>`}
+    <rect x="848" y="340" width="304" height="232" rx="58" fill="#e8f2f1"/>
+    ${r ? `<path d="M850 588 L1150 588 L1145 618 L855 618 Z" fill="${crvena}" stroke-width="10"/><circle cx="1000" cy="640" r="24" fill="#f2c14e" stroke-width="10"/><path d="M990 646 L1010 646" stroke-width="7"/>`
+        : `<path d="M838 500 C826 600 872 688 936 704 Q968 730 1000 712 Q1032 730 1064 704 C1128 688 1174 600 1162 500 C1146 540 1118 556 1090 548 Q1000 578 910 548 C882 556 854 540 838 500 Z" fill="${bijela}"/>
+           <circle cx="1238" cy="300" r="62" fill="url(#bb-sjaj-g)" stroke="none" class="bb-sjaj"/>
+           <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="${crvena}"/>
+           <path d="M1060 166 C1150 176 1212 224 1238 288 L1206 298 C1188 262 1160 246 1128 240 C1120 210 1096 186 1060 166 Z" fill="${tamnoCrvena}" stroke="none"/>
+           <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="none"/>
+           <rect x="812" y="268" width="376" height="54" rx="27" fill="${bijela}"/>
+           <circle cx="1236" cy="300" r="30" fill="${bijela}"/>`}
+  </g>
+  ${lice === 'oba' ? `<g class="bb-off">
+    <ellipse cx="914" cy="438" rx="17" ry="26" fill="${ink}"/>
+    <ellipse cx="1058" cy="438" rx="17" ry="26" fill="${ink}"/>
+    <path d="M974 514 Q1000 502 1026 514" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
+  </g>` : ''}
+  <g class="${lice === 'oba' ? 'bb-on' : ''}" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round">
+    <path d="M906 ${r ? 424 : 444} Q928 ${r ? 392 : 412} 950 ${r ? 424 : 444}"/>
+    <path d="M1050 ${r ? 424 : 444} Q1072 ${r ? 392 : 412} 1094 ${r ? 424 : 444}"/>
+    <path d="M962 ${r ? 518 : 498} Q1000 ${r ? 556 : 540} 1038 ${r ? 518 : 498}" stroke-width="10"/>
+  </g>
+  <ellipse cx="903" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
+  <ellipse cx="1097" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
+  ${r ? `<circle class="bb-nos-sjaj" cx="1000" cy="470" r="70" fill="url(#bb-nos-g)"/><circle cx="1000" cy="470" r="27" fill="#e5262f" stroke="${ink}" stroke-width="10"/><circle cx="991" cy="461" r="8" fill="#ff8a8f"/>` : ''}`;
+  };
+  const defsLika = `<defs>
+    <radialGradient id="bb-sjaj-g"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bb-nos-g"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
+  </defs>`;
+
   const lik = `
 <svg viewBox="525 150 800 785" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="bb-sjaj-g"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
-  </defs>
+  ${defsLika}
   <g stroke="${ink}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
     <!-- zid i utičnica -->
     <rect x="532" y="600" width="34" height="325" rx="10" fill="#e8f2f1"/>
@@ -94,7 +186,6 @@
     <line x1="594" y1="704" x2="594" y2="710" stroke-width="8"/>
     <line x1="594" y1="722" x2="594" y2="728" stroke-width="8"/>
     <g class="bb-iskra" stroke="#ffc83d" stroke-width="8"><path d="M560 668 L548 652 M598 664 L604 646 M572 762 L560 778 M612 760 L624 774" fill="none"/></g>
-
     <!-- kabel s lampicama (put i položaj računa skripta) -->
     <path class="bb-kabel" d="" fill="none" stroke-width="7"/>
     <g class="bb-zarulje"></g>
@@ -104,67 +195,8 @@
       <path d="M0 -24 L46 -18 Q62 -14 62 0 Q62 14 46 18 L0 24 Z" fill="${teal}"/>
       <path d="M10 -14 L40 -10" stroke="${zelena}" stroke-width="6"/>
     </g>
-
-    <!-- noge i čizme -->
-    <path d="M868 820 L990 820 L955 918 L905 918 Z" fill="${teal}"/>
-    <path d="M1010 820 L1132 820 L1095 918 L1045 918 Z" fill="${teal}"/>
-    <path d="M893 880 L968 880 L960 918 L878 918 Q868 896 893 880 Z" fill="${ink}"/>
-    <path d="M1032 880 L1108 880 Q1132 896 1122 918 L1040 918 Z" fill="${ink}"/>
-
-    <!-- lijeva ruka (drži kabel) -->
-    <path d="M840 612 C790 640 760 700 752 770 C748 800 760 820 785 822 C808 824 818 806 820 785 C826 740 840 705 872 680 Z" fill="${crvena}"/>
-    <path d="M756 760 C748 800 760 822 786 822 C808 822 818 806 820 784 Z" fill="${zelena}"/>
-    <path d="M751 748 L823 768 L820 792 L753 772 Z" fill="${bijela}" stroke-width="10"/>
-
-    <!-- desna ruka (maše dok je iskopčan) -->
-    <g class="bb-ruka">
-      <path d="M1150 618 L1170 720 C1215 700 1255 668 1282 620 C1300 588 1305 560 1290 540 C1272 520 1245 528 1236 550 C1222 590 1196 612 1150 618 Z" fill="${crvena}"/>
-      <path d="M1236 552 C1245 528 1272 520 1290 540 C1306 560 1300 590 1284 616 Z" fill="${zelena}"/>
-      <path d="M1228 566 L1294 598 L1282 622 L1222 590 Z" fill="${bijela}" stroke-width="10"/>
-    </g>
-
-    <!-- odijelo -->
-    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="${crvena}"/>
-    <path d="M1000 690 L1175 600 L1140 830 L1060 830 Z" fill="${tamnoCrvena}" stroke="none"/>
-    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="none"/>
-    <path d="M846 742 L1154 742 L1149 774 L851 774 Z" fill="${ink}" stroke-width="6"/>
-    <path d="M857 796 L1143 796 L1140 830 L860 830 Z" fill="${bijela}" stroke-width="10"/>
-    <path d="M944 772 L944 720 L1000 696 L1056 720 L1056 772 Z" fill="#f2c14e"/>
-    <path d="M962 762 L962 732 L1000 756 L1038 732 L1038 762" fill="none" stroke-width="11" stroke-linejoin="miter"/>
-
-    <!-- glava -->
-    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="${teal}"/>
-    <path d="M1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L1060 595 L1150 470 L1130 330 Z" fill="#93beb2" stroke="none"/>
-    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="none"/>
-    <path d="M800 400 L765 420 L758 480 L795 505 Z" fill="${zelena}"/>
-    <path d="M1200 400 L1235 420 L1242 480 L1205 505 Z" fill="${zelena}"/>
-    <rect x="848" y="340" width="304" height="232" rx="58" fill="#e8f2f1"/>
-
-    <!-- brada -->
-    <path d="M838 500 C826 600 872 688 936 704 Q968 730 1000 712 Q1032 730 1064 704 C1128 688 1174 600 1162 500 C1146 540 1118 556 1090 548 Q1000 578 910 548 C882 556 854 540 838 500 Z" fill="${bijela}"/>
-
-    <!-- kapa -->
-    <circle cx="1238" cy="300" r="62" fill="url(#bb-sjaj-g)" stroke="none" class="bb-sjaj"/>
-    <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="${crvena}"/>
-    <path d="M1060 166 C1150 176 1212 224 1238 288 L1206 298 C1188 262 1160 246 1128 240 C1120 210 1096 186 1060 166 Z" fill="${tamnoCrvena}" stroke="none"/>
-    <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="none"/>
-    <rect x="812" y="268" width="376" height="54" rx="27" fill="${bijela}"/>
-    <circle cx="1236" cy="300" r="30" fill="${bijela}"/>
   </g>
-
-  <!-- lice: iskopčan (gleda prema utikaču) i ukopčan (sretan) -->
-  <g class="bb-off">
-    <ellipse cx="914" cy="438" rx="17" ry="26" fill="${ink}"/>
-    <ellipse cx="1058" cy="438" rx="17" ry="26" fill="${ink}"/>
-    <path d="M974 514 Q1000 502 1026 514" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
-  </g>
-  <g class="bb-on" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round">
-    <path d="M906 444 Q928 412 950 444"/>
-    <path d="M1050 444 Q1072 412 1094 444"/>
-    <path d="M962 498 Q1000 540 1038 498" stroke-width="10"/>
-  </g>
-  <ellipse cx="903" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
-  <ellipse cx="1097" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
+  ${figura('mraz', 'oba')}
 </svg>`;
 
   /* ---------- kabel: kubna krivulja od rukavice do utikača, s 5 žaruljica ---------- */
@@ -273,8 +305,160 @@
     bocno(desno, 'd').forEach((p) => zarulja(desno, p.x, p.y, 90, i++, vidljivo(p) ? red++ : red));
 
     box.append(lijevo, gore, desno);
+    postaviJelke(box, W);
     if (!lampice) { lampice = box; document.body.append(box); }
   };
+
+  /* ---------- jelkice ---------- */
+  const zvijezda = (cx, cy, rv) => {
+    let d = '';
+    for (let k = 0; k < 10; k++) {
+      const rr = k % 2 ? rv * .45 : rv, a = -Math.PI / 2 + k * Math.PI / 5;
+      d += `${k ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)} `;
+    }
+    return `<path d="${d}Z" fill="#f2c14e" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  };
+  const kuglice = (tocke) => tocke.map(([x, y], k) => `<circle class="bb-t${k % 4}" cx="${x}" cy="${y}" r="3.6" fill="${BOJE[k % 3]}" stroke="${ink}" stroke-width="1.5"/>`).join('');
+  const jelka = () => `<svg viewBox="0 0 100 124" aria-hidden="true">
+    <g stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+      <rect x="43" y="104" width="14" height="16" fill="#6b4220"/>
+      ${[[12, 108, 88, 50], [20, 80, 80, 30], [27, 54, 73, 12]].map(([l, y, d, t]) => `<path d="M50 ${t} L${d} ${y} L${l} ${y} Z" fill="#1f7a5c"/><path d="M50 ${t} L${d} ${y} L50 ${y} Z" fill="${zelena}" stroke="none"/><path d="M50 ${t} L${d} ${y} L${l} ${y} Z" fill="none"/>`).join('')}
+    </g>
+    ${kuglice([[30, 100], [64, 98], [80, 104], [40, 72], [62, 70], [46, 46], [58, 40]])}
+    ${zvijezda(50, 11, 10)}
+  </svg>`;
+  // Bingo prerušen u jelku: jelka s njegovim ekranom-licem i nožicama
+  const bingoJelka = () => `<svg viewBox="0 0 100 132" aria-hidden="true">
+    <g stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+      <path d="M36 110 L46 110 L44 126 L33 126 Z M54 110 L64 110 L67 126 L56 126 Z" fill="${teal}"/>
+      <path d="M50 12 L72 46 L64 46 L84 80 L74 80 L94 112 L6 112 L26 80 L16 80 L36 46 L28 46 Z" fill="#1f7a5c"/>
+      <path d="M50 12 L72 46 L64 46 L84 80 L74 80 L94 112 L50 112 Z" fill="${zelena}" stroke="none"/>
+      <path d="M50 12 L72 46 L64 46 L84 80 L74 80 L94 112 L6 112 L26 80 L16 80 L36 46 L28 46 Z" fill="none"/>
+      <rect x="30" y="60" width="40" height="31" rx="9" fill="#e8f2f1"/>
+    </g>
+    <ellipse cx="42" cy="72" rx="2.6" ry="3.9" fill="${ink}"/><ellipse cx="58" cy="72" rx="2.6" ry="3.9" fill="${ink}"/>
+    <ellipse cx="37" cy="81" rx="3" ry="1.7" fill="#d9a2a3"/><ellipse cx="63" cy="81" rx="3" ry="1.7" fill="#d9a2a3"/>
+    <path d="M45 80 Q50 85 55 80" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+    ${kuglice([[18, 106], [36, 102], [66, 103], [84, 107], [30, 76], [72, 74], [44, 44], [58, 38]])}
+    <circle cx="50" cy="9" r="11" fill="url(#bb-sjaj-3)" class="bb-g"/>
+    ${zvijezda(50, 10, 10)}
+  </svg>`;
+  const postaviJelke = (box, W) => {
+    const mob = W < 700;
+    const jelke = mob
+      ? [{ x: 116, h: 56, b: 1 }]
+      : [{ x: 150, h: 92, b: 1 }, { x: W - 250, h: 58, b: 0 }, { x: W - 196, h: 82, b: 0 }];
+    jelke.forEach((j) => {
+      const el = document.createElement('div');
+      el.className = 'bb-jelka';
+      el.style.cssText = `left:${j.x}px;height:${j.h}px;width:${Math.round(j.h * .78)}px`;
+      el.innerHTML = j.b ? bingoJelka() : jelka();
+      box.append(el);
+    });
+  };
+
+  /* ---------- pahulje (canvas, samo dok su lampice upaljene) ---------- */
+  let scena = null, platno = null, ctx = null, pahulje = [], snijegRaf = 0, zadnje = 0;
+  const pripremiScenu = () => {
+    if (scena) return;
+    scena = document.createElement('div');
+    scena.className = 'bb-scena';
+    scena.setAttribute('aria-hidden', 'true');
+    platno = document.createElement('canvas');
+    scena.append(platno);
+    document.body.append(scena);
+    ctx = platno.getContext('2d');
+    velicinaPlatna();
+  };
+  const velicinaPlatna = () => {
+    if (!platno) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    platno.width = W * dpr; platno.height = H * dpr;
+    platno.style.width = W + 'px'; platno.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(18, Math.min(70, Math.round((W * H) / 22000)));
+    while (pahulje.length < n) pahulje.push(novaPahulja(true));
+    pahulje.length = n;
+  };
+  const novaPahulja = (bilogdje) => {
+    const zvj = Math.random() < .22;
+    return {
+      x: Math.random() * innerWidth, y: bilogdje ? Math.random() * innerHeight : -12,
+      r: zvj ? 4.5 + Math.random() * 2.5 : 1.4 + Math.random() * 2.2,
+      v: .35 + Math.random() * .55, f: Math.random() * 6.28, a: .4 + Math.random() * .8, zvj,
+      rot: Math.random() * 6.28,
+    };
+  };
+  const crtajSnijeg = (sad) => {
+    const dt = Math.min(3, zadnje ? (sad - zadnje) / 16.7 : 1);
+    zadnje = sad;
+    const W = innerWidth, H = innerHeight;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    for (const p of pahulje) {
+      p.y += p.v * dt * (p.zvj ? .8 : 1);
+      p.f += .012 * dt;
+      p.x += Math.sin(p.f) * p.a * .5 * dt;
+      p.rot += .006 * dt;
+      if (p.y > H + 12) Object.assign(p, novaPahulja(false));
+      if (p.zvj) {
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.strokeStyle = 'rgba(120,150,160,.55)'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.moveTo(-p.r * Math.cos(a), -p.r * Math.sin(a)); ctx.lineTo(p.r * Math.cos(a), p.r * Math.sin(a)); }
+        ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+        ctx.fillStyle = '#fff'; ctx.fill();
+        ctx.strokeStyle = 'rgba(120,150,160,.45)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+    snijegRaf = requestAnimationFrame(crtajSnijeg);
+  };
+  const pokreniSnijeg = () => {
+    if (mirno || snijegRaf || document.hidden) return;
+    pripremiScenu();
+    zadnje = 0;
+    snijegRaf = requestAnimationFrame(crtajSnijeg);
+  };
+  const zaustaviSnijeg = () => {
+    cancelAnimationFrame(snijegRaf); snijegRaf = 0;
+    if (ctx) ctx.clearRect(0, 0, innerWidth, innerHeight);
+  };
+
+  /* ---------- Bingo Djed Mraz i Bingo Rudolf povremeno provire sa strane i mahnu ---------- */
+  let viriT = 0, viriBroj = 0;
+  const provir = () => {
+    if (!upaljeno || document.hidden) return zakaziProvir();
+    pripremiScenu();
+    const kostim = viriBroj % 2 ? 'rudolf' : 'mraz';
+    const strana = viriBroj % 4 < 2 ? (viriBroj % 2 ? 'd' : 'l') : (viriBroj % 2 ? 'l' : 'd');
+    viriBroj++;
+    const el = document.createElement('div');
+    el.className = `bb-viri bb-viri-${strana}`;
+    el.style.top = Math.round(innerHeight * (.18 + Math.random() * .34)) + 'px';
+    el.innerHTML = `<svg viewBox="700 140 640 800" aria-hidden="true">${defsLika}${figura(kostim, 'sretan')}</svg>`;
+    scena.append(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('van')));
+    setTimeout(() => el.classList.remove('van'), 3600);
+    setTimeout(() => el.remove(), 4600);
+    zakaziProvir();
+  };
+  const zakaziProvir = (prvi) => {
+    clearTimeout(viriT);
+    if (mirno) return;
+    viriT = setTimeout(provir, prvi ? 3500 : 16000 + Math.random() * 14000);
+  };
+  const zaustaviProvir = () => {
+    clearTimeout(viriT);
+    if (scena) scena.querySelectorAll('.bb-viri').forEach((e) => e.remove());
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) zaustaviSnijeg(); else if (upaljeno) pokreniSnijeg();
+  });
 
   /* ---------- sastavljanje ---------- */
   const st = document.createElement('style');
@@ -373,6 +557,8 @@
       void lampice.offsetWidth;
       lampice.classList.add('upaljeno');
       if (!mirno) setTimeout(() => lampice && upaljeno && lampice.classList.add('trepere'), odmah ? 300 : 2200);
+      setTimeout(() => { if (upaljeno) pokreniSnijeg(); }, odmah ? 0 : 1400);
+      zakaziProvir(true);
     };
     if (odmah) kraj(); else { sakrij(); pomakni(UTIKAC_OFF, UTIKAC_ON, () => { kraj(); kazi('Eto, sad svijetli! Sretni blagdani od TMBinga.', 4500); }); }
   };
@@ -383,6 +569,8 @@
     omot.classList.remove('upaljeno');
     bojaj(false);
     if (lampice) lampice.classList.remove('upaljeno', 'trepere');
+    zaustaviSnijeg();
+    zaustaviProvir();
     pomakni(UTIKAC_ON, UTIKAC_OFF, () => {});
   };
   gumb.addEventListener('click', () => (upaljeno ? ugasi() : upali(false)));
@@ -391,7 +579,7 @@
   let rt = 0;
   window.addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { if (lampice && sirina !== window.innerWidth) { izgradiLampice(); if (upaljeno) lampice.classList.add('upaljeno', 'trepere'); } }, 150);
+    rt = setTimeout(() => { if (scena) velicinaPlatna(); if (lampice && sirina !== window.innerWidth) { izgradiLampice(); if (upaljeno) lampice.classList.add('upaljeno', 'trepere'); } }, 150);
   });
 
   // obavijest o kolačićima je isto dolje lijevo: Bingo stoji iznad nje dok je vidljiva
