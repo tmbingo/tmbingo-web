@@ -24,7 +24,7 @@ export const VRIJEDI_OD = { datum: '2026-12-01', vrijeme: '18:00' };
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
   jednokratno: 'Jednokratne usluge',
-  seo: 'SEO optimizacija (mjesečno bez obveze trajanja, promjene se vide nakon otprilike 3 mjeseca)',
+  seo: 'SEO optimizacija (mjesečno, minimalno 3 mjeseca jer se promjene vide nakon otprilike 3 mjeseca)',
   zakon: 'Cjenik i bazna cijena za tvoj web',
 };
 
