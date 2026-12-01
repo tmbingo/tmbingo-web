@@ -227,30 +227,6 @@
    },
    {
     "@type": "Question",
-    "name": "Zašto je tako povoljno?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Administraciju, tekstove i komunikaciju radi AI, pa Tonći svaki dan dizajnira umjesto da piše mailove. Ušteda ide tebi."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Zašto samo 10 klijenata mjesečno?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Jer dizajn radi čovjek. Preko 10 ne bismo stigli raditi kvalitetno. Kad su mjesta popunjena, stavljamo te na listu za idući mjesec."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Zašto komunikacija ide e-mailom?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Zbog transparentnosti. Svaki dogovor, rok i izmjena ostaju zapisani."
-    }
-   },
-   {
-    "@type": "Question",
     "name": "Mogu li pauzirati ili otkazati?",
     "acceptedAnswer": {
      "@type": "Answer",
@@ -262,15 +238,7 @@
     "name": "Radite li izradu web stranica samo za Zadar?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Sjedište nam je u Zadru i najviše radimo za firme iz Zadra i okolice, ali radimo i za klijente iz cijele Hrvatske, jer se sve dogovara e-mailom i video pozivom. Više o tome na stranici izrada web stranica u Zadru."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Imate li cjenik s baznim cijenama?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Da. Sve cijene, bazne cijene i rokovi su na stranici Cjenik (tmbingo.com/cjenik/), a isti cjenik je i u CSV datoteci. Ako ga trebaš i za svoj web, CSV cjenik i baznu cijenu postavljamo za 94 € u 2 radna dana."
+     "text": "Sjedište nam je u Zadru i najviše radimo za firme iz Zadra i okolice, ali radimo i za klijente iz cijele Hrvatske, jer se sve dogovara pisanim putem, e-mailom. Više o tome na stranici izrada web stranica u Zadru."
     }
    },
    {
@@ -300,7 +268,7 @@ html, body { margin: 0; }
   --ink: #0b0b0b;
   --white: #ffffff;
   --grey: #d4d4d4;
-  --mid: #8a8a8a;
+  --mid: #757575;
   --line: rgba(0,0,0,.14);
   --line-d: rgba(255,255,255,.18);
   --green: #3faf7f;
@@ -408,14 +376,6 @@ html.no-pre .pre { display: none; }
 .bleed img, .bleed video { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
 .bleed .lbl { position: absolute; left: var(--gx); top: 16px; z-index: 2; color: var(--white); background: #000; padding: 2px 6px; }
 
-/* Services list (scroll-linked) */
-.svc { padding-block: 16px 140px; }
-.svc .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-bottom: 120px; }
-.svc .head > :first-child { grid-column: 1 / span 6; }
-.svc .head > :last-child { grid-column: 7 / span 3; }
-.svc ol { grid-column: 1 / span 6; list-style: none; margin: 0; padding: 0; }
-.svc li { font: 500 clamp(40px, 5.4vw, 80px)/1 var(--body); letter-spacing: -.01em; color: var(--grey); transition: color .35s ease; }
-.svc li.on { color: var(--ink); }
 .blog { padding-block: 120px 40px; }
 .blog .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-bottom: 48px; }
 .blog .head > :first-child { grid-column: 1 / span 6; }
@@ -428,12 +388,6 @@ html.no-pre .pre { display: none; }
 a.u { border-bottom: 1px solid currentColor; }
 a.u:hover { color: var(--green); }
 @media (max-width: 800px) { .blog .head > :first-child { grid-column: 1 / span 3; } .blog .head > :last-child { grid-column: 4 / span 3; } .blog .posts, .blog .more { grid-column: 1 / -1; } .blog .posts a { grid-template-columns: 1fr; gap: 4px; } }
-.svc li a { transition: color .2s ease; }
-.svc li a:hover { color: var(--green); }
-.svc .thumbs { grid-column: 7 / span 2; position: sticky; top: 40vh; align-self: start; aspect-ratio: 1; max-width: 100%; }
-.svc .thumbs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
-.svc .thumbs img.on { opacity: 1; }
-@media (max-width: 800px) { .svc ol { grid-column: 1 / span 4; } .svc .thumbs { grid-column: 5 / span 2; } .svc .head > :first-child { grid-column: 1 / span 3; } .svc .head > :last-child { grid-column: 4 / span 3; } }
 
 /* Dark package section */
 .dark { background: var(--black); color: var(--white); }
@@ -551,6 +505,99 @@ a.u:hover { color: var(--green); }
 .ft .bottom > :nth-child(1) { grid-column: 1 / span 2; } .ft .bottom > :nth-child(2) { grid-column: 3 / span 4; } .ft .bottom > :nth-child(3) { grid-column: 7 / -1; }
 @media (max-width: 800px) { .ft .bottom > :nth-child(1) { grid-column: 1 / span 3; } .ft .bottom > :nth-child(2) { grid-column: 4 / span 3; } .ft .bottom > :nth-child(3) { grid-column: 1 / -1; } }
 
+/* Hero: rečenica koja se mijenja */
+.hero { background: #050505; }
+.hero::after { display: none; }
+.hero-glow { position: absolute; inset: -20%; background: radial-gradient(38% 45% at 78% 70%, rgba(63,175,127,.28), transparent 70%), radial-gradient(30% 35% at 10% 20%, rgba(63,175,127,.10), transparent 70%); pointer-events: none; }
+.hero h1.h1-big { grid-column: 1 / span 10; max-width: 18ch; align-self: end; font: 500 clamp(44px, 6.4vw, 112px)/.98 var(--body); letter-spacing: -.035em; text-wrap: balance; }
+.hero .stage { grid-template-rows: 1fr auto auto; row-gap: 36px; }
+.hero-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.55) 38%, rgba(5,5,5,0) 70%), linear-gradient(0deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,0) 45%); }
+@media (max-width: 800px) { .hero-shade { background: linear-gradient(0deg, rgba(5,5,5,.96) 0%, rgba(5,5,5,.8) 50%, rgba(5,5,5,.1) 80%); } }
+.hero .side { grid-column: 6 / -1; max-width: none; display: grid; justify-items: start; gap: 22px; }
+.hero .lead { font: 400 clamp(19px, 1.7vw, 27px)/1.35 var(--body); color: #d6d6d6; max-width: 40ch; text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+/* Hero: tri činjenice + upit */
+.facts li::before { content: "● "; color: var(--green); }
+@media (max-width: 800px) { .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 20px; } .hero h1.h1-big { grid-column: 1 / -1; font-size: clamp(38px, 11vw, 60px); } .hero .lead { font-size: 17px; } .hero .side { display: grid; justify-items: start; grid-column: 1 / -1; align-self: start; gap: 14px; margin-bottom: 8px; } .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; } }
+
+/* Kako radimo: jedan red */
+.steps { list-style: none; margin: -72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); }
+.steps li { padding-top: 12px; font: 500 18px/1.25 var(--body); display: grid; gap: 6px; }
+.steps li .lbl { color: var(--mid); font-size: 12px; }
+@media (max-width: 800px) { .steps { margin-top: -40px; grid-template-columns: 1fr 1fr; row-gap: 20px; } }
+
+/* Usluge i cijene: horizontalni klizač, aktivna kartica u sredini */
+.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px; overflow: hidden; height: max(100svh, 640px); display: flex; flex-direction: column; position: relative; }
+.usl > :not(.usl-bg) { position: relative; z-index: 1; }
+.usl-bg { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; margin: 0; pointer-events: none; overflow: hidden; }
+.usl-bg span { font: 700 200px/.9 var(--mark); letter-spacing: -.05em; white-space: nowrap; color: rgba(255,255,255,.07); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (max-width: 800px) { .usl-bg span { white-space: normal; text-align: center; font-size: 25vw !important; line-height: .88; padding-inline: 8px; overflow-wrap: anywhere; } }
+.usl-bg.mijena span { opacity: 0; transform: translateY(24px); }
+.usl-after { background: #e9efec; padding-block: 8px 72px; }
+.usl-head { align-items: start; row-gap: 12px; flex: none; }
+.usl-head .tabs { grid-column: 3 / -1; }
+.usl-head .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.usl-head .tabs button { background: transparent; color: var(--white); border: 1px solid var(--line-d); padding: 10px 14px; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.usl-head .tabs button span { color: var(--mid); margin-left: 6px; }
+.usl-head .tabs button:hover { border-color: var(--white); }
+.usl-head .tabs button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
+.usl-head .tabs button.on span { color: var(--green); }
+.usl-track .uk[hidden] { display: none !important; }
+.usl-bar a.u:hover { color: var(--green); }
+@media (max-width: 800px) { .usl-head .tabs { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-bar .c7 { display: none; } .usl-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-head .tabs button { flex: none; } }
+.usl-track { --w: min(400px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50vw - var(--w) / 2); flex: 1 1 auto; min-height: 0; align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.usl-track::-webkit-scrollbar { display: none; }
+.uk { flex: 0 0 var(--w); height: min(500px, 100%); overflow: hidden; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
+.uk.on { transform: none; opacity: 1; cursor: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.uk-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
+.uk-top i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.uk.on .uk-top { color: var(--ink); }
+.uk.on .uk-top i { background: var(--green); }
+.uk h3 { margin: 40px 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
+.uk h3 a:hover { color: var(--green); }
+.uk-t { align-self: end; margin: 24px 0 0; max-width: 34ch; color: #444; font-size: 16px; line-height: 1.45; }
+.uk-c { display: grid; gap: 4px; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.uk-c b { font: 500 clamp(34px, 3vw, 44px)/1 var(--body); letter-spacing: -.03em; margin-bottom: 6px; }
+.uk-c small { font-size: 11px; }
+.uk-c .rt { color: #23855c; }
+.uk-vise { justify-self: start; margin-bottom: 18px; font-size: 12px; border-bottom: 1px solid currentColor; }
+.uk-vise:hover { color: var(--green); }
+.uk.on { cursor: pointer; }
+.uk-nav { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -20px; border-top: 1px solid var(--line); }
+.uk-nav button { background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; color: inherit; padding: 16px 20px; display: flex; justify-content: space-between; cursor: pointer; }
+.uk-nav button + button { border-left: 1px solid var(--line); }
+.uk-nav button:hover { color: var(--green); }
+.uk:not(.on) .uk-nav { visibility: hidden; }
+.usl-bar { flex: none; align-items: center; color: var(--ink); }
+.usl-dots { grid-column: 3 / span 4; display: flex; flex-wrap: wrap; gap: 6px; }
+.usl-dots i { width: 18px; height: 2px; background: rgba(0,0,0,.2); transition: background .3s, width .3s; }
+.usl-dots i.on { width: 36px; background: var(--ink); }
+.usl-note { color: #333; }
+.usl-note .note { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; max-width: 70ch; }
+.usl-note a { border-bottom: 1px solid currentColor; }
+@media (max-width: 800px) { .uk { height: min(480px, 100%); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
+
+/* Paketi: tri kartice */
+.paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.paket { padding-bottom: 120px; }
+@media (max-width: 1000px) { .paket .cards { grid-template-columns: 1fr; } }
+
+/* Radovi: tri u redu */
+.work .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .work .cases { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .work .cases { grid-template-columns: 1fr; } }
+
+/* Blog uz pitanja */
+.blog-mini { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: 64px; display: grid; gap: 14px; }
+.blog-mini .posts { border-top: 1px solid var(--line); }
+.blog-mini .posts a { display: grid; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--line); font: 500 17px/1.3 var(--body); }
+.blog-mini .posts a:hover { color: var(--green); }
+.blog-mini .posts span { font: 400 11px/1.6 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--mid); }
+.faq > .lbl { grid-row: 1; }
+.faq .qs { grid-row: 1 / span 2; }
+@media (max-width: 800px) { .blog-mini { grid-column: 1 / -1; grid-row: auto; } .faq .qs { grid-row: auto; } }
+
 /* premium web stranice: scroll sektor */
 .pm { position: relative; height: 320vh; background: var(--black); color: var(--white); }
 .pm-st { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1600px; }
@@ -590,7 +637,7 @@ a.u:hover { color: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   .pre { display: none; }
   .hero .bg img.on { animation: none; transform: none; }
-  .menu, .chip, .svc li, .svc .thumbs img { transition: none; }
+  .menu, .chip, .uk { transition: none; }
 }
 </style>
 </head>
@@ -601,34 +648,34 @@ a.u:hover { color: var(--green); }
   <div class="mask"><img src="assets/logo-light.png" alt=""></div>
 </div>
 
-<div class="chip" id="chip"><a href="#kontakt">Kontakt</a><button type="button" class="open-menu" aria-label="Otvori izbornik"><span><i></i><i></i></span></button></div>
+<div class="chip" id="chip"><a href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><button type="button" class="open-menu" aria-label="Otvori izbornik"><span><i></i><i></i></span></button></div>
 
-<div class="menu" id="menu" aria-hidden="true">
+<div class="menu" id="menu" aria-hidden="true" inert>
   <div class="grid"><span class="lbl c1">TMBingo</span><span class="lbl c3">Izbornik</span><button class="lbl close c11" type="button" id="closeMenu">Zatvori</button></div>
   <nav class="grid" aria-label="Izbornik"><div class="links full">
-    <a href="#usluge">Usluge</a><a href="#paket">Paket</a><a href="/cjenik/">Cjenik</a><a href="#radovi">Radovi</a><a href="#pitanja">Pitanja</a><a href="/blog/">Blog</a><a href="#kontakt">Kontakt</a><a href="/app/">Prijava</a>
+    <a href="#usluge">Usluge</a><a href="#paket">Paketi</a><a href="#radovi">Radovi</a><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="#kontakt">Kontakt</a><a href="/app/">Prijava</a>
   </div></nav>
   <div class="grid"><span class="lbl c1">info@tmbingo.com</span><span class="lbl c3 dim">Bez obveze trajanja · od 199 € / mj</span></div>
 </div>
 
 <header class="hero" id="vrh">
-  <div class="bg" id="heroBg" aria-hidden="true">
-    <img class="on" src="assets/hero-1.jpg" alt="">
-    <img src="assets/hero-2.jpg" alt="">
-    <img src="assets/hero-3.jpg" alt="">
-    <img src="assets/hero-4.jpg" alt="">
-    <img src="assets/hero-5.jpg" alt="">
-  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="hero-cv" id="heroCv" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="top grid">
     <a class="lbl c1" href="#vrh">TMBingo</a>
     <span class="lbl c3">Kreativni tim · <a class="by" href="https://studio23k.eu" target="_blank" rel="noopener">by Studio23k</a></span>
-    <nav class="lbl c7" aria-label="Glavna navigacija"><ul><li><a href="#usluge">Usluge</a></li><li><a href="#paket">Paket</a></li><li><a href="/cjenik/">Cjenik</a></li><li><a href="#radovi">Radovi</a></li><li><a href="#pitanja">Pitanja</a></li><li><a href="/blog/">Blog</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+    <nav class="lbl c7" aria-label="Glavna navigacija"><ul><li><a href="#usluge">Usluge</a></li><li><a href="#radovi">Radovi</a></li><li><a href="/cjenik/">Cjenik</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
     <button class="burger c11 open-menu" type="button" aria-label="Otvori izbornik"><i></i><i></i></button>
   </div>
   <div class="grid stage">
-    <h1 data-type-h>Tvoj kreativni tim u jednom paketu</h1>
-    <p class="side lbl">Izrada web stranica, dizajn i društvene mreže u Zadru. Web od 299 €, dvadeset godina iskustva, jedna mjesečna cijena.</p>
-    <div class="foot"><span class="lbl">od 199 € / mjesečno</span><a class="lbl" href="#tim">Kako radimo</a></div>
+    <h1 class="h1-big" data-ti="Web, brend i dizajn koji podižu vrijednost tvoje firme." data-vi="Web, brend i dizajn koji podižu vrijednost Vaše firme.">Web, brend i dizajn koji podižu vrijednost tvoje firme.</h1>
+    <div class="side">
+      <p class="lead">TMBingo je kreativni studio iz Zadra. Radimo web stranice, web trgovine, vizualne identitete, tiskovine i društvene mreže za firme, obrte i turizam diljem Hrvatske. AI nam ubrzava posao, a Tonći, dizajner i programer s 20 godina iskustva, osobno vodi i dorađuje svaki projekt.</p>
+      <ul class="facts lbl"><li>Ponuda u 24 h</li><li>Bez obveze trajanja</li><li>Plaćanje na rate</li></ul>
+      <a class="btn light" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a>
+    </div>
+    <div class="foot"><span class="lbl">Web od 299 € · paket od 199 € / mj</span><a class="lbl" href="#usluge">Usluge i cijene ↓</a></div>
   </div>
 </header>
 
@@ -636,42 +683,156 @@ a.u:hover { color: var(--green); }
   <section class="intro grid" id="tim">
     <p class="lbl c1" data-scramble>AI + čovjek</p>
     <p class="lbl c3" data-scramble>Tonći · 20 godina<br>dizajna i programiranja</p>
-    <h2 class="large"><img class="bingo-head" src="assets/bingo-ai/bingo-ai-avatar.svg" alt="" width="48" height="48" data-bingo-chat title="Razgovaraj s Bingom">Bingo, naš AI asistent, odgovara na upite i piše prve verzije tekstova. Tonći, dizajner i programer s 20 godina iskustva, svaki tekst pregleda i odobri, a dizajn i izradu radi osobno. Zato cijeli kreativni tim <span data-ti="dobivaš" data-vi="dobivate">dobivaš</span> za <span class="g">399 € mjesečno</span>.</h2>
+    <h2 class="large"><img class="bingo-head" src="assets/bingo-ai/bingo-ai-avatar.svg" alt="" width="48" height="48" data-bingo-chat title="Razgovaraj s Bingom">Bingo, naš AI asistent, odgovara na upite. Tonći, dizajner i programer s 20 godina iskustva, <span class="g">osobno radi dizajn i izradu</span>.</h2>
     <div class="upoznaj" id="upoznaj" hidden aria-live="polite">
       <img class="up-lik" src="assets/bingo-ai/bingo-ai-mase.svg" alt="" width="74" height="95">
       <div><p class="up-oblak"></p><div class="up-tijelo"></div></div>
     </div>
+    <ol class="steps full" aria-label="Kako radimo">
+      <li><span class="lbl">01</span>Upit e-mailom</li>
+      <li><span class="lbl">02</span>Prijedlog u Figmi</li>
+      <li><span class="lbl">03</span><span data-ti="Tvoje odobrenje" data-vi="Vaše odobrenje">Tvoje odobrenje</span></li>
+      <li><span class="lbl">04</span>Izrada</li>
+      <li><span class="lbl">05</span>Objava i održavanje</li>
+    </ol>
   </section>
 
-  <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.jpg"><source src="assets/studio.mp4" type="video/mp4"></video></div>
+  <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.webp"><source src="assets/studio.mp4" type="video/mp4"></video></div>
 
-  <section class="svc grid" id="usluge">
-    <div class="head"><p class="lbl" data-scramble>Usluge</p><p class="lbl" data-scramble>Sve što brendu treba, u jednom paketu.<br><a class="u" href="/usluge/">Sve usluge →</a></p></div>
-    <ol id="svcList">
-      <li data-img="0"><a href="/izrada-web-stranica-zadar/">Web stranice</a></li>
-      <li data-img="1"><a href="/graficki-dizajn-zadar/">Logo</a></li>
-      <li data-img="2"><a href="/branding-zadar/">Branding</a></li>
-      <li data-img="3"><a href="/drustvene-mreze-zadar/">Društvene mreže</a></li>
-      <li data-img="4"><a href="/tiskani-materijali-zadar/">Tiskani materijali</a></li>
-      <li data-img="5"><a href="/web-banneri/">Web banneri</a></li>
-      <li data-img="6"><a href="/newsletter/">Newsletter</a></li>
-      <li data-img="7"><a href="/seo-optimizacija-zadar/">SEO</a></li>
-      <li data-img="8"><a href="/web-hosting/">Hosting</a></li>
-      <li data-img="9"><a href="/odrzavanje-web-stranica/">Održavanje</a></li>
-    </ol>
-    <div class="thumbs" id="thumbs" aria-hidden="true">
-      <img class="on" src="assets/usluge/web.jpg" alt="" width="800" height="800">
-      <img src="assets/usluge/logo.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/branding.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/mreze.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/tisak.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/banneri.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/newsletter.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/seo.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/hosting.jpg" alt="" width="800" height="800" loading="lazy">
-      <img src="assets/usluge/odrzavanje.jpg" alt="" width="800" height="800" loading="lazy">
+  <section class="usl" id="usluge" aria-roledescription="carousel" aria-label="Usluge i cijene">
+    <p class="usl-bg" id="uslBg" aria-hidden="true"><span>Web stranice</span></p>
+    <div class="usl-head grid" id="cijene">
+      <p class="lbl c1" data-scramble>Usluge i cijene</p>
+      <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="web" aria-selected="true" class="on">Web stranice <span>4</span></button><button type="button" role="tab" data-k="dizajn" aria-selected="false">Dizajn i tisak <span>3</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Alati i održavanje <span>4</span></button></div>
+    </div>
+    <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
+      <div class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 1 od 4: Landing page">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
+        <h3><a href="/izrada-web-stranica-zadar/">Landing page</a></h3>
+        <p class="uk-t">Web na jednoj stranici: ponuda, galerija, recenzije i kontakt. Dizajn prvo u Figmi.</p>
+        <div class="uk-c"><b>od 299 €</b><small class="lbl dim">jednokratno · Rok 7 dana</small><small class="lbl dim">Bazna cijena od 299 € (25. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/izrada-web-stranica-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 2 od 4: Web za 14 dana">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 4</span></div>
+        <h3><a href="/izrada-web-stranica-zadar/">Web za 14 dana</a></h3>
+        <p class="uk-t">Nova web stranica s podstranicama. Gotova za 14 dana, ne za 5 do 9 tjedana.</p>
+        <div class="uk-c"><b>1.490 €</b><small class="lbl dim">jednokratno · Rok 14 dana</small><small class="lbl dim">Bazna cijena 1.490 € (31. 10. 2026.)</small><small class="lbl rt">ili 3 rate po 497 € mjesečno</small></div>
+        <a class="uk-vise lbl" href="/izrada-web-stranica-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/premium-web-stranice/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 3 od 4: Premium web stranica">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 4</span></div>
+        <h3><a href="/premium-web-stranice/">Premium web stranica</a></h3>
+        <p class="uk-t">Slojevi, dubina i animacije na skrolanje. Za brendove koji prodaju dojam.</p>
+        <div class="uk-c"><b>od 2.490 €</b><small class="lbl dim">jednokratno · Rok 3 do 4 tjedna</small><small class="lbl dim">Bazna cijena od 2.490 € (28. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small></div>
+        <a class="uk-vise lbl" href="/premium-web-stranice/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/izrada-web-trgovine/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 4 od 4: Web trgovina">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>4 / 4</span></div>
+        <h3><a href="/izrada-web-trgovine/">Web trgovina</a></h3>
+        <p class="uk-t">Katalog, košarica, kartično plaćanje i dostava. Dizajn prvo u Figmi.</p>
+        <div class="uk-c"><b>od 2.490 €</b><small class="lbl dim">jednokratno · Rok 30 dana</small><small class="lbl dim">Bazna cijena od 2.490 € (5. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small></div>
+        <a class="uk-vise lbl" href="/izrada-web-trgovine/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/graficki-dizajn-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 1 od 3: Logo">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 3</span></div>
+        <h3><a href="/graficki-dizajn-zadar/">Logo</a></h3>
+        <p class="uk-t">Znak i logotip u dvije do tri varijante, s revizijama dok ne sjedne.</p>
+        <div class="uk-c"><b>290 €</b><small class="lbl dim">jednokratno · Rok 7 dana</small><small class="lbl dim">Bazna cijena 290 € (5. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/graficki-dizajn-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/branding-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 2 od 3: Vizualni identitet">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 3</span></div>
+        <h3><a href="/branding-zadar/">Vizualni identitet</a></h3>
+        <p class="uk-t">Logo, boje, fontovi, pravila korištenja i predlošci za mreže.</p>
+        <div class="uk-c"><b>690 €</b><small class="lbl dim">jednokratno · Rok 14 dana</small><small class="lbl dim">Bazna cijena 690 € (5. 11. 2026.)</small><small class="lbl rt">ili 2 rate po 345 € mjesečno</small></div>
+        <a class="uk-vise lbl" href="/branding-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/tiskani-materijali-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 3 od 3: Tiskovina">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>3 / 3</span></div>
+        <h3><a href="/tiskani-materijali-zadar/">Tiskovina</a></h3>
+        <p class="uk-t">Vizitka, letak, jelovnik ili plakat, pripremljeno za tisak.</p>
+        <div class="uk-c"><b>od 90 €</b><small class="lbl dim">po dizajnu · Rok 3 dana</small><small class="lbl dim">Bazna cijena od 90 € (5. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/tiskani-materijali-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/drustvene-mreze-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 1 od 3: Objave za mreže">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 3</span></div>
+        <h3><a href="/drustvene-mreze-zadar/">Objave za mreže</a></h3>
+        <p class="uk-t">Set od 8 dizajniranih objava za Facebook i Instagram, bez pretplate.</p>
+        <div class="uk-c"><b>149 €</b><small class="lbl dim">set od 8 objava · Rok 5 dana</small><small class="lbl dim">Bazna cijena 149 € (5. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/drustvene-mreze-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/web-banneri/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 2 od 3: Web banneri">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 3</span></div>
+        <h3><a href="/web-banneri/">Web banneri</a></h3>
+        <p class="uk-t">Oglas za Facebook, Instagram i Google u svim potrebnim veličinama.</p>
+        <div class="uk-c"><b>99 €</b><small class="lbl dim">set dimenzija · Rok 3 dana</small><small class="lbl dim">Bazna cijena 99 € (5. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/web-banneri/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/seo-optimizacija-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 3 od 3: SEO optimizacija">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 3</span></div>
+        <h3><a href="/seo-optimizacija-zadar/">SEO optimizacija</a></h3>
+        <p class="uk-t">Google, karta i AI pretrage, s mjesečnim pisanim izvještajem. SEO audit 447 €.</p>
+        <div class="uk-c"><b>od 447 €</b><small class="lbl dim">mjesečno · bez obveze trajanja · Rezultati nakon ~3 mjeseca</small><small class="lbl dim">Bazna cijena od 447 € (1. 12. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/seo-optimizacija-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/blog/sidrena-cijena-csv-cjenik/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 1 od 4: CSV cjenik i sidrena cijena">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
+        <h3><a href="/blog/sidrena-cijena-csv-cjenik/">CSV cjenik i sidrena cijena</a></h3>
+        <p class="uk-t" data-ti="CSV cjenik na tvom webu i bazna cijena uz svaku cijenu, kako propis traži." data-vi="CSV cjenik na Vašem webu i bazna cijena uz svaku cijenu, kako propis traži.">CSV cjenik na tvom webu i bazna cijena uz svaku cijenu, kako propis traži.</p>
+        <div class="uk-c"><b>94 €</b><small class="lbl dim">jednokratno · +49 € po lokaciji · Rok 2 radna dana</small><small class="lbl dim">Bazna cijena 94 € (17. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/blog/sidrena-cijena-csv-cjenik/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/usluga/?u=crm" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 2 od 4: CRM po mjeri">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 4</span></div>
+        <h3><a href="/usluga/?u=crm">CRM po mjeri</a></h3>
+        <p class="uk-t" data-ti="Sustav za upite, zadatke i klijente. Ostaje tvoj, bez pretplate po korisniku." data-vi="Sustav za upite, zadatke i klijente. Ostaje Vaš, bez pretplate po korisniku.">Sustav za upite, zadatke i klijente. Ostaje tvoj, bez pretplate po korisniku.</p>
+        <div class="uk-c"><b>od 1.200 €</b><small class="lbl dim">jednokratno · Rok po dogovoru</small><small class="lbl dim">Bazna cijena od 1.200 € (5. 11. 2026.)</small><small class="lbl rt">ili od 3 rate po 400 € mjesečno</small></div>
+        <a class="uk-vise lbl" href="/usluga/?u=crm" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/odrzavanje-web-stranica/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 3 od 4: Rad po satu">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>3 / 4</span></div>
+        <h3><a href="/odrzavanje-web-stranica/">Rad po satu</a></h3>
+        <p class="uk-t">Izmjene na postojećem webu, hitni popravci i sve što nije na popisu.</p>
+        <div class="uk-c"><b>40 €</b><small class="lbl dim">po satu · Rok po dogovoru</small><small class="lbl dim">Bazna cijena 40 € (5. 11. 2026.)</small></div>
+        <a class="uk-vise lbl" href="/odrzavanje-web-stranica/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="uk" data-href="/usluga/?u=pregled" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 4 od 4: Pregled weba">
+        <div class="uk-top lbl"><i aria-hidden="true"></i><span>4 / 4</span></div>
+        <h3><a href="/usluga/?u=pregled">Pregled weba</a></h3>
+        <p class="uk-t" data-ti="Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti." data-vi="Pošaljite adresu weba i dobit ćete 5 konkretnih stvari koje treba popraviti.">Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti.</p>
+        <div class="uk-c"><b>0 €</b><small class="lbl dim">besplatno · Rok 24 sata</small></div>
+        <a class="uk-vise lbl" href="/usluga/?u=pregled" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
+        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
+    <div class="usl-bar grid">
+      <p class="lbl c1"><span id="uslNo">01</span> / <span id="uslUk">04</span></p>
+      <div class="usl-dots c3" id="uslDots" aria-hidden="true"></div>
+      <p class="lbl c7"><a class="u" href="/usluge/">Sve usluge →</a> &nbsp; <a class="u" href="/cjenik/">Cjenik s kalkulatorom →</a></p>
     </div>
   </section>
+  <div class="usl-after">
+    <div class="usl-note grid">
+      <div class="note c7w">
+        <p>Cijene su u eurima i konačne. PDV nije obračunat temeljem čl. 90. st. 2. Zakona o porezu na dodanu vrijednost, obrt Studio23k nije u sustavu PDV-a. Bazna (sidrena) cijena je cijena na 10. 9. 2026. ili, za usluge ponuđene kasnije, na dan prve ponude. Sve cijene su i u <a href="/cjenik/">cjeniku</a> i u <a href="/cjenik/cjenik.csv">CSV datoteci</a>.</p>
+        <p id="rate"><b>Plaćanje na rate.</b> <span data-ti="Poslove od 690 € naviše možeš platiti" data-vi="Poslove od 690 € naviše možete platiti">Poslove od 690 € naviše možeš platiti</span> u mjesečnim ratama od najviše 500 €, bez kamata i bez banke. <a href="/uvjeti.html#rate">Uvjeti</a></p>
+      </div>
+    </div>
+  </div>
 
   <section class="pm" id="premium" aria-label="Premium web stranice">
     <div class="pm-st">
@@ -696,74 +857,21 @@ a.u:hover { color: var(--green); }
     <section class="paket grid">
       <p class="lbl c1" data-scramble>TMBingo paketi</p>
       <p class="lbl c3 dim" data-scramble>Bez obveze trajanja.<br>Pauza ili otkaz bilo kada.</p>
-      <h2 class="large" data-ti="[{vok}, ]svaki rad prvo dobiješ u Figmi. Kad ga odobriš, uz pomoć AI-ja kreće kodiranje. Objave za društvene mreže radi dizajner, ne AI, da se istakneš iz mase novih AI sadržaja." data-vi="[{vok}, ]svaki rad prvo dobijete u Figmi. Kad ga odobrite, uz pomoć AI-ja kreće kodiranje. Objave za društvene mreže radi dizajner, ne AI, da se istaknete iz mase novih AI sadržaja.">Svaki rad prvo dobiješ u Figmi. Kad ga odobriš, uz pomoć AI-ja kreće kodiranje. Objave za društvene mreže radi dizajner, ne AI, da se istakneš iz mase novih AI sadržaja.</h2>
+      <h2 class="large" data-ti="[{vok}, ]cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidiš u Figmi." data-vi="[{vok}, ]cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidite u Figmi.">Cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidiš u Figmi.</h2>
       <div class="plans-l full">
         <div class="per lbl" role="radiogroup" aria-label="Način plaćanja"><button type="button" data-per="mjesecno" class="on" aria-checked="true" role="radio">Mjesečno</button><button type="button" data-per="godisnje" aria-checked="false" role="radio">Godišnje <span>2 mjeseca gratis</span></button></div>
         <div class="cards">
           <a class="card" href="/paket/?p=start" data-p="start"><span class="lbl">Start</span><b class="amt" data-m="199 €" data-g="1.990 €">199 €</b><small class="lbl dim" data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="lbl dim bz" data-m="Bazna cijena 199 € (31. 10. 2026.)" data-g="Bazna cijena 1.990 € (31. 10. 2026.)">Bazna cijena 199 € (31. 10. 2026.)</small><span class="sub">Društvene mreže i održavanje weba</span><ul><li>8 objava mjesečno</li><li>Održavanje postojećeg weba</li><li>Jedan zadatak u isto vrijeme</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
           <a class="card featured" href="/paket/?p=tmbingo" data-p="tmbingo"><span class="lbl">TMBingo paket <em>Najčešći izbor</em></span><b class="amt" data-m="399 €" data-g="3.990 €">399 €</b><small class="lbl dim" data-m="mjesečno · umjesto 1890 € plaće dizajnera" data-g="godišnje · umjesto 1890 € plaće dizajnera mjesečno">mjesečno · umjesto 1890 € plaće dizajnera</small><small class="lbl dim bz" data-m="Bazna cijena 399 € (29. 10. 2026.)" data-g="Bazna cijena 3.990 € (31. 10. 2026.)">Bazna cijena 399 € (29. 10. 2026.)</small><span class="sub">Web, dizajn i društvene mreže</span><ul><li>Web, hosting i održavanje</li><li>Logo, branding, tiskovine</li><li>Zadaci redom, jedan po jedan</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
           <a class="card" href="/paket/?p=pro" data-p="pro"><span class="lbl">Pro</span><b class="amt" data-m="749 €" data-g="7.490 €">749 €</b><small class="lbl dim" data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="lbl dim bz" data-m="Bazna cijena 749 € (31. 10. 2026.)" data-g="Bazna cijena 7.490 € (31. 10. 2026.)">Bazna cijena 749 € (31. 10. 2026.)</small><span class="sub">Kad treba više i brže</span><ul><li>Sve iz TMBingo paketa</li><li>Dva zadatka u isto vrijeme</li><li>Prednost i mjesečni plan</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
-          <a class="card" href="/paket/?p=web" data-p="web"><span class="lbl">Web za 14 dana</span><b class="amt">1.490 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena 1.490 € (31. 10. 2026.)</small><small class="lbl rt">ili 3 rate po 497 € mjesečno</small><span class="sub">Nova web stranica, bez pretplate</span><ul><li>Gotovo za 14 dana, ne za 5 do 9 tjedana</li><li>Dizajn prvo u Figmi</li><li>Plaća se jednom</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
         </div>
       </div>
       <div class="slots">
-        <p class="lbl">Najviše 10 novih klijenata mjesečno</p>
-        <div class="slot-grid" id="slotGrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="lbl dim" id="slotText">Slobodna mjesta ovaj mjesec</p>
+        <p class="lbl dim" id="slotText">Najviše 10 novih klijenata mjesečno</p>
         <p class="cta"><a class="btn light" href="/paket/" data-ti="Odaberi paket" data-vi="Odaberite paket">Odaberi paket</a><a class="btn ghost light" href="/app/">Prijava za klijente</a></p>
       </div>
     </section>
-    <section class="list grid" aria-label="Kako radimo">
-      <p class="lbl">Kako radimo</p>
-      <ol>
-        <li><span class="lbl">01</span>Upit e-mailom i brief<em>AI</em></li>
-        <li><span class="lbl">02</span>Figma prijedlog<em>Tonći</em></li>
-        <li><span class="lbl">03</span><span><span data-ti="Tvoje" data-vi="Vaše">Tvoje</span> odobrenje i ispravci</span><em data-ti="Ti" data-vi="Vi">Ti</em></li>
-        <li><span class="lbl">04</span>Kodiranje uz pomoć AI-ja<em>Tonći + AI</em></li>
-        <li><span class="lbl">05</span>Objava, hosting i održavanje<em>Tonći</em></li>
-      </ol>
-    </section>
-    <section class="list grid" aria-label="U paketu">
-      <p class="lbl">U paketu</p>
-      <ol>
-        <li><span class="lbl">01</span>Jedan zahtjev dnevno</li>
-        <li><span class="lbl">02</span>Objave gotove za 48 sati</li>
-        <li><span class="lbl">03</span>Neograničeno brendova i slika</li>
-        <li><span class="lbl">04</span>Logo s neograničenim revizijama</li>
-        <li><span class="lbl">05</span>Dva korisnika</li>
-        <li><span class="lbl">06</span>Nismo u sustavu PDV-a, cijena je konačna</li>
-      </ol>
-    </section>
-    <section class="extra grid" id="cijene" aria-label="Cijene van paketa">
-      <p class="lbl c1" data-scramble>Cijene van paketa</p>
-      <p class="lbl c3 dim" data-scramble>Jedan posao, jedna cijena.<br>Bez pretplate.</p>
-      <h2 class="large" data-ti="Ne treba ti paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidiš u Figmi." data-vi="Ne treba Vam paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidite u Figmi.">Ne treba ti paket? Pojedinačne poslove radimo po fiksnoj cijeni, a i ovdje svaki rad prvo vidiš u Figmi.</h2>
-      <div class="cards full">
-          <a class="card xc" href="/usluga/?u=landing"><span class="lbl">Landing page <em>Novo</em></span><b class="amt">od 299 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 299 € (25. 11. 2026.)</small><span class="sub">Web stranica na jednoj stranici: ponuda, galerija, recenzije i kontakt. Dizajn prvo u Figmi.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 7 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/premium-web-stranice/"><span class="lbl">Premium web stranica <em>Novo</em></span><b class="amt">od 2.490 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 2.490 € (28. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small><span class="sub">Kinematografska stranica sa slojevima, dubinom i animacijama na skrolanje. Za brendove koji prodaju dojam.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 3 do 4 tjedna</span><span class="go lbl" data-ti="Pogledaj kako izgleda →" data-vi="Pogledajte kako izgleda →">Pogledaj kako izgleda →</span></a>
-          <a class="card xc" href="/usluga/?u=logo"><span class="lbl">Logo</span><b class="amt">290 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena 290 € (5. 11. 2026.)</small><span class="sub">Znak i logotip u dvije-tri varijante, s revizijama dok ne sjedne.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 7 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=identitet"><span class="lbl">Vizualni identitet</span><b class="amt">690 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena 690 € (5. 11. 2026.)</small><small class="lbl rt">ili 2 rate po 345 € mjesečno</small><span class="sub">Logo, boje, fontovi, pravila korištenja i predlošci za mreže.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 14 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=tiskovina"><span class="lbl">Tiskovina</span><b class="amt">od 90 €</b><small class="lbl dim">po dizajnu</small><small class="lbl dim bz">Bazna cijena od 90 € (5. 11. 2026.)</small><span class="sub">Vizitka, letak, jelovnik ili plakat, pripremljeno za tisak.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 3 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=objave"><span class="lbl">Objave za mreže</span><b class="amt">149 €</b><small class="lbl dim">set od 8 objava</small><small class="lbl dim bz">Bazna cijena 149 € (5. 11. 2026.)</small><span class="sub">Dizajnirane objave za Facebook i Instagram, bez pretplate.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 5 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=banneri"><span class="lbl">Web banneri</span><b class="amt">99 €</b><small class="lbl dim">set dimenzija</small><small class="lbl dim bz">Bazna cijena 99 € (5. 11. 2026.)</small><span class="sub">Oglas za Facebook, Instagram i Google u svim potrebnim veličinama.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 3 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=trgovina"><span class="lbl">Web trgovina</span><b class="amt">od 2.490 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 2.490 € (5. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small><span class="sub">Katalog, košarica, kartično plaćanje i dostava. Dizajn prvo u Figmi.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 30 dana</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=crm"><span class="lbl">CRM po mjeri</span><b class="amt">od 1.200 €</b><small class="lbl dim">jednokratno</small><small class="lbl dim bz">Bazna cijena od 1.200 € (5. 11. 2026.)</small><small class="lbl rt">ili od 3 rate po 400 € mjesečno</small><span class="sub">Sustav za upite, zadatke i klijente. Ostaje tvoj, bez pretplate po korisniku.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> po dogovoru</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/usluga/?u=sat"><span class="lbl">Rad po satu</span><b class="amt">40 €</b><small class="lbl dim">po satu</small><small class="lbl dim bz">Bazna cijena 40 € (5. 11. 2026.)</small><span class="sub">Izmjene na postojećem webu, hitni popravci i sve što nije gore.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> po dogovoru</span><span class="go lbl" data-ti="Odaberi ponudu →" data-vi="Odaberite ponudu →">Odaberi ponudu →</span></a>
-          <a class="card xc" href="/seo-optimizacija-zadar/"><span class="lbl">SEO optimizacija <em>Novo</em></span><b class="amt">od 447 €</b><small class="lbl dim">mjesečno · bez obveze trajanja</small><small class="lbl dim bz">Bazna cijena od 447 € (1. 12. 2026.)</small><span class="sub">Google, karta i AI pretrage: lokalni SEO, sadržaj i linkovi, mjesečni pisani izvještaj. SEO audit 447 €.</span><span class="rok lbl"><span class="dim">Rezultati</span> nakon ~3 mjeseca</span><span class="go lbl" data-ti="Pogledaj pakete →" data-vi="Pogledajte pakete →">Pogledaj pakete →</span></a>
-          <a class="card xc" href="/usluga/?u=cjenik"><span class="lbl">CSV cjenik i sidrena cijena <em>Novo</em></span><b class="amt">94 €</b><small class="lbl dim">jednokratno · +49 € po lokaciji</small><small class="lbl dim bz">Bazna cijena 94 € (17. 11. 2026.)</small><span class="sub">CSV cjenik na tvom webu i bazna cijena uz svaku cijenu, kako propis traži od 17. 11. 2026.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 2 radna dana</span><span class="go lbl" data-ti="Naruči →" data-vi="Naručite →">Naruči →</span></a>
-          <a class="card xc" href="/usluga/?u=pregled"><span class="lbl">Pregled weba</span><b class="amt">0 €</b><small class="lbl dim">besplatno</small><span class="sub">Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti, uključujući CSV cjenik.</span><span class="rok lbl"><span class="dim">Rok isporuke</span> 24 sata</span><span class="go lbl" data-ti="Zatraži pregled →" data-vi="Zatražite pregled →">Zatraži pregled →</span></a>
-      </div>
-      <div class="note full">
-        <p>Cijene su u eurima i konačne. PDV nije obračunat temeljem čl. 90. st. 2. Zakona o porezu na dodanu vrijednost, obrt Studio23k nije u sustavu PDV-a.</p>
-        <p>Uz svaku cijenu je i bazna cijena (sidrena cijena): cijena na 10. 9. 2026. ili, za usluge ponuđene kasnije, na dan prve ponude. Sve cijene su i u <a href="/cjenik/">cjeniku s kalkulatorom</a> i u <a href="/cjenik/cjenik.csv">CSV datoteci</a>. Bez skrivenih troškova.</p>
-        <p id="rate"><b>Plaćanje na rate.</b> Poslove od 690 € naviše možeš platiti u mjesečnim ratama od najviše 500 €, bez kamata i bez banke. Prva rata ide prije početka rada, a ukupna cijena je ista kao kad se plaća odjednom. <a href="/uvjeti.html#rate">Uvjeti</a></p>
-        <p class="dim">Rok teče od odobrenog briefa i uplate. Točan opseg i rok <span data-ti="dobiješ" data-vi="dobivate">dobiješ</span> u ponudi e-mailom. U TMBingo paketu sve ovo, osim CRM-a i mjesečnog SEO-a, ulazi u mjesečnu cijenu.</p>
-        <p class="cta"><a class="btn light" href="/cjenik/">Pogledaj cijeli cjenik</a><a class="btn ghost light" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a></p>
-      </div>
-    </section>
   </div>
-
-  <div class="bleed" aria-hidden="true"><span class="lbl">Rad</span><img data-parallax src="assets/team-1.jpg" alt=""></div>
 
   <section class="work grid" id="radovi">
     <div class="head"><p class="lbl" data-scramble>Radovi</p><p class="lbl" data-scramble>Izdvojeni projekti</p></div>
@@ -774,62 +882,45 @@ a.u:hover { color: var(--green); }
       <li><a href="https://protexzadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/protex.jpg" alt="Web stranica Protex na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Protex</span><span class="lbl">Web · videonadzor</span></a></li>
       <li><a href="https://l-design.hr/en/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/ldesign.jpg" alt="Web stranica L-Design na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">L-Design</span><span class="lbl">Web · tapeciranje i nautika</span></a></li>
       <li><a href="https://focx.store/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/focx.jpg" alt="Web stranica Focx na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Focx</span><span class="lbl">Web trgovina</span></a></li>
-      <li><a href="https://goveer.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/goveer.jpg" alt="Web stranica Goveer na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Goveer</span><span class="lbl">Web trgovina</span></a></li>
-      <li><a href="https://dizajnpro.net/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/dizajnpro.jpg" alt="Web stranica DizajnPro na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">DizajnPro</span><span class="lbl">Web trgovina</span></a></li>
     </ul>
     <div class="clients">
       <p class="lbl dim">Klijenti</p>
       <p>Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
     </div>
-    <ul class="projects">
-      <li><a href="https://antuntun-zadar.com/" target="_blank" rel="noopener">Antuntun</a><span>Identitet · Web</span></li>
-      <li><a href="https://zdguide.com" target="_blank" rel="noopener">Zadar Region Guide</a><span>Identitet · Web</span></li>
-      <li>Mile<span>Identitet</span></li>
-      <li>TST Group<span>Identitet</span></li>
-    </ul>
-  </section>
-
-  <section class="blog grid" id="blog" aria-label="Blog">
-    <div class="head"><p class="lbl" data-scramble>Blog</p><p class="lbl" data-scramble>Savjeti za male firme, obrte i turizam.</p></div>
-    <ul class="posts">
-      <li><a href="/blog/landing-page-zadar/">Landing page od 299 €: što je, što dobiješ i kada je dovoljan<span>Web · 25. 11. 2026.</span></a></li>
-      <li><a href="/blog/sidrena-cijena-csv-cjenik/">Bazna (sidrena) cijena i CSV cjenik na webu: što obrt mora napraviti<span>Zakon · 16. 11. 2026.</span></a></li>
-      <li><a href="/blog/web-za-14-dana/">Web za 14 dana: kako izgleda svaki dan izrade<span>Web · 16. 11. 2026.</span></a></li>
-      <li><a href="/blog/web-stranica-za-apartmane/">Web stranica za apartmane: kako do direktnih rezervacija<span>Web · 11. 11. 2026.</span></a></li>
-      <li><a href="/blog/google-business-profile-vodic/">Kako se pojaviti na Google karti: vodič za Google Business Profile<span>SEO · 11. 11. 2026.</span></a></li>
-      <li><a href="/blog/web-stranica-za-restoran/">Web stranica za restoran: što gosti traže<span>Web · 11. 11. 2026.</span></a></li>
-      <li><a href="/blog/koliko-kosta-web-stranica/">Koliko košta izrada web stranice i što ulazi u cijenu<span>Web · 3. 11. 2026.</span></a></li>
-    </ul>
-    <p class="lbl more"><a class="u" href="/blog/">Svi članci →</a></p>
   </section>
 
   <section class="faq grid" id="pitanja">
     <p class="lbl" data-scramble>Česta pitanja</p>
     <div class="qs">
-      <details><summary><span class="lbl">08</span>Koliko košta izrada web stranice u Zadru?</summary><p>Landing page (web na jednoj stranici) od 299 € i gotov je za 7 dana. Web s podstranicama je 1.490 € za 14 dana, web trgovina od 2.490 €, a premium stranica sa scroll animacijama od 2.490 €. Web, hosting, održavanje i dizajn zajedno su u TMBingo paketu za 399 € mjesečno, bez obveze trajanja. Više na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
-      <details><summary><span class="lbl">01</span>Razgovaram li s čovjekom ili s AI-jem?</summary><p>Upite, ponude i dogovor vodi Bingo, naš AI asistent. Uvijek se predstavi kao AI asistent, a mi ga od milja zovemo AE asistent, jer je AE u Dalmaciji odgovor na sve. Dizajn i izradu radi Tonći osobno.</p></details>
-      <details><summary><span class="lbl">07</span>Imate li cjenik s baznim cijenama?</summary><p>Da. Sve cijene, bazne cijene i rokovi su na stranici <a href="/cjenik/">Cjenik</a>, a isti cjenik je i u CSV datoteci. Ako ga trebaš i za svoj web, CSV cjenik i baznu cijenu postavljamo za 94 € u 2 radna dana.</p></details>
-      <details><summary><span class="lbl">02</span>Zašto je tako povoljno?</summary><p>Administraciju, tekstove i komunikaciju radi AI, pa Tonći svaki dan dizajnira umjesto da piše mailove. Ušteda ide <span data-ti="tebi" data-vi="Vama">tebi</span>.</p></details>
-      <details><summary><span class="lbl">03</span>Zašto samo 10 klijenata mjesečno?</summary><p>Jer dizajn radi čovjek. Preko 10 ne bismo stigli raditi kvalitetno. Kad su mjesta popunjena, stavljamo <span data-ti="te" data-vi="Vas">te</span> na listu za idući mjesec.</p></details>
-      <details><summary><span class="lbl">04</span>Zašto komunikacija ide e-mailom?</summary><p>Zbog transparentnosti. Svaki dogovor, rok i izmjena ostaju zapisani.</p></details>
-      <details><summary><span class="lbl">05</span>Mogu li pauzirati ili otkazati?</summary><p>Da, u bilo kojem trenutku i bez penala. Nema dugoročnog ugovora ni minimalnog trajanja, otkaz vrijedi od idućeg mjeseca. Detalji su u <a href="uvjeti.html">uvjetima poslovanja</a>.</p></details>
-      <details><summary><span class="lbl">06</span>Radite li izradu web stranica samo za Zadar?</summary><p>Sjedište nam je u Zadru i najviše radimo za firme iz Zadra i okolice, ali radimo i za klijente iz cijele Hrvatske, jer se sve dogovara e-mailom i video pozivom. Više o tome na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
-      <details><summary><span class="lbl">10</span>Mogu li platiti na rate?</summary><p>Da, za poslove od 690 € naviše. Iznos dijelimo na mjesečne rate od najviše 500 €, bez kamata, bez banke i bez dodatnog troška: vizualni identitet 2 rate po 345 €, web za 14 dana 3 rate po 497 €, CRM po mjeri od 3 rate po 400 €, a web trgovina i premium web stranica od 5 rata po 498 €. Prva rata plaća se prije početka rada, ostale jednom mjesečno, uplatom na račun. Uvjeti su u <a href="/uvjeti.html#rate">uvjetima poslovanja</a>. Broj rata piše u ponudi e-mailom, a cijena je ista kao kad se plaća odjednom.</p></details>
-      <details><summary><span class="lbl">09</span>Što ako mi treba veći projekt?</summary><p>TMBingo je paket za male firme studija Studio23k. Za veće projekte po mjeri, poput web platformi, aplikacija, većih trgovina ili novog brenda, isti tim radi <a href="/projekti-po-mjeri/">projekte po mjeri</a>, s pisanom ponudom za svaki projekt.</p></details>
+      <details><summary><span class="lbl">01</span>Koliko košta izrada web stranice u Zadru?</summary><p>Landing page (web na jednoj stranici) od 299 € i gotov je za 7 dana. Web s podstranicama je 1.490 € za 14 dana, web trgovina od 2.490 €, a premium stranica sa scroll animacijama od 2.490 €. Web, hosting, održavanje i dizajn zajedno su u TMBingo paketu za 399 € mjesečno, bez obveze trajanja. Više na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
+      <details><summary><span class="lbl">02</span>Razgovaram li s čovjekom ili s AI-jem?</summary><p>Upite, ponude i dogovor vodi Bingo, naš AI asistent. Uvijek se predstavi kao AI asistent, a mi ga od milja zovemo AE asistent, jer je AE u Dalmaciji odgovor na sve. Dizajn i izradu radi Tonći osobno.</p></details>
+      <details><summary><span class="lbl">03</span>Mogu li pauzirati ili otkazati?</summary><p>Da, u bilo kojem trenutku i bez penala. Nema dugoročnog ugovora ni minimalnog trajanja, otkaz vrijedi od idućeg mjeseca. Detalji su u <a href="uvjeti.html">uvjetima poslovanja</a>.</p></details>
+      <details><summary><span class="lbl">04</span>Mogu li platiti na rate?</summary><p>Da, za poslove od 690 € naviše. Iznos dijelimo na mjesečne rate od najviše 500 €, bez kamata, bez banke i bez dodatnog troška: vizualni identitet 2 rate po 345 €, web za 14 dana 3 rate po 497 €, CRM po mjeri od 3 rate po 400 €, a web trgovina i premium web stranica od 5 rata po 498 €. Prva rata plaća se prije početka rada, ostale jednom mjesečno, uplatom na račun. Uvjeti su u <a href="/uvjeti.html#rate">uvjetima poslovanja</a>. Broj rata piše u ponudi e-mailom, a cijena je ista kao kad se plaća odjednom.</p></details>
+      <details><summary><span class="lbl">05</span>Radite li izradu web stranica samo za Zadar?</summary><p>Sjedište nam je u Zadru i najviše radimo za firme iz Zadra i okolice, ali radimo i za klijente iz cijele Hrvatske, jer se sve dogovara pisanim putem, e-mailom. Više o tome na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
+      <details><summary><span class="lbl">06</span>Što ako mi treba veći projekt?</summary><p>TMBingo je paket za male firme studija Studio23k. Za veće projekte po mjeri, poput web platformi, aplikacija, većih trgovina ili novog brenda, isti tim radi <a href="/projekti-po-mjeri/">projekte po mjeri</a>, s pisanom ponudom za svaki projekt.</p></details>
+    </div>
+    <div class="blog-mini">
+      <p class="lbl dim">Blog</p>
+      <ul class="posts">
+        <li><a href="/blog/koliko-kosta-web-stranica/">Koliko košta izrada web stranice i što ulazi u cijenu<span>Web</span></a></li>
+        <li><a href="/blog/landing-page-zadar/">Landing page od 299 €: što je, što dobiješ i kada je dovoljan<span>Web</span></a></li>
+        <li><a href="/blog/sidrena-cijena-csv-cjenik/">Bazna (sidrena) cijena i CSV cjenik na webu: što obrt mora napraviti<span>Zakon</span></a></li>
+      </ul>
+      <p class="lbl"><a class="u" href="/blog/">Svi članci →</a></p>
     </div>
   </section>
 </main>
 
 <footer class="foot-wrap" id="kontakt">
   <div class="ft grid">
-    <p class="lbl c1">TMBingo</p>
+    <p class="lbl c1">Kontakt</p>
     <p class="lbl c3">TMBingo je usluga obrta<br>Studio23k, vl. Tonći Morić<br>OIB 13393375189<br>Jakova Gotovca 18, 23000 Zadar<br>© 2026 TMBingo.</p>
     <div class="c7w">
-      <p class="lbl dim">Kontakt</p>
+      <p class="lbl dim" data-ti="Opiši što trebaš. Ponuda s cijenom i rokom stiže e-mailom u 24 h." data-vi="Opišite što trebate. Ponuda s cijenom i rokom stiže e-mailom u 24 h.">Opiši što trebaš. Ponuda s cijenom i rokom stiže e-mailom u 24 h.</p>
       <p class="mail" id="mail">info@tmbingo.com</p>
       <div class="acts">
-        <button class="btn" type="button" id="copyMail" data-ti="Kopiraj adresu" data-vi="Kopirajte adresu">Kopiraj adresu</button>
-        <a class="btn ghost" href="https://calendar.app.google/jx4eBT3Tn9bsoiSt9" target="_blank" rel="noopener">Video poziv 30 min</a>
+        <a class="btn" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a>
+        <button class="btn ghost" type="button" id="copyMail" data-ti="Kopiraj adresu" data-vi="Kopirajte adresu">Kopiraj adresu</button>
       </div>
     </div>
     <dl class="lbl c3">
@@ -838,7 +929,7 @@ a.u:hover { color: var(--green); }
     </dl>
     <dl class="lbl c7">
       <div><dt>TMBingo by Studio23k</dt><dd><a href="https://studio23k.eu" target="_blank" rel="noopener">Veći projekti: studio23k.eu ↗</a></dd></div>
-      <div class="partner"><dt>Partneri projekta</dt><dd><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide"></a></dd></div>
+      <div class="partner"><dt>Partneri projekta</dt><dd><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide" width="400" height="148" loading="lazy" decoding="async"></a></dd></div>
     </dl>
     <p class="giant" aria-hidden="true"><span>tmbingo</span></p>
     <div class="bottom lbl"><span>simple. unique.</span><span class="dim">Obveznik nije u sustavu PDV-a · bez skrivenih troškova</span><span class="links"><a href="/cjenik/">Cjenik</a><a href="/cjenik/cjenik.csv">Cjenik (CSV)</a><a href="/blog/">Blog</a><a href="/app/">Prijava za klijente</a><a href="uvjeti.html">Uvjeti</a><a href="privatnost.html">Privatnost</a><a href="kolacici.html">Kolačići</a><a href="#vrh">Natrag na vrh ↑</a></span></div>
@@ -933,8 +1024,6 @@ var MJESEC = 'studeni 2026';
   /* preloader */
   var pre = document.getElementById('pre');
   function startPage() {
-    var h = document.querySelector('[data-type-h]');
-    if (!reduce && h) type(h, 38);
   }
   if (reduce) { root.classList.add('no-pre'); }
   else {
@@ -948,9 +1037,7 @@ var MJESEC = 'studeni 2026';
     document.querySelectorAll('[data-scramble]').forEach(function (el) { io.observe(el); });
   }
 
-  /* hero crossfade */
-  var hs = document.querySelectorAll('#heroBg img'), hi = 0;
-  if (!reduce) setInterval(function () { hs[hi].classList.remove('on'); hi = (hi + 1) % hs.length; hs[hi].classList.add('on'); }, 6000);
+
 
   /* smooth scroll */
   var lenis = null;
@@ -968,23 +1055,18 @@ var MJESEC = 'studeni 2026';
 
   /* menu */
   var menu = document.getElementById('menu');
-  function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop(); }
-  function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); }
+  function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); menu.inert = false; if (lenis) lenis.stop(); }
+  function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); menu.inert = true; if (lenis) lenis.start(); }
   document.querySelectorAll('.open-menu').forEach(function (b) { b.addEventListener('click', openMenu); });
   document.getElementById('closeMenu').addEventListener('click', closeMenu);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   /* scroll-driven: sticky chip, services highlight, parallax */
   var chip = document.getElementById('chip'), hero = document.querySelector('.hero');
-  var items = document.querySelectorAll('#svcList li'), thumbs = document.querySelectorAll('#thumbs img');
   var par = document.querySelectorAll('[data-parallax]');
   function onScroll() {
     var vh = innerHeight;
     chip.classList.toggle('on', hero.getBoundingClientRect().bottom < 60);
-    var mid = vh * 0.5, best = 0, bd = Infinity;
-    items.forEach(function (li, i) { var r = li.getBoundingClientRect(); var d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    items.forEach(function (li, i) { li.classList.toggle('on', i === best); });
-    var img = +items[best].dataset.img; thumbs.forEach(function (t, i) { t.classList.toggle('on', i === img); });
     if (!reduce) par.forEach(function (im) { var r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; var p = (r.top + r.height / 2 - vh / 2) / vh; im.style.transform = 'translate3d(0,' + (p * -8) + '%,0)'; });
   }
   /* fit the giant footer wordmark to the row width */
@@ -1048,6 +1130,147 @@ var MJESEC = 'studeni 2026';
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* USLUGE I CIJENE: kategorije + klizač kartica (aktivna u sredini, Prethodna / Sljedeća, strelice, povlačenje) */
+(function () {
+  var tr = document.getElementById('uslTrack'); if (!tr) return;
+  var all = [].slice.call(tr.querySelectorAll('.uk')), ks = [], no = document.getElementById('uslNo'), uk = document.getElementById('uslUk'), dots = document.getElementById('uslDots');
+  var tabs = document.querySelectorAll('.usl-head .tabs [data-k]');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, cur = -1, ds = [];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function set(i) {
+    if (i === cur) return; cur = i;
+    ks.forEach(function (k, j) { k.classList.toggle('on', j === i); k.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = j === i ? 0 : -1; }); });
+    ds.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+    no.textContent = pad(i + 1);
+  }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(ks.length - 1, i));
+    var k = ks[i]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2, behavior: reduce || instant ? 'auto' : 'smooth' });
+    set(i);
+  }
+  var bg = document.getElementById('uslBg'), bgs = bg.querySelector('span'), bgT = 0;
+  function fitBg() { if (innerWidth <= 800) return; bgs.style.fontSize = '200px'; var w = bg.clientWidth * .94, sw = bgs.getBoundingClientRect().width, h = bg.clientHeight * .42; if (sw) bgs.style.fontSize = Math.min(Math.floor(200 * w / sw), Math.floor(h / .9)) + 'px'; }
+  addEventListener('resize', fitBg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBg);
+  function bgText(t) {
+    if (bgs.textContent === t) { fitBg(); return; }
+    clearTimeout(bgT); bg.classList.add('mijena');
+    bgT = setTimeout(function () { bgs.textContent = t; fitBg(); bg.classList.remove('mijena'); }, reduce ? 0 : 300);
+  }
+  function kat(name) {
+    tabs.forEach(function (t) { if (t.dataset.k === name) bgText(t.firstChild.textContent.trim()); });
+    tabs.forEach(function (t) { var on = t.dataset.k === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+    ks = all.filter(function (k) { var on = k.dataset.k === name; k.hidden = !on; k.classList.remove('on'); return on; });
+    dots.innerHTML = ''; ks.forEach(function () { dots.appendChild(document.createElement('i')); }); ds = [].slice.call(dots.children);
+    uk.textContent = pad(ks.length); cur = -1; go(0, true);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { kat(t.dataset.k); }); });
+  var raf = 0;
+  tr.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0; var mid = tr.scrollLeft + tr.clientWidth / 2, best = 0, bd = Infinity;
+      ks.forEach(function (k, j) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = j; } });
+      set(best);
+    });
+  }, { passive: true });
+  tr.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dir]'); if (b) { go(cur + +b.dataset.dir); return; }
+    var k = e.target.closest('.uk'); if (!k) return;
+    if (k.classList.contains('on')) { if (!e.target.closest('a') && k.dataset.href) location.href = k.dataset.href; return; }
+    e.preventDefault(); go(ks.indexOf(k));
+  });
+  tr.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  /* povlačenje mišem na desktopu (dodir i trackpad rade sami) */
+  var down = false, sx = 0, sl = 0, moved = false;
+  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; tr.style.scrollSnapType = 'none'; });
+  addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; tr.scrollLeft = sl - dx; });
+  addEventListener('pointerup', function () { if (!down) return; down = false; tr.style.scrollSnapType = ''; go(cur); });
+  tr.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  kat(tabs[0].dataset.k);
+})();
+</script>
+<script>
+/* HERO POZADINA: slojevi "stranica" (okviri weba, kartice, logotip) lebde u dubini,
+   prate miš i razmiču se na skrolanje, kao premium scroll stranice. Bez animacije uz smanjeno kretanje. */
+(function () {
+  var cv = document.getElementById('heroCv'); if (!cv || !cv.getContext) return;
+  var hero = cv.parentNode, ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, mob = false, mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now();
+  var vrste = ['web', 'web', 'kartica', 'mob', 'logo', 'web', 'kartica', 'mob', 'web', 'kartica', 'logo', 'web', 'mob', 'kartica'];
+  var P = vrste.map(function (v, i) {
+    var z = .25 + (i % 7) / 7 * .75;
+    return { v: v, z: z, x: Math.random(), y: Math.random(), f: Math.random() * 6.28, r: (Math.random() - .5) * .18, s: .6 + Math.random() * .5 };
+  });
+  P.sort(function (a, b) { return a.z - b.z; });
+  function size() {
+    var r = hero.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; mob = W <= 800;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function crtaj(p, w, h, a) {
+    var g = 'rgba(143,227,189,', line = g + (a * .55) + ')', soft = g + (a * .16) + ')';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(14,32,25,' + (a * .55) + ')'; ctx.strokeStyle = line;
+    if (p.v === 'logo') {
+      ctx.beginPath(); ctx.arc(0, 0, w * .22, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, w * .12, 0, 6.283); ctx.strokeStyle = soft; ctx.stroke(); return;
+    }
+    rr(-w / 2, -h / 2, w, h, Math.min(10, w * .04)); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = soft;
+    if (p.v === 'web') {
+      ctx.fillRect(-w / 2 + 10, -h / 2 + 10, w * .18, 5);
+      for (var i = 0; i < 3; i++) ctx.fillRect(w / 2 - 10 - (i + 1) * w * .09, -h / 2 + 10, w * .06, 5);
+      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .22, w * .5, h * .07);
+      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .34, w * .36, h * .035);
+      ctx.fillStyle = g + (a * .28) + ')'; ctx.fillRect(-w / 2 + 10, -h / 2 + h * .45, w * .16, h * .07);
+      ctx.fillStyle = soft; rr(w * .06, -h / 2 + h * .2, w * .38, h * .42, 6); ctx.fill();
+      for (var k = 0; k < 3; k++) ctx.fillRect(-w / 2 + 10 + k * (w - 20) / 3, h * .2, (w - 20) / 3 - 8, h * .22);
+    } else if (p.v === 'mob') {
+      ctx.fillRect(-w * .3, -h / 2 + 10, w * .6, 4);
+      rr(-w / 2 + 8, -h / 2 + 24, w - 16, h * .36, 5); ctx.fill();
+      for (var j = 0; j < 4; j++) ctx.fillRect(-w / 2 + 8, -h / 2 + h * .48 + j * h * .08, (w - 16) * (j % 2 ? .6 : .9), 4);
+    } else {
+      ctx.fillStyle = g + (a * .3) + ')'; ctx.fillRect(-w / 2 + 12, -h / 2 + 12, 8, 8);
+      ctx.fillStyle = soft; ctx.fillRect(-w / 2 + 12, -h / 2 + h * .35, w * .6, 7); ctx.fillRect(-w / 2 + 12, -h / 2 + h * .5, w * .4, 5);
+      ctx.fillStyle = g + (a * .45) + ')'; ctx.font = '500 ' + Math.round(h * .2) + 'px "Instrument Sans", sans-serif'; ctx.fillText('€', -w / 2 + 12, h / 2 - 12);
+    }
+  }
+  function frame(now) {
+    if (!vis) return;
+    var t = (now - t0) / 1000;
+    tx += (mx - tx) * .05; ty += (my - ty) * .05;
+    var sc = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / H));
+    ctx.clearRect(0, 0, W, H);
+    var cx = mob ? W * .5 : W * .7, cy = mob ? H * .28 : H * .46, sw = mob ? W * .9 : W * .58, sh = mob ? H * .42 : H * .9;
+    P.forEach(function (p) {
+      var base = mob ? 110 : 190, w = base * p.s * (.55 + p.z * .75);
+      var h = p.v === 'mob' ? w * 1.9 : p.v === 'kartica' ? w * .8 : p.v === 'logo' ? w : w * .62;
+      if (p.v === 'mob') w *= .5;
+      var drift = reduce ? 0 : t * (4 + p.z * 10);
+      var yy = ((p.y * sh - drift) % sh + sh) % sh - sh / 2;
+      var x = cx + (p.x - .5) * sw + tx * 40 * p.z, y = cy + yy + ty * 30 * p.z;
+      x += (p.x - .5) * sc * 380 * p.z; y -= sc * 260 * p.z;
+      var a = (.25 + p.z * .75) * (1 - sc * .6);
+      var edge = Math.min(1, (yy + sh / 2) / 90, (sh / 2 - yy) / 90); a *= Math.max(0, edge);
+      if (!mob) { var fy = Math.min(1, Math.max(0, (y - H * .55) / (H * .25))); a *= 1 - fy * .75; }
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p.r + (reduce ? 0 : Math.sin(t * .4 + p.f) * .04));
+      crtaj(p, w, h, a); ctx.restore();
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', function () { size(); if (reduce) frame(performance.now()); });
+  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !vis) { vis = true; requestAnimationFrame(frame); } vis = v; }).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
