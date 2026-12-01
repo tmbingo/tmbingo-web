@@ -518,27 +518,28 @@ a.u:hover { color: var(--green); }
 @media (max-width: 800px) { .steps { margin-top: -40px; grid-template-columns: 1fr 1fr; row-gap: 20px; } }
 
 /* Usluge i cijene: horizontalni klizač, aktivna kartica u sredini */
-.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px 72px; overflow: hidden; }
-.usl-head { margin-bottom: 56px; }
-.usl-tabs .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.usl-tabs button { background: transparent; color: var(--white); border: 1px solid var(--line-d); padding: 10px 14px; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-.usl-tabs button span { color: var(--mid); margin-left: 6px; }
-.usl-tabs button:hover { border-color: var(--white); }
-.usl-tabs button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
-.usl-tabs button.on span { color: var(--green); }
+.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px; overflow: hidden; height: max(80svh, 600px); display: flex; flex-direction: column; }
+.usl-after { background: #e9efec; padding-block: 8px 72px; }
+.usl-head { align-items: start; row-gap: 12px; flex: none; }
+.usl-head .tabs { grid-column: 3 / -1; }
+.usl-head .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.usl-head .tabs button { background: transparent; color: var(--white); border: 1px solid var(--line-d); padding: 10px 14px; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.usl-head .tabs button span { color: var(--mid); margin-left: 6px; }
+.usl-head .tabs button:hover { border-color: var(--white); }
+.usl-head .tabs button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
+.usl-head .tabs button.on span { color: var(--green); }
 .usl-track .uk[hidden] { display: none !important; }
-.usl-head .dim { color: #9aa6a1; }
-.usl-head a.u:hover { color: #8fe3bd; }
-@media (max-width: 800px) { .usl-head .c7 { grid-column: 1 / -1; margin-top: 16px; } .usl-head { margin-bottom: 32px; } .usl-tabs .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-tabs button { flex: none; } }
-.usl-track { --w: min(460px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px calc(50vw - var(--w) / 2) 48px; min-height: max(80svh, 560px); align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.usl-bar a.u:hover { color: var(--green); }
+@media (max-width: 800px) { .usl-head .tabs { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-bar .c7 { display: none; } .usl-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-head .tabs button { flex: none; } }
+.usl-track { --w: min(460px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50vw - var(--w) / 2); flex: 1 1 auto; min-height: 0; align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
 .usl-track::-webkit-scrollbar { display: none; }
-.uk { flex: 0 0 var(--w); min-height: clamp(480px, 64svh, 640px); scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
+.uk { flex: 0 0 var(--w); height: max(65svh, 420px); max-height: 100%; overflow: hidden; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
 .uk.on { transform: none; opacity: 1; cursor: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
 .uk-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
 .uk-top i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .uk.on .uk-top { color: var(--ink); }
 .uk.on .uk-top i { background: var(--green); }
-.uk h3 { margin: clamp(56px, 9svh, 110px) 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
+.uk h3 { margin: clamp(24px, 6svh, 80px) 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
 .uk h3 a:hover { color: var(--green); }
 .uk-t { align-self: end; margin: 24px 0 0; max-width: 34ch; color: #444; font-size: 16px; line-height: 1.45; }
 .uk-c { display: grid; gap: 4px; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -553,14 +554,14 @@ a.u:hover { color: var(--green); }
 .uk-nav button + button { border-left: 1px solid var(--line); }
 .uk-nav button:hover { color: var(--green); }
 .uk:not(.on) .uk-nav { visibility: hidden; }
-.usl-bar { margin-top: 8px; align-items: center; color: var(--ink); }
-.usl-dots { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.usl-bar { flex: none; align-items: center; color: var(--ink); }
+.usl-dots { grid-column: 3 / span 4; display: flex; flex-wrap: wrap; gap: 6px; }
 .usl-dots i { width: 18px; height: 2px; background: rgba(0,0,0,.2); transition: background .3s, width .3s; }
 .usl-dots i.on { width: 36px; background: var(--ink); }
-.usl-note { margin-top: 40px; color: #333; }
+.usl-note { color: #333; }
 .usl-note .note { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; max-width: 70ch; }
 .usl-note a { border-bottom: 1px solid currentColor; }
-@media (max-width: 800px) { .uk { min-height: clamp(440px, 62svh, 560px); } .uk h3 { margin-top: 40px; } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
+@media (max-width: 800px) { .uk { height: max(64svh, 400px); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
 
 /* Paketi: tri kartice */
 .paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -690,10 +691,8 @@ a.u:hover { color: var(--green); }
   <section class="usl" id="usluge" aria-roledescription="carousel" aria-label="Usluge i cijene">
     <div class="usl-head grid" id="cijene">
       <p class="lbl c1" data-scramble>Usluge i cijene</p>
-      <p class="lbl c3 dim" data-scramble>Jedan posao, jedna cijena.<br>Bez pretplate.</p>
-      <p class="lbl c7"><a class="u" href="/usluge/">Sve usluge →</a> &nbsp; <a class="u" href="/cjenik/">Cjenik s kalkulatorom →</a></p>
+      <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="web" aria-selected="true" class="on">Web stranice <span>4</span></button><button type="button" role="tab" data-k="dizajn" aria-selected="false">Dizajn i tisak <span>3</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Alati i održavanje <span>4</span></button></div>
     </div>
-    <div class="usl-tabs grid"><div class="tabs full lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="web" aria-selected="true" class="on">Web stranice <span>4</span></button><button type="button" role="tab" data-k="dizajn" aria-selected="false">Dizajn i tisak <span>3</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Alati i održavanje <span>4</span></button></div></div>
     <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
       <article class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 1 od 4: Landing page">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
@@ -811,14 +810,17 @@ a.u:hover { color: var(--green); }
     <div class="usl-bar grid">
       <p class="lbl c1"><span id="uslNo">01</span> / <span id="uslUk">04</span></p>
       <div class="usl-dots c3" id="uslDots" aria-hidden="true"></div>
+      <p class="lbl c7"><a class="u" href="/usluge/">Sve usluge →</a> &nbsp; <a class="u" href="/cjenik/">Cjenik s kalkulatorom →</a></p>
     </div>
+  </section>
+  <div class="usl-after">
     <div class="usl-note grid">
       <div class="note c7w">
         <p>Cijene su u eurima i konačne. PDV nije obračunat temeljem čl. 90. st. 2. Zakona o porezu na dodanu vrijednost, obrt Studio23k nije u sustavu PDV-a. Bazna (sidrena) cijena je cijena na 10. 9. 2026. ili, za usluge ponuđene kasnije, na dan prve ponude. Sve cijene su i u <a href="/cjenik/">cjeniku</a> i u <a href="/cjenik/cjenik.csv">CSV datoteci</a>.</p>
         <p id="rate"><b>Plaćanje na rate.</b> <span data-ti="Poslove od 690 € naviše možeš platiti" data-vi="Poslove od 690 € naviše možete platiti">Poslove od 690 € naviše možeš platiti</span> u mjesečnim ratama od najviše 500 €, bez kamata i bez banke. <a href="/uvjeti.html#rate">Uvjeti</a></p>
       </div>
     </div>
-  </section>
+  </div>
 
   <section class="pm" id="premium" aria-label="Premium web stranice">
     <div class="pm-st">
@@ -1127,7 +1129,7 @@ var MJESEC = 'studeni 2026';
 (function () {
   var tr = document.getElementById('uslTrack'); if (!tr) return;
   var all = [].slice.call(tr.querySelectorAll('.uk')), ks = [], no = document.getElementById('uslNo'), uk = document.getElementById('uslUk'), dots = document.getElementById('uslDots');
-  var tabs = document.querySelectorAll('.usl-tabs [data-k]');
+  var tabs = document.querySelectorAll('.usl-head .tabs [data-k]');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, cur = -1, ds = [];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function set(i) {
