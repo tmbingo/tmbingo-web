@@ -518,7 +518,12 @@ a.u:hover { color: var(--green); }
 @media (max-width: 800px) { .steps { margin-top: -40px; grid-template-columns: 1fr 1fr; row-gap: 20px; } }
 
 /* Usluge i cijene: horizontalni klizač, aktivna kartica u sredini */
-.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px; overflow: hidden; height: max(80svh, 600px); display: flex; flex-direction: column; }
+.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px; overflow: hidden; height: max(100svh, 640px); display: flex; flex-direction: column; position: relative; }
+.usl > :not(.usl-bg) { position: relative; z-index: 1; }
+.usl-bg { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; margin: 0; pointer-events: none; overflow: hidden; }
+.usl-bg span { font: 700 200px/.9 var(--mark); letter-spacing: -.05em; white-space: nowrap; color: rgba(255,255,255,.07); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (max-width: 800px) { .usl-bg span { white-space: normal; text-align: center; font-size: 25vw !important; line-height: .88; padding-inline: 8px; overflow-wrap: anywhere; } }
+.usl-bg.mijena span { opacity: 0; transform: translateY(24px); }
 .usl-after { background: #e9efec; padding-block: 8px 72px; }
 .usl-head { align-items: start; row-gap: 12px; flex: none; }
 .usl-head .tabs { grid-column: 3 / -1; }
@@ -531,15 +536,15 @@ a.u:hover { color: var(--green); }
 .usl-track .uk[hidden] { display: none !important; }
 .usl-bar a.u:hover { color: var(--green); }
 @media (max-width: 800px) { .usl-head .tabs { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-bar .c7 { display: none; } .usl-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-head .tabs button { flex: none; } }
-.usl-track { --w: min(460px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50vw - var(--w) / 2); flex: 1 1 auto; min-height: 0; align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.usl-track { --w: min(400px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50vw - var(--w) / 2); flex: 1 1 auto; min-height: 0; align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
 .usl-track::-webkit-scrollbar { display: none; }
-.uk { flex: 0 0 var(--w); height: max(65svh, 420px); max-height: 100%; overflow: hidden; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
+.uk { flex: 0 0 var(--w); height: min(500px, 100%); overflow: hidden; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
 .uk.on { transform: none; opacity: 1; cursor: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
 .uk-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
 .uk-top i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .uk.on .uk-top { color: var(--ink); }
 .uk.on .uk-top i { background: var(--green); }
-.uk h3 { margin: clamp(24px, 6svh, 80px) 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
+.uk h3 { margin: 40px 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
 .uk h3 a:hover { color: var(--green); }
 .uk-t { align-self: end; margin: 24px 0 0; max-width: 34ch; color: #444; font-size: 16px; line-height: 1.45; }
 .uk-c { display: grid; gap: 4px; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -561,7 +566,7 @@ a.u:hover { color: var(--green); }
 .usl-note { color: #333; }
 .usl-note .note { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; max-width: 70ch; }
 .usl-note a { border-bottom: 1px solid currentColor; }
-@media (max-width: 800px) { .uk { height: max(64svh, 400px); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
+@media (max-width: 800px) { .uk { height: min(480px, 100%); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
 
 /* Paketi: tri kartice */
 .paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -689,6 +694,7 @@ a.u:hover { color: var(--green); }
   <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.jpg"><source src="assets/studio.mp4" type="video/mp4"></video></div>
 
   <section class="usl" id="usluge" aria-roledescription="carousel" aria-label="Usluge i cijene">
+    <p class="usl-bg" id="uslBg" aria-hidden="true"><span>Web stranice</span></p>
     <div class="usl-head grid" id="cijene">
       <p class="lbl c1" data-scramble>Usluge i cijene</p>
       <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="web" aria-selected="true" class="on">Web stranice <span>4</span></button><button type="button" role="tab" data-k="dizajn" aria-selected="false">Dizajn i tisak <span>3</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Alati i održavanje <span>4</span></button></div>
@@ -1143,7 +1149,16 @@ var MJESEC = 'studeni 2026';
     var k = ks[i]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2, behavior: reduce || instant ? 'auto' : 'smooth' });
     set(i);
   }
+  var bg = document.getElementById('uslBg'), bgs = bg.querySelector('span'), bgT = 0;
+  function fitBg() { if (innerWidth <= 800) return; bgs.style.fontSize = '200px'; var w = bg.clientWidth * .94, sw = bgs.getBoundingClientRect().width, h = bg.clientHeight * .42; if (sw) bgs.style.fontSize = Math.min(Math.floor(200 * w / sw), Math.floor(h / .9)) + 'px'; }
+  addEventListener('resize', fitBg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBg);
+  function bgText(t) {
+    if (bgs.textContent === t) { fitBg(); return; }
+    clearTimeout(bgT); bg.classList.add('mijena');
+    bgT = setTimeout(function () { bgs.textContent = t; fitBg(); bg.classList.remove('mijena'); }, reduce ? 0 : 300);
+  }
   function kat(name) {
+    tabs.forEach(function (t) { if (t.dataset.k === name) bgText(t.firstChild.textContent.trim()); });
     tabs.forEach(function (t) { var on = t.dataset.k === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
     ks = all.filter(function (k) { var on = k.dataset.k === name; k.hidden = !on; k.classList.remove('on'); return on; });
     dots.innerHTML = ''; ks.forEach(function () { dots.appendChild(document.createElement('i')); }); ds = [].slice.call(dots.children);
