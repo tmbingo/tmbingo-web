@@ -268,7 +268,7 @@ html, body { margin: 0; }
   --ink: #0b0b0b;
   --white: #ffffff;
   --grey: #d4d4d4;
-  --mid: #8a8a8a;
+  --mid: #757575;
   --line: rgba(0,0,0,.14);
   --line-d: rgba(255,255,255,.18);
   --green: #3faf7f;
@@ -650,7 +650,7 @@ a.u:hover { color: var(--green); }
 
 <div class="chip" id="chip"><a href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><button type="button" class="open-menu" aria-label="Otvori izbornik"><span><i></i><i></i></span></button></div>
 
-<div class="menu" id="menu" aria-hidden="true">
+<div class="menu" id="menu" aria-hidden="true" inert>
   <div class="grid"><span class="lbl c1">TMBingo</span><span class="lbl c3">Izbornik</span><button class="lbl close c11" type="button" id="closeMenu">Zatvori</button></div>
   <nav class="grid" aria-label="Izbornik"><div class="links full">
     <a href="#usluge">Usluge</a><a href="#paket">Paketi</a><a href="#radovi">Radovi</a><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="#kontakt">Kontakt</a><a href="/app/">Prijava</a>
@@ -697,7 +697,7 @@ a.u:hover { color: var(--green); }
     </ol>
   </section>
 
-  <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.jpg"><source src="assets/studio.mp4" type="video/mp4"></video></div>
+  <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.webp"><source src="assets/studio.mp4" type="video/mp4"></video></div>
 
   <section class="usl" id="usluge" aria-roledescription="carousel" aria-label="Usluge i cijene">
     <p class="usl-bg" id="uslBg" aria-hidden="true"><span>Web stranice</span></p>
@@ -706,118 +706,118 @@ a.u:hover { color: var(--green); }
       <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="web" aria-selected="true" class="on">Web stranice <span>4</span></button><button type="button" role="tab" data-k="dizajn" aria-selected="false">Dizajn i tisak <span>3</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Alati i održavanje <span>4</span></button></div>
     </div>
     <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
-      <article class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 1 od 4: Landing page">
+      <div class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 1 od 4: Landing page">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
         <h3><a href="/izrada-web-stranica-zadar/">Landing page</a></h3>
         <p class="uk-t">Web na jednoj stranici: ponuda, galerija, recenzije i kontakt. Dizajn prvo u Figmi.</p>
         <div class="uk-c"><b>od 299 €</b><small class="lbl dim">jednokratno · Rok 7 dana</small><small class="lbl dim">Bazna cijena od 299 € (25. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/izrada-web-stranica-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 2 od 4: Web za 14 dana">
+      </div>
+      <div class="uk" data-href="/izrada-web-stranica-zadar/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 2 od 4: Web za 14 dana">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 4</span></div>
         <h3><a href="/izrada-web-stranica-zadar/">Web za 14 dana</a></h3>
         <p class="uk-t">Nova web stranica s podstranicama. Gotova za 14 dana, ne za 5 do 9 tjedana.</p>
         <div class="uk-c"><b>1.490 €</b><small class="lbl dim">jednokratno · Rok 14 dana</small><small class="lbl dim">Bazna cijena 1.490 € (31. 10. 2026.)</small><small class="lbl rt">ili 3 rate po 497 € mjesečno</small></div>
         <a class="uk-vise lbl" href="/izrada-web-stranica-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/premium-web-stranice/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 3 od 4: Premium web stranica">
+      </div>
+      <div class="uk" data-href="/premium-web-stranice/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 3 od 4: Premium web stranica">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 4</span></div>
         <h3><a href="/premium-web-stranice/">Premium web stranica</a></h3>
         <p class="uk-t">Slojevi, dubina i animacije na skrolanje. Za brendove koji prodaju dojam.</p>
         <div class="uk-c"><b>od 2.490 €</b><small class="lbl dim">jednokratno · Rok 3 do 4 tjedna</small><small class="lbl dim">Bazna cijena od 2.490 € (28. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small></div>
         <a class="uk-vise lbl" href="/premium-web-stranice/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/izrada-web-trgovine/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 4 od 4: Web trgovina">
+      </div>
+      <div class="uk" data-href="/izrada-web-trgovine/" data-k="web" role="group" aria-roledescription="slide" aria-label="Web stranice, 4 od 4: Web trgovina">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>4 / 4</span></div>
         <h3><a href="/izrada-web-trgovine/">Web trgovina</a></h3>
         <p class="uk-t">Katalog, košarica, kartično plaćanje i dostava. Dizajn prvo u Figmi.</p>
         <div class="uk-c"><b>od 2.490 €</b><small class="lbl dim">jednokratno · Rok 30 dana</small><small class="lbl dim">Bazna cijena od 2.490 € (5. 11. 2026.)</small><small class="lbl rt">ili od 5 rata po 498 € mjesečno</small></div>
         <a class="uk-vise lbl" href="/izrada-web-trgovine/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/graficki-dizajn-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 1 od 3: Logo">
+      </div>
+      <div class="uk" data-href="/graficki-dizajn-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 1 od 3: Logo">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 3</span></div>
         <h3><a href="/graficki-dizajn-zadar/">Logo</a></h3>
         <p class="uk-t">Znak i logotip u dvije do tri varijante, s revizijama dok ne sjedne.</p>
         <div class="uk-c"><b>290 €</b><small class="lbl dim">jednokratno · Rok 7 dana</small><small class="lbl dim">Bazna cijena 290 € (5. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/graficki-dizajn-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/branding-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 2 od 3: Vizualni identitet">
+      </div>
+      <div class="uk" data-href="/branding-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 2 od 3: Vizualni identitet">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 3</span></div>
         <h3><a href="/branding-zadar/">Vizualni identitet</a></h3>
         <p class="uk-t">Logo, boje, fontovi, pravila korištenja i predlošci za mreže.</p>
         <div class="uk-c"><b>690 €</b><small class="lbl dim">jednokratno · Rok 14 dana</small><small class="lbl dim">Bazna cijena 690 € (5. 11. 2026.)</small><small class="lbl rt">ili 2 rate po 345 € mjesečno</small></div>
         <a class="uk-vise lbl" href="/branding-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/tiskani-materijali-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 3 od 3: Tiskovina">
+      </div>
+      <div class="uk" data-href="/tiskani-materijali-zadar/" data-k="dizajn" role="group" aria-roledescription="slide" aria-label="Dizajn i tisak, 3 od 3: Tiskovina">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>3 / 3</span></div>
         <h3><a href="/tiskani-materijali-zadar/">Tiskovina</a></h3>
         <p class="uk-t">Vizitka, letak, jelovnik ili plakat, pripremljeno za tisak.</p>
         <div class="uk-c"><b>od 90 €</b><small class="lbl dim">po dizajnu · Rok 3 dana</small><small class="lbl dim">Bazna cijena od 90 € (5. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/tiskani-materijali-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/drustvene-mreze-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 1 od 3: Objave za mreže">
+      </div>
+      <div class="uk" data-href="/drustvene-mreze-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 1 od 3: Objave za mreže">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 3</span></div>
         <h3><a href="/drustvene-mreze-zadar/">Objave za mreže</a></h3>
         <p class="uk-t">Set od 8 dizajniranih objava za Facebook i Instagram, bez pretplate.</p>
         <div class="uk-c"><b>149 €</b><small class="lbl dim">set od 8 objava · Rok 5 dana</small><small class="lbl dim">Bazna cijena 149 € (5. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/drustvene-mreze-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/web-banneri/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 2 od 3: Web banneri">
+      </div>
+      <div class="uk" data-href="/web-banneri/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 2 od 3: Web banneri">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 3</span></div>
         <h3><a href="/web-banneri/">Web banneri</a></h3>
         <p class="uk-t">Oglas za Facebook, Instagram i Google u svim potrebnim veličinama.</p>
         <div class="uk-c"><b>99 €</b><small class="lbl dim">set dimenzija · Rok 3 dana</small><small class="lbl dim">Bazna cijena 99 € (5. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/web-banneri/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/seo-optimizacija-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 3 od 3: SEO optimizacija">
+      </div>
+      <div class="uk" data-href="/seo-optimizacija-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 3 od 3: SEO optimizacija">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 3</span></div>
         <h3><a href="/seo-optimizacija-zadar/">SEO optimizacija</a></h3>
         <p class="uk-t">Google, karta i AI pretrage, s mjesečnim pisanim izvještajem. SEO audit 447 €.</p>
         <div class="uk-c"><b>od 447 €</b><small class="lbl dim">mjesečno · bez obveze trajanja · Rezultati nakon ~3 mjeseca</small><small class="lbl dim">Bazna cijena od 447 € (1. 12. 2026.)</small></div>
         <a class="uk-vise lbl" href="/seo-optimizacija-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/blog/sidrena-cijena-csv-cjenik/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 1 od 4: CSV cjenik i sidrena cijena">
+      </div>
+      <div class="uk" data-href="/blog/sidrena-cijena-csv-cjenik/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 1 od 4: CSV cjenik i sidrena cijena">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
         <h3><a href="/blog/sidrena-cijena-csv-cjenik/">CSV cjenik i sidrena cijena</a></h3>
         <p class="uk-t" data-ti="CSV cjenik na tvom webu i bazna cijena uz svaku cijenu, kako propis traži." data-vi="CSV cjenik na Vašem webu i bazna cijena uz svaku cijenu, kako propis traži.">CSV cjenik na tvom webu i bazna cijena uz svaku cijenu, kako propis traži.</p>
         <div class="uk-c"><b>94 €</b><small class="lbl dim">jednokratno · +49 € po lokaciji · Rok 2 radna dana</small><small class="lbl dim">Bazna cijena 94 € (17. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/blog/sidrena-cijena-csv-cjenik/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/usluga/?u=crm" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 2 od 4: CRM po mjeri">
+      </div>
+      <div class="uk" data-href="/usluga/?u=crm" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 2 od 4: CRM po mjeri">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 4</span></div>
         <h3><a href="/usluga/?u=crm">CRM po mjeri</a></h3>
         <p class="uk-t" data-ti="Sustav za upite, zadatke i klijente. Ostaje tvoj, bez pretplate po korisniku." data-vi="Sustav za upite, zadatke i klijente. Ostaje Vaš, bez pretplate po korisniku.">Sustav za upite, zadatke i klijente. Ostaje tvoj, bez pretplate po korisniku.</p>
         <div class="uk-c"><b>od 1.200 €</b><small class="lbl dim">jednokratno · Rok po dogovoru</small><small class="lbl dim">Bazna cijena od 1.200 € (5. 11. 2026.)</small><small class="lbl rt">ili od 3 rate po 400 € mjesečno</small></div>
         <a class="uk-vise lbl" href="/usluga/?u=crm" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/odrzavanje-web-stranica/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 3 od 4: Rad po satu">
+      </div>
+      <div class="uk" data-href="/odrzavanje-web-stranica/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 3 od 4: Rad po satu">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>3 / 4</span></div>
         <h3><a href="/odrzavanje-web-stranica/">Rad po satu</a></h3>
         <p class="uk-t">Izmjene na postojećem webu, hitni popravci i sve što nije na popisu.</p>
         <div class="uk-c"><b>40 €</b><small class="lbl dim">po satu · Rok po dogovoru</small><small class="lbl dim">Bazna cijena 40 € (5. 11. 2026.)</small></div>
         <a class="uk-vise lbl" href="/odrzavanje-web-stranica/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
-      <article class="uk" data-href="/usluga/?u=pregled" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 4 od 4: Pregled weba">
+      </div>
+      <div class="uk" data-href="/usluga/?u=pregled" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Alati i održavanje, 4 od 4: Pregled weba">
         <div class="uk-top lbl"><i aria-hidden="true"></i><span>4 / 4</span></div>
         <h3><a href="/usluga/?u=pregled">Pregled weba</a></h3>
         <p class="uk-t" data-ti="Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti." data-vi="Pošaljite adresu weba i dobit ćete 5 konkretnih stvari koje treba popraviti.">Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti.</p>
         <div class="uk-c"><b>0 €</b><small class="lbl dim">besplatno · Rok 24 sata</small></div>
         <a class="uk-vise lbl" href="/usluga/?u=pregled" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
         <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </article>
+      </div>
     </div>
     <div class="usl-bar grid">
       <p class="lbl c1"><span id="uslNo">01</span> / <span id="uslUk">04</span></p>
@@ -929,7 +929,7 @@ a.u:hover { color: var(--green); }
     </dl>
     <dl class="lbl c7">
       <div><dt>TMBingo by Studio23k</dt><dd><a href="https://studio23k.eu" target="_blank" rel="noopener">Veći projekti: studio23k.eu ↗</a></dd></div>
-      <div class="partner"><dt>Partneri projekta</dt><dd><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide"></a></dd></div>
+      <div class="partner"><dt>Partneri projekta</dt><dd><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide" width="400" height="148" loading="lazy" decoding="async"></a></dd></div>
     </dl>
     <p class="giant" aria-hidden="true"><span>tmbingo</span></p>
     <div class="bottom lbl"><span>simple. unique.</span><span class="dim">Obveznik nije u sustavu PDV-a · bez skrivenih troškova</span><span class="links"><a href="/cjenik/">Cjenik</a><a href="/cjenik/cjenik.csv">Cjenik (CSV)</a><a href="/blog/">Blog</a><a href="/app/">Prijava za klijente</a><a href="uvjeti.html">Uvjeti</a><a href="privatnost.html">Privatnost</a><a href="kolacici.html">Kolačići</a><a href="#vrh">Natrag na vrh ↑</a></span></div>
@@ -1055,8 +1055,8 @@ var MJESEC = 'studeni 2026';
 
   /* menu */
   var menu = document.getElementById('menu');
-  function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop(); }
-  function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); }
+  function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); menu.inert = false; if (lenis) lenis.stop(); }
+  function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); menu.inert = true; if (lenis) lenis.start(); }
   document.querySelectorAll('.open-menu').forEach(function (b) { b.addEventListener('click', openMenu); });
   document.getElementById('closeMenu').addEventListener('click', closeMenu);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
