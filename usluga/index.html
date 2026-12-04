@@ -92,7 +92,7 @@ function crtaj() {
   document.getElementById('selCijena').innerHTML = esc(u.cijena) + '<small>' + esc(u.jedinica) + '</small>';
   document.getElementById('selRok').textContent = u.rok;
   document.getElementById('selRokNaziv').textContent = u.rokNaziv || 'Rok isporuke';
-  document.getElementById('selPlacanje').textContent = u.mjesecno ? 'Plaća se mjesečno, bez obveze trajanja; otkaz vrijedi od idućeg mjeseca.' : 'Plaća se jednom, bez pretplate.';
+  document.getElementById('selPlacanje').textContent = u.placanje ? u.placanje : u.mjesecno ? 'Plaća se mjesečno, bez obveze trajanja; otkaz vrijedi od idućeg mjeseca.' : 'Plaća se jednom, bez pretplate.';
   var bz = document.getElementById('selBazna'); bz.textContent = u.bazna ? 'Bazna cijena ' + u.bazna : ''; bz.hidden = !u.bazna;
   var rt = document.getElementById('selRate'); rt.textContent = u.rate ? 'Ili ' + u.rate + ', bez kamata' : ''; rt.hidden = !u.rate;
   document.getElementById('opis').placeholder = u.pitanje;
