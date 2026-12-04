@@ -17,14 +17,15 @@ export const OBRT = {
 };
 
 // verzija CSV-a: povećaj za 1 kod svake objave novog cjenika
-export const VERZIJA = 4;
+export const VERZIJA = 5;
 // kada cjenik stupa na snagu (ide u ime datoteke, oblik GGGGMMDD_SSMM)
-export const VRIJEDI_OD = { datum: '2026-12-01', vrijeme: '18:00' };
+export const VRIJEDI_OD = { datum: '2026-12-04', vrijeme: '18:00' };
 
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
   jednokratno: 'Jednokratne usluge',
   seo: 'SEO optimizacija (mjesečno bez obveze trajanja, promjene se vide nakon otprilike 3 mjeseca)',
+  oglasi: 'AI oglašavanje (mjesečno, najmanje 3 mjeseca; budžet za oglase klijent plaća izravno platformama)',
   zakon: 'Cjenik i bazna cijena za tvoj web',
 };
 
@@ -52,6 +53,11 @@ export const STAVKE = [
   { sifra: 'TMB-SEO-LOKALNO-P', grupa: 'seo', naziv: 'SEO Lokalno za klijente paketa', opseg: 'Isto kao SEO Lokalno, za klijente koji imaju TMBingo ili Pro paket', jedinica: 'mjesečno', cijena: 349, bazna: 349, datum: '2026-12-01' },
   { sifra: 'TMB-SEO-RAST', grupa: 'seo', naziv: 'SEO Rast', opseg: 'Sve iz SEO Lokalno, do 25 ključnih riječi, 3 SEO teksta ili nove podstranice mjesečno, interno povezivanje, 2 kvalitetna linka mjesečno, praćenje konkurencije', jedinica: 'mjesečno', cijena: 774, bazna: 774, datum: '2026-12-01' },
   { sifra: 'TMB-SEO-PREMIUM', grupa: 'seo', naziv: 'SEO Premium', opseg: 'Sve iz SEO Rast, do 50 ključnih riječi, 5 tekstova mjesečno, SEO za kategorije i proizvode, više lokacija, linkovi s autoritativnih portala, prednost u redu', jedinica: 'mjesečno', cijena: 1123, bazna: 1123, datum: '2026-12-01' },
+  { sifra: 'TMB-OGLASI-SETUP', grupa: 'oglasi', naziv: 'Postavljanje oglašavanja', opseg: 'Oglasni računi, praćenje konverzija (GA4, Meta Pixel i Conversions API, Consent Mode), publike i prve kampanje, rok 7 radnih dana', jedinica: 'jednokratno', cijena: 349, bazna: 349, datum: '2026-12-04' },
+  { sifra: 'TMB-OGLASI-SETUP-K', grupa: 'oglasi', naziv: 'Postavljanje oglašavanja za klijente', opseg: 'Isto kao postavljanje, za klijente kojima smo izradili web ili imaju TMBingo ili Pro paket', jedinica: 'jednokratno', cijena: 249, bazna: 249, datum: '2026-12-04' },
+  { sifra: 'TMB-OGLASI-START', grupa: 'oglasi', naziv: 'AI oglasi Start', opseg: 'Jedna platforma (Meta ili Google), do 2 kampanje, 6 novih kreativa mjesečno, AI ciljanje i testiranje, mjesečni pisani izvještaj', jedinica: 'mjesečno', cijena: 397, bazna: 397, datum: '2026-12-04' },
+  { sifra: 'TMB-OGLASI-RAST', grupa: 'oglasi', naziv: 'AI oglasi Rast', opseg: 'Meta i Google (Advantage+, Performance Max), do 5 kampanja, remarketing, A/B testovi, 12 kreativa mjesečno uključujući kratki video, izvještaj svaka 2 tjedna', jedinica: 'mjesečno', cijena: 697, bazna: 697, datum: '2026-12-04' },
+  { sifra: 'TMB-OGLASI-PREMIUM', grupa: 'oglasi', naziv: 'AI oglasi Premium', opseg: 'Meta, Google i TikTok, do 10 kampanja, 20 kreativa mjesečno, testiranje landing stranica, tjedni pisani izvještaj; na dio budžeta za oglase iznad 8.000 € mjesečno dodaje se 10 %', jedinica: 'mjesečno', cijena: 1097, bazna: 1097, datum: '2026-12-04' },
   { sifra: 'TMB-CJENIK', grupa: 'zakon', naziv: 'CSV cjenik i sidrena cijena', opseg: 'CSV cjenik na webu i bazna cijena uz cijene, do 50 stavki, jedna lokacija, rok 2 radna dana', jedinica: 'jednokratno', cijena: 94, bazna: 94, datum: '2026-11-17' },
   { sifra: 'TMB-CJENIK-LOK', grupa: 'zakon', naziv: 'CSV cjenik, dodatna lokacija', opseg: 'Svaka dodatna poslovnica ili prodajno mjesto s drugim cijenama', jedinica: 'po lokaciji', cijena: 49, bazna: 49, datum: '2026-11-17' },
 ];

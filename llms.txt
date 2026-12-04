@@ -55,9 +55,19 @@ Ključne činjenice:
 - Mjesečni SEO je bez obveze trajanja, ali prve promjene na Googleu obično se vide tek nakon otprilike 3 mjeseca. Pozicije se ne jamče.
 - Detalji: https://tmbingo.com/seo-optimizacija-zadar/
 
+## AI oglašavanje: cijene
+
+- Vođenje oglasa na Meti (Facebook, Instagram), Googleu i TikToku uz AI ciljanje (Advantage+, Performance Max, AI Max) i AI testiranje varijanti; strategiju, kreative i odluke o budžetu radi dizajner.
+- Postavljanje: 349 € jednokratno (249 € za klijente kojima smo izradili web ili imaju TMBingo ili Pro paket). Praćenje konverzija, publike i prve kampanje u 7 radnih dana.
+- AI oglasi Start: 397 € mjesečno. Jedna platforma, do 2 kampanje, 6 kreativa mjesečno, mjesečni pisani izvještaj. Upit: https://tmbingo.com/usluga/?u=oglasi_start
+- AI oglasi Rast: 697 € mjesečno. Meta i Google, do 5 kampanja, remarketing, A/B testovi, 12 kreativa mjesečno s kratkim videom. Upit: https://tmbingo.com/usluga/?u=oglasi_rast
+- AI oglasi Premium: 1.097 € mjesečno. Meta, Google i TikTok, do 10 kampanja, 20 kreativa mjesečno, tjedni izvještaj; 10 % na dio budžeta iznad 8.000 € mjesečno. Upit: https://tmbingo.com/usluga/?u=oglasi_premium
+- Najmanje 3 mjeseca, zatim bez obveze. Budžet za oglase klijent plaća izravno platformama, bez postotka (osim u Premiumu iznad 8.000 €). Preporučeni budžet barem 300 € mjesečno po platformi. Rezultati se ne jamče.
+- Detalji: https://tmbingo.com/ai-oglasavanje/
+
 ## Cjenik i bazne cijene
 
-- [Cjenik s baznim cijenama i kalkulatorom](https://tmbingo.com/cjenik/). Sve bazne cijene jednake su današnjim (cijena na dan prve ponude, 29. 10. do 1. 12. 2026.).
+- [Cjenik s baznim cijenama i kalkulatorom](https://tmbingo.com/cjenik/). Sve bazne cijene jednake su današnjim (cijena na dan prve ponude, 29. 10. do 4. 12. 2026.).
 - CSV cjenik: https://tmbingo.com/cjenik/cjenik.csv
 
 ## Usluge
@@ -73,6 +83,7 @@ Ključne činjenice:
 - [Web banneri i oglasi](https://tmbingo.com/web-banneri/)
 - [Newsletter](https://tmbingo.com/newsletter/)
 - [SEO optimizacija u Zadru](https://tmbingo.com/seo-optimizacija-zadar/): SEO audit 447 €, mjesečni SEO od 447 €, lokalni SEO i AI pretrage
+- [AI oglašavanje](https://tmbingo.com/ai-oglasavanje/): vođenje Meta, Google i TikTok oglasa od 397 € mjesečno
 - [Web hosting](https://tmbingo.com/web-hosting/): uključen u TMBingo paket
 - [Održavanje web stranica](https://tmbingo.com/odrzavanje-web-stranica/): od 199 € mjesečno
 - [Paketi i narudžba](https://tmbingo.com/paket/)
