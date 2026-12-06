@@ -19,7 +19,7 @@ const DNEVNO = () => parseInt(env('BINGO_DNEVNO', '500'), 10) || 500;
 
 const opisPaketa = () =>
   Object.entries(PAKETI)
-    .filter(([kljuc]) => MJESECNI.includes(kljuc)) // Web za 14 dana se od 7. 1. 2027. ne prodaje zasebno
+    .filter(([kljuc]) => MJESECNI.includes(kljuc)) // Web za 14 dana se od 6. 12. 2026. ne prodaje zasebno
     .map(([kljuc, p]) => {
       const cijena = p.jednokratno
         ? `${euri(p.jednokratno)} jednokratno`
@@ -47,7 +47,7 @@ Paketi se naručuju na stranici, u sekciji "Paket" (tmbingo.com/#paket), gumbom 
 
 Veliki paketi (jednokratno, mogu na rate) i ostale usluge:
 ${opisUsluga()}
-Od 7. 1. 2027. TMBingo ne radi sitne pojedinačne usluge (samo logo, samo letak ili jelovnik, set objava, banneri, landing page, CSV cjenik, rad po satu). Sve to je u velikim paketima ili u mjesečnim paketima. Ako netko traži samo logo ili samo letak, ljubazno objasni da to radimo kao dio paketa Vidljivost (branding, web i marketing) ili kroz mjesečni paket, jer logo bez weba i marketinga rijetko donese upite, i ponudi besplatni pregled weba.
+Od 6. 12. 2026. TMBingo ne radi sitne pojedinačne usluge (samo logo, samo letak ili jelovnik, set objava, banneri, landing page, CSV cjenik, rad po satu). Sve to je u velikim paketima ili u mjesečnim paketima. Ako netko traži samo logo ili samo letak, ljubazno objasni da to radimo kao dio paketa Vidljivost (branding, web i marketing) ili kroz mjesečni paket, jer logo bez weba i marketinga rijetko donese upite, i ponudi besplatni pregled weba.
 Kad netko pita koliko košta izrada web stranice: web s brandingom i marketingom je u paketu Vidljivost od 2.490 € (5 rata po 498 €), premium stranica sa slojevima i animacijama u paketu Premium brend od 3.990 €, web trgovina s brandingom, oglasima i vođenjem shopa u paketu Web shop Pro od 5.490 €. Usporedba paketa: https://tmbingo.com/paketi-za-firme/. Web s hostingom i održavanjem za mjesečnu cijenu je u TMBingo paketu.
 Plaćanje na rate (samo veliki paketi, bez kamata i bez banke, rata nikad veća od 500 €): Vidljivost 5 rata po 498 €; Premium brend 990 € prije početka i 6 rata po 500 €; Web shop Pro 1.490 € prije početka i 8 rata po 500 €. Prva uplata prije početka rada, ostale jednom mjesečno. Mjesečni paketi, SEO i oglasi ne idu na rate. Uvjeti: https://tmbingo.com/uvjeti.html#rate
 

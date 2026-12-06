@@ -40,7 +40,7 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 
-# 7. 1. 2027.: landing page i Web za 14 dana više se ne prodaju zasebno (dio paketa Vidljivost)
+# 6. 12. 2026.: landing page i Web za 14 dana više se ne prodaju zasebno (dio paketa Vidljivost)
 [[redirects]]
   from = "/blog/landing-page-zadar/*"
   to = "/blog/kako-mala-firma-postaje-vidljiva/"

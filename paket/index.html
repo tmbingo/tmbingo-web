@@ -80,7 +80,7 @@ var q = new URLSearchParams(location.search);
 var izbor = odabir(document.getElementById('picker'), {
   paket: q.get('p') || 'tmbingo',
   period: q.get('period') || 'mjesecno',
-  samoMjesecni: true, // jednokratni Web za 14 dana zamijenjen paketom Vidljivost (7. 1. 2027.)
+  samoMjesecni: true, // jednokratni Web za 14 dana zamijenjen paketom Vidljivost (6. 12. 2026.)
   onChange: function (o) {
     document.getElementById('selNaziv').textContent = o.naziv;
     var per = o.period === 'godisnje' ? 'godišnje, plaća se unaprijed' : o.period === 'jednokratno' ? 'jednokratno' : 'mjesečno';
