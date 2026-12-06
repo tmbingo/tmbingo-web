@@ -39,3 +39,16 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+# 6. 12. 2026.: landing page i Web za 14 dana više se ne prodaju zasebno (dio paketa Vidljivost)
+[[redirects]]
+  from = "/blog/landing-page-zadar/*"
+  to = "/blog/kako-mala-firma-postaje-vidljiva/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/web-za-14-dana/*"
+  to = "/paketi-za-firme/"
+  status = 301
+  force = true
