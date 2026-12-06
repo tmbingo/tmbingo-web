@@ -1,49 +1,33 @@
 # TMBingo
 
-> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: izrada web stranica (od 299 € za landing page), logo i grafički dizajn te vođenje društvenih mreža za male firme, obrte i turizam, za jednu mjesečnu cijenu od 199 € bez obveze trajanja. TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Dizajn i izradu radi Tonći Morić, dizajner i programer s 20 godina iskustva; AI asistent Bingo odgovara na upite i piše prve verzije tekstova koje Tonći pregleda.
+> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: branding, web i marketing za male i srednje firme, obrte i turizam. Jednokratno kroz tri velika paketa (Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €, na rate bez kamata) ili mjesečno od 199 € bez obveze trajanja. Od 7. 1. 2027. TMBingo ne radi sitne pojedinačne usluge (samo logo, letak, set objava, landing page). TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Dizajn i izradu radi Tonći Morić, dizajner i programer s 20 godina iskustva; AI asistent Bingo odgovara na upite i piše prve verzije tekstova koje Tonći pregleda.
 
 Ključne činjenice:
 
-- Lokacija: Zadar, Hrvatska. Radi za klijente iz Zadra, Zadarske županije i cijele Hrvatske (dogovor e-mailom i video pozivom).
-- Kontakt: info@tmbingo.com, video poziv: https://calendar.app.google/jx4eBT3Tn9bsoiSt9
+- Lokacija: Zadar, Hrvatska. Radi za klijente iz Zadra, Zadarske županije i cijele Hrvatske (sve se dogovara pisanim putem, e-mailom; bez sastanaka i poziva).
+- Kontakt: info@tmbingo.com
 - Najviše 10 novih klijenata mjesečno.
 - Obveznik nije u sustavu PDV-a, cijene su konačne.
 - Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže dizajnira dizajner, ne AI.
 - Bez obveze trajanja: pauza ili otkaz bilo kada, otkaz vrijedi od idućeg mjeseca. Godišnje plaćanje = 2 mjeseca gratis.
 
-## Izrada web stranice u Zadru: cijene i rokovi
+## Veliki paketi: branding, web i marketing (jednokratno, od 7. 1. 2027.)
 
-- Landing page (web na jednoj stranici, do 5 sekcija): od 299 € jednokratno, gotov za 7 dana. Dizajn prvo u Figmi, kontakt obrazac, karta, osnovni SEO. Upit: https://tmbingo.com/usluga/?u=landing
-- Web s podstranicama ("Web za 14 dana"): 1.490 € jednokratno, gotov za 14 dana (uobičajeni rok na tržištu 5 do 9 tjedana).
-- Web trgovina: od 2.490 €, oko 30 dana.
-- Plaćanje na rate: jednokratni poslovi od 690 € naviše mogu se platiti u mjesečnim ratama od najviše 500 €, bez kamata (broj rata = cijena / 500, zaokruženo naviše). Primjeri: web za 14 dana 3 × 497 €, web trgovina i premium stranica od 5 × 498 €, vizualni identitet 2 × 345 €, CRM od 3 × 400 €. Prva rata prije početka rada. https://tmbingo.com/uvjeti.html#rate
-- Premium web stranica (slojeviti hero s dubinom, 4 do 6 scena s animacijama na skrolanje, posebni kadrovi za mobitel): od 2.490 €, 3 do 4 tjedna. https://tmbingo.com/premium-web-stranice/
-- Web, hosting, održavanje i dizajn zajedno: TMBingo paket 399 € mjesečno, bez obveze trajanja.
+- Vidljivost: od 2.490 € ili 5 rata po 498 €, oko 4 tjedna. Za male i srednje firme koje žele biti viđene: vizualni identitet (logo, boje, fontovi, pravila, predlošci), web do 6 podstranica s dizajnom prvo u Figmi, SEO temelj, Google Business profil i CSV cjenik, postavljanje oglasa i prvi mjesec vođenja na jednoj platformi, 8 objava, vizitke i letak ili jelovnik, hosting i održavanje prva 3 mjeseca. Upit: https://tmbingo.com/usluga/?u=vidljivost
+- Premium brend: od 3.990 € ili 990 € + 6 rata po 500 €, 5 do 6 tjedana. Sve iz Vidljivosti, s premium scroll stranicom (slojeviti hero, 4 do 6 scena s animacijama, posebni kadrovi za mobitel), SEO auditom i 3 mjeseca objava. Upit: https://tmbingo.com/usluga/?u=premium
+- Web shop Pro: od 5.490 € ili 1.490 € + 8 rata po 500 €, 6 do 8 tjedana. Web trgovina do 100 proizvoda, vizualni identitet, 3 mjeseca AI oglasa na Meti i Googleu, 24 objave, 3 mjeseca vođenja shopa (unos proizvoda, akcije, održavanje, izvještaj). Upit: https://tmbingo.com/usluga/?u=trgovina
+- Rate su bez kamata i bez banke, rata nikad veća od 500 €. https://tmbingo.com/uvjeti.html#rate
+- Logo, tiskovine, objave, banneri i landing page ne rade se zasebno: dio su velikih paketa ili mjesečnih paketa.
+- Projekti po mjeri (platforme, aplikacije, veće trgovine): obično od 10.000 €, https://tmbingo.com/projekti-po-mjeri/
+- Besplatni pregled weba: 5 stvari koje treba popraviti, u 24 sata. https://tmbingo.com/usluga/?u=pregled
+- Usporedba: https://tmbingo.com/paketi-za-firme/
 - Cijene su konačne (obrt nije u sustavu PDV-a). Ponuda s cijenom i rokom u 24 sata radnim danom.
-- Detalji: https://tmbingo.com/izrada-web-stranica-zadar/
 
-## Paketi i cijene
+## Mjesečni paketi (bez obveze trajanja)
 
 - Start, 199 € mjesečno: društvene mreže (8 objava mjesečno) i održavanje postojećeg weba.
 - TMBingo paket, 399 € mjesečno: web stranice, hosting i održavanje; logo, branding i tiskani materijali; društvene mreže, web banneri i newsletter. Zadaci redom, jedan po jedan.
-- Pro, 749 € mjesečno: sve iz TMBingo paketa, dva zadatka istovremeno, prednost u redu, mjesečni video poziv za plan.
-- Web za 14 dana, 1.490 € jednokratno: nova web stranica gotova za 14 dana (uobičajeni rok na tržištu 5 do 9 tjedana), bez pretplate.
-
-## Cijene van paketa (jednokratno, bez pretplate)
-
-- Landing page: od 299 €, 7 dana
-- Logo: 290 €, 7 dana
-- Vizualni identitet: 690 €, 14 dana
-- Tiskovina (vizitka, letak, jelovnik, plakat): od 90 € po dizajnu, 3 dana
-- Objave za mreže: 149 € za set od 8 objava, 5 dana
-- Web banneri: 99 € za set dimenzija, 3 dana
-- Web trgovina: od 2.490 €, oko 30 dana
-- Premium web stranica sa scroll animacijama: od 2.490 €, 3 do 4 tjedna
-- CRM po mjeri: od 1.200 €
-- Rad po satu: 40 €
-- CSV cjenik i sidrena (bazna) cijena za web klijenta: 94 € za jednu lokaciju i do 50 stavki, 49 € po dodatnoj lokaciji, 2 radna dana
-- Besplatni pregled weba: 5 stvari koje treba popraviti, u 24 sata
-- Upit: https://tmbingo.com/usluga/ (ponuda s cijenom i rokom u 24 sata, radnim danom)
+- Pro, 749 € mjesečno: sve iz TMBingo paketa, dva zadatka istovremeno, prednost u redu.
 
 ## SEO optimizacija: cijene
 
@@ -67,15 +51,16 @@ Ključne činjenice:
 
 ## Cjenik i bazne cijene
 
-- [Cjenik s baznim cijenama i kalkulatorom](https://tmbingo.com/cjenik/). Sve bazne cijene jednake su današnjim (cijena na dan prve ponude, 29. 10. do 4. 12. 2026.).
+- [Cjenik s baznim cijenama](https://tmbingo.com/cjenik/). Sve bazne cijene jednake su današnjim (cijena na dan prve ponude, 29. 10. 2026. do 7. 1. 2027.).
 - CSV cjenik: https://tmbingo.com/cjenik/cjenik.csv
 
 ## Usluge
 
 - [Sve usluge](https://tmbingo.com/usluge/)
+- [Paketi za firme](https://tmbingo.com/paketi-za-firme/): Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €
 - [Izrada web stranica u Zadru](https://tmbingo.com/izrada-web-stranica-zadar/): postupak, cijene i česta pitanja
-- [Premium web stranice](https://tmbingo.com/premium-web-stranice/): slojevi, dubina i animacije na skrolanje, od 2.490 €
-- [Izrada web trgovine](https://tmbingo.com/izrada-web-trgovine/)
+- [Premium web stranice](https://tmbingo.com/premium-web-stranice/): slojevi, dubina i animacije na skrolanje, u paketu Premium brend od 3.990 €
+- [Izrada web trgovine](https://tmbingo.com/izrada-web-trgovine/): u paketu Web shop Pro od 5.490 €
 - [Vođenje društvenih mreža u Zadru](https://tmbingo.com/drustvene-mreze-zadar/): Facebook i Instagram, 8 objava mjesečno od 199 €
 - [Logo i grafički dizajn u Zadru](https://tmbingo.com/graficki-dizajn-zadar/)
 - [Branding i vizualni identitet](https://tmbingo.com/branding-zadar/)
@@ -86,13 +71,12 @@ Ključne činjenice:
 - [AI oglašavanje](https://tmbingo.com/ai-oglasavanje/): vođenje Meta, Google i TikTok oglasa od 397 € mjesečno
 - [Web hosting](https://tmbingo.com/web-hosting/): uključen u TMBingo paket
 - [Održavanje web stranica](https://tmbingo.com/odrzavanje-web-stranica/): od 199 € mjesečno
-- [Paketi i narudžba](https://tmbingo.com/paket/)
+- [Mjesečni paketi i narudžba](https://tmbingo.com/paket/)
 
 ## Blog
 
-- [Landing page od 299 €: što je, što dobiješ i kada je dovoljan](https://tmbingo.com/blog/landing-page-zadar/)
+- [Kako mala firma postaje vidljiva: branding, web i marketing kao jedan posao](https://tmbingo.com/blog/kako-mala-firma-postaje-vidljiva/): Tonći Morić, s primjerom weba za Fridu iz Zadra
 - [Bazna (sidrena) cijena i CSV cjenik na webu: što obrt mora napraviti](https://tmbingo.com/blog/sidrena-cijena-csv-cjenik/)
-- [Web za 14 dana: kako izgleda svaki dan izrade](https://tmbingo.com/blog/web-za-14-dana/)
 - [Koliko košta izrada web stranice i što ulazi u cijenu](https://tmbingo.com/blog/koliko-kosta-web-stranica/)
 - [Društvene mreže za malu firmu: koliko objavljivati i što](https://tmbingo.com/blog/drustvene-mreze-za-male-firme/)
 - [Web stranica za apartmane: kako do direktnih rezervacija](https://tmbingo.com/blog/web-stranica-za-apartmane/)
@@ -101,10 +85,10 @@ Ključne činjenice:
 
 ## Česta pitanja
 
-- Koliko košta izrada web stranice u Zadru? Kod TMBinga od 299 € za landing page (7 dana), 1.490 € za web s podstranicama (14 dana), od 2.490 € za web trgovinu, ili 399 € mjesečno u paketu s hostingom, održavanjem i dizajnom.
+- Koliko košta izrada web stranice u Zadru? Kod TMBinga web se radi u paketu s brendom i marketingom: Vidljivost od 2.490 € (5 rata po 498 €), Premium brend od 3.990 €, Web shop Pro od 5.490 €, ili 399 € mjesečno u TMBingo paketu s hostingom, održavanjem i dizajnom.
 - Tko radi web? Tonći Morić, dizajner i programer iz Zadra s 20 godina iskustva. AI asistent Bingo piše prve verzije tekstova i odgovara na upite, a dizajn i izradu radi Tonći osobno.
 - Vidi li klijent dizajn prije izrade? Da, svaki dizajn prvo se odobri u Figmi.
-- Radi li TMBingo samo za Zadar? Ne. Najviše radi za Zadar i Zadarsku županiju (Bibinje, Sukošan, Nin, Biograd na Moru, Benkovac, Pag, otoci), ali i za cijelu Hrvatsku, e-mailom i video pozivom.
+- Radi li TMBingo samo za Zadar? Ne. Najviše radi za Zadar i Zadarsku županiju (Bibinje, Sukošan, Nin, Biograd na Moru, Benkovac, Pag, otoci), ali i za cijelu Hrvatsku, pisanim putem, e-mailom.
 - Ima li obveze trajanja? Nema. Mjesečni paket se može pauzirati ili otkazati bilo kada.
 
 ## Reference
