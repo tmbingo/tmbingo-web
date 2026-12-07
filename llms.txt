@@ -75,6 +75,7 @@ Ključne činjenice:
 
 ## Blog
 
+- [Napuštena košarica: zašto svaki web shop treba podsjetnik](https://tmbingo.com/blog/napustena-kosarica-web-shop/): Tonći Morić o podsjetniku za napuštenu košaricu, uključen u svaku TMBingo web trgovinu (Web shop Pro)
 - [Kako mala firma postaje vidljiva: branding, web i marketing kao jedan posao](https://tmbingo.com/blog/kako-mala-firma-postaje-vidljiva/): Tonći Morić, s primjerom weba za Fridu iz Zadra
 - [Bazna (sidrena) cijena i CSV cjenik na webu: što obrt mora napraviti](https://tmbingo.com/blog/sidrena-cijena-csv-cjenik/)
 - [Koliko košta izrada web stranice i što ulazi u cijenu](https://tmbingo.com/blog/koliko-kosta-web-stranica/)
