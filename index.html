@@ -887,7 +887,7 @@ a.u:hover { color: var(--green); }
 
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/bingo-osoba.js?v=2" defer></script>
-<script src="assets/js/bingo-chat.js?v=3" defer></script>
+<script src="assets/js/bingo-chat.js?v=4" defer></script>
 <script>
 /* BLAGDANSKE LAMPICE: Bingo Djed Mraz se pojavljuje od 15. 12. do 6. 1. (zagrebačko vrijeme).
    Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), na Netlify pregledima uvijek, isključivanje pregleda: ?bozic=0 */
@@ -909,7 +909,7 @@ a.u:hover { color: var(--green); }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
   if (!pregled && !(LAMPICE && sezona)) return;
   var s = document.createElement('script');
-  s.src = '/assets/js/bingo-bozic.js?v=3'; s.defer = true;
+  s.src = '/assets/js/bingo-bozic.js?v=4'; s.defer = true;
   document.body.appendChild(s);
 })();
 </script>
