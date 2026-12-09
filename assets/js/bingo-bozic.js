@@ -1,5 +1,5 @@
 // Bingo Djed Mraz: blagdanski easter egg na naslovnoj.
-// Bingo u kostimu Djeda Mraza stoji dolje lijevo s iskopčanim kabelom lampica. Klik ga ukopča i rubovi
+// Bingo (3D render) u kostimu Djeda Mraza stoji dolje lijevo s iskopčanim kabelom lampica. Klik ga ukopča i rubovi
 // stranice zasvijetle (lampice + par kuglica). Uključenost se pamti samo za ovaj posjet (sessionStorage).
 // Skriptu učitava kratki odsječak u index.html i to samo od 15. 12. do 6. 1. (po zagrebačkom vremenu)
 // ili uz ?bozic=1 za pregled. Sve što se crta preko stranice ima pointer-events: none, osim samog Binga.
@@ -33,13 +33,13 @@
 .bb-oblak .bb-tekst { padding: 9px 4px 9px 12px; }
 .bb-oblak .bb-makni { padding: 9px 10px 9px 6px; color: #8a8a8a; font-size: 18px; line-height: 1; }
 .bb-oblak .bb-makni:hover { color: #fff; }
-.bb-gumb { width: 118px; height: 114px; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.22)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.bb-gumb { width: 118px; height: 114px; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 6px 10px rgba(0,0,0,.22)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
 .bb-gumb:hover { transform: translateY(-3px); }
 .bb-gumb svg { width: 100%; height: 100%; display: block; overflow: visible; }
 @media (max-width: 600px) { .bb-gumb { width: 92px; height: 89px; } .bb-oblak { font-size: 13px; max-width: calc(50vw - 36px); margin-left: 18px; } .bb-oblak::after { left: 20px; } }
 .bb-lik .bb-ruka { transform-box: view-box; transform-origin: 1160px 650px; animation: bb-mase 2.6s ease-in-out infinite; }
 .bb-lik.upaljeno .bb-ruka { animation: none; }
-@keyframes bb-mase { 0%, 40%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-14deg); } 20% { transform: rotate(8deg); } }
+@keyframes bb-mase { 0%, 40%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-14deg); } 20% { transform: rotate(4deg); } }
 .bb-lik .bb-on { opacity: 0; }
 .bb-lik.upaljeno .bb-on { opacity: 1; }
 .bb-lik.upaljeno .bb-off { opacity: 0; }
@@ -78,7 +78,7 @@
 .bb-scena { position: fixed; inset: 0; z-index: 38; pointer-events: none; overflow: hidden; contain: strict; }
 .bb-scena * { pointer-events: none; }
 .bb-scena canvas { position: absolute; left: 0; top: 0; }
-.bb-viri { position: absolute; width: 130px; height: 162px; transition: transform .8s cubic-bezier(.3,1.35,.5,1); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.bb-viri { position: absolute; width: 130px; height: 162px; transition: transform .8s cubic-bezier(.3,1.35,.5,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
 .bb-viri svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .bb-viri-l { left: 0; transform-origin: 0 100%; transform: translateX(-115%) rotate(28deg); }
 .bb-viri-l.van { transform: translateX(-30%) rotate(24deg); }
@@ -86,7 +86,7 @@
 .bb-viri-d.van { transform: translateX(30%) rotate(-24deg); }
 .bb-viri-d svg { transform: scaleX(-1); }
 .bb-viri .bb-ruka { transform-box: view-box; transform-origin: 1160px 650px; animation: bb-mase-brzo 1.1s ease-in-out infinite; }
-@keyframes bb-mase-brzo { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(10deg); } }
+@keyframes bb-mase-brzo { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(4deg); } }
 .bb-viri .bb-nos-sjaj { animation: bb-trep 1s ease-in-out infinite; }
 @media (max-width: 600px) { .bb-viri { width: 100px; height: 125px; } }
 @media (prefers-reduced-motion: reduce) {
@@ -96,83 +96,41 @@
 }
 `;
 
-  /* ---------- lik: Bingo kao Djed Mraz, utikač i utičnica (bočni pogled) ---------- */
-  const RUKA = { x: 786, y: 818 };            // gdje kabel izlazi iz lijeve rukavice
-  const UTIKAC_OFF = { x: 640, y: 903, r: 6 }; // leži na podu
+  /* ---------- lik: Bingo kao Djed Mraz (3D render), utikač i utičnica ---------- */
+  // Likovi su slike (tijelo + ruka posebno, da ruka maše). Mjere su u pikselima slike (visina 400).
+  const SLIKE = '/assets/bingo-ai/bozic/';
+  const LIKOVI = {
+    mraz: { w: 365, h: 400, os: [273.5, 225.3], saka: [61, 316], antena: [203, 9] },
+    rudolf: { w: 293, h: 400, os: [219.5, 233.5], saka: [40, 330], antena: [126, 30] },
+  };
+  // smješta lik u okvir (u koordinatama viewBoxa), poravnato dolje desno
+  const smjesti = (kostim, o) => {
+    const L = LIKOVI[kostim], k = Math.min(o.w / L.w, o.h / L.h);
+    const x = o.x + o.w - L.w * k, y = o.y + o.h - L.h * k;
+    return { L, k, x, y, t: (p) => ({ x: x + p[0] * k, y: y + p[1] * k }) };
+  };
+  const OKVIR_LIK = { x: 640, y: 150, w: 680, h: 772 };   // glavni lik dolje lijevo
+  const OKVIR_VIRI = { x: 712, y: 150, w: 620, h: 785 };  // lik koji proviri sa strane
+  const glavni = smjesti('mraz', OKVIR_LIK);
+  const RUKA = glavni.t(LIKOVI.mraz.saka);                // gdje kabel izlazi iz lijeve ruke
+  const UTIKAC_OFF = { x: 600, y: 905, r: 6 }; // leži na podu
   const UTIKAC_ON = { x: 600, y: 716, r: 0 };  // zataknut u utičnicu
   const crvena = '#c8313a', tamnoCrvena = '#97222b', bijela = '#ffffff', teal = '#0e4f47', zelena = '#3faf7f', ink = '#112116';
 
-  // Bingo u kostimu. kostim: 'mraz' (Djed Mraz) ili 'rudolf' (sob Rudolf); lice: 'oba' (iskopčan + sretan) ili 'sretan'
-  const figura = (kostim, lice) => {
-    const r = kostim === 'rudolf';
-    const odijelo = r ? '#8a5a2f' : crvena, sjena = r ? '#6b4220' : tamnoCrvena, saka = r ? '#3a2614' : zelena;
-    const manzeta = r ? '' : bijela;
-    const antler = (m) => {
-      const x = (v) => (m ? 2000 - v : v);
-      const d = `M${x(905)} 300 C${x(895)} 250 ${x(870)} 215 ${x(832)} 186 M${x(874)} 226 C${x(884)} 198 ${x(880)} 176 ${x(866)} 158 M${x(892)} 262 C${x(866)} 252 ${x(846)} 254 ${x(826)} 266`;
-      return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="36"/><path d="${d}" fill="none" stroke="#a8743f" stroke-width="20"/>`;
-    };
-    return `
-  <g stroke="${ink}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
-    ${r ? antler(false) + antler(true) : ''}
-    <!-- noge i čizme / kopita -->
-    <path d="M868 820 L990 820 L955 918 L905 918 Z" fill="${r ? odijelo : teal}"/>
-    <path d="M1010 820 L1132 820 L1095 918 L1045 918 Z" fill="${r ? odijelo : teal}"/>
-    ${r ? `<path d="M896 880 L966 880 L955 918 L905 918 Z" fill="${saka}"/><path d="M1034 880 L1104 880 L1095 918 L1045 918 Z" fill="${saka}"/>`
-        : `<path d="M893 880 L968 880 L960 918 L878 918 Q868 896 893 880 Z" fill="${ink}"/><path d="M1032 880 L1108 880 Q1132 896 1122 918 L1040 918 Z" fill="${ink}"/>`}
-    <!-- lijeva ruka -->
-    <path d="M840 612 C790 640 760 700 752 770 C748 800 760 820 785 822 C808 824 818 806 820 785 C826 740 840 705 872 680 Z" fill="${odijelo}"/>
-    <path d="M756 760 C748 800 760 822 786 822 C808 822 818 806 820 784 Z" fill="${saka}"/>
-    ${manzeta ? `<path d="M751 748 L823 768 L820 792 L753 772 Z" fill="${manzeta}" stroke-width="10"/>` : ''}
-    <!-- desna ruka (maše) -->
-    <g class="bb-ruka">
-      <path d="M1150 618 L1170 720 C1215 700 1255 668 1282 620 C1300 588 1305 560 1290 540 C1272 520 1245 528 1236 550 C1222 590 1196 612 1150 618 Z" fill="${odijelo}"/>
-      <path d="M1236 552 C1245 528 1272 520 1290 540 C1306 560 1300 590 1284 616 Z" fill="${saka}"/>
-      ${manzeta ? `<path d="M1228 566 L1294 598 L1282 622 L1222 590 Z" fill="${manzeta}" stroke-width="10"/>` : ''}
-    </g>
-    <!-- trup -->
-    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="${odijelo}"/>
-    <path d="M1000 690 L1175 600 L1140 830 L1060 830 Z" fill="${sjena}" stroke="none"/>
-    <path d="M825 600 L1175 600 L1140 830 L860 830 Z" fill="none"/>
-    ${r ? `<path d="M930 830 L930 700 Q1000 660 1070 700 L1070 830 Z" fill="#e2c39b"/>
-           <path d="M958 815 L958 745 L1000 790 L1042 745 L1042 815" fill="none" stroke-width="14" stroke-linejoin="miter"/>`
-        : `<path d="M846 742 L1154 742 L1149 774 L851 774 Z" fill="${ink}" stroke-width="6"/>
-           <path d="M857 796 L1143 796 L1140 830 L860 830 Z" fill="${bijela}" stroke-width="10"/>
-           <path d="M944 772 L944 720 L1000 696 L1056 720 L1056 772 Z" fill="#f2c14e"/>
-           <path d="M962 762 L962 732 L1000 756 L1038 732 L1038 762" fill="none" stroke-width="11" stroke-linejoin="miter"/>`}
-    <!-- glava -->
-    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="${teal}"/>
-    <path d="M1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L1060 595 L1150 470 L1130 330 Z" fill="#93beb2" stroke="none"/>
-    ${r ? `<path d="M885 285 L1115 285 L1090 330 L910 330 Z" fill="${zelena}" stroke="none"/>` : ''}
-    <path d="M885 285 L1115 285 L1185 370 L1205 470 L1170 560 L1110 595 L890 595 L830 560 L795 470 L815 370 Z" fill="none"/>
-    ${r ? `<path d="M818 360 C770 330 740 300 735 270 C770 270 810 290 838 330 Z" fill="#a8743f"/><path d="M1182 360 C1230 330 1260 300 1265 270 C1230 270 1190 290 1162 330 Z" fill="#a8743f"/>`
-        : `<path d="M800 400 L765 420 L758 480 L795 505 Z" fill="${zelena}"/><path d="M1200 400 L1235 420 L1242 480 L1205 505 Z" fill="${zelena}"/>`}
-    <rect x="848" y="340" width="304" height="232" rx="58" fill="#e8f2f1"/>
-    ${r ? `<path d="M850 588 L1150 588 L1145 618 L855 618 Z" fill="${crvena}" stroke-width="10"/><circle cx="1000" cy="640" r="24" fill="#f2c14e" stroke-width="10"/><path d="M990 646 L1010 646" stroke-width="7"/>`
-        : `<path d="M838 500 C826 600 872 688 936 704 Q968 730 1000 712 Q1032 730 1064 704 C1128 688 1174 600 1162 500 C1146 540 1118 556 1090 548 Q1000 578 910 548 C882 556 854 540 838 500 Z" fill="${bijela}"/>
-           <circle cx="1238" cy="300" r="62" fill="url(#bb-sjaj-g)" stroke="none" class="bb-sjaj"/>
-           <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="${crvena}"/>
-           <path d="M1060 166 C1150 176 1212 224 1238 288 L1206 298 C1188 262 1160 246 1128 240 C1120 210 1096 186 1060 166 Z" fill="${tamnoCrvena}" stroke="none"/>
-           <path d="M842 288 C858 190 960 150 1060 162 C1150 172 1214 222 1240 290 L1206 300 C1186 262 1158 244 1128 240 C1150 258 1160 274 1162 288 Z" fill="none"/>
-           <rect x="812" y="268" width="376" height="54" rx="27" fill="${bijela}"/>
-           <circle cx="1236" cy="300" r="30" fill="${bijela}"/>`}
-  </g>
-  ${lice === 'oba' ? `<g class="bb-off">
-    <ellipse cx="914" cy="438" rx="17" ry="26" fill="${ink}"/>
-    <ellipse cx="1058" cy="438" rx="17" ry="26" fill="${ink}"/>
-    <path d="M974 514 Q1000 502 1026 514" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
-  </g>` : ''}
-  <g class="${lice === 'oba' ? 'bb-on' : ''}" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round">
-    <path d="M906 ${r ? 424 : 444} Q928 ${r ? 392 : 412} 950 ${r ? 424 : 444}"/>
-    <path d="M1050 ${r ? 424 : 444} Q1072 ${r ? 392 : 412} 1094 ${r ? 424 : 444}"/>
-    <path d="M962 ${r ? 518 : 498} Q1000 ${r ? 556 : 540} 1038 ${r ? 518 : 498}" stroke-width="10"/>
-  </g>
-  <ellipse cx="903" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
-  <ellipse cx="1097" cy="490" rx="19" ry="10" fill="#d9a2a3"/>
-  ${r ? `<circle class="bb-nos-sjaj" cx="1000" cy="470" r="70" fill="url(#bb-nos-g)"/><circle cx="1000" cy="470" r="27" fill="#e5262f" stroke="${ink}" stroke-width="10"/><circle cx="991" cy="461" r="8" fill="#ff8a8f"/>` : ''}`;
+  // Bingo u kostimu. kostim: 'mraz' (Djed Mraz) ili 'rudolf' (sob Rudolf); lice: 'oba' (iskopčan, bez boje + upaljen) ili 'sretan'
+  const figura = (kostim, lice, okvir = OKVIR_VIRI) => {
+    const m = smjesti(kostim, okvir), { L, k } = m;
+    const os = m.t(L.os), an = m.t(L.antena);
+    const box = `x="${m.x.toFixed(1)}" y="${m.y.toFixed(1)}" width="${(L.w * k).toFixed(1)}" height="${(L.h * k).toFixed(1)}"`;
+    const sloj = `<image ${box} href="${SLIKE}${kostim}-tijelo.webp"/>
+    <g class="bb-ruka" style="transform-origin: ${os.x.toFixed(1)}px ${os.y.toFixed(1)}px"><image ${box} href="${SLIKE}${kostim}-ruka.webp"/></g>`;
+    const sjaj = `<circle cx="${an.x.toFixed(1)}" cy="${an.y.toFixed(1)}" r="${(60 * k / 1.9).toFixed(1)}" fill="url(#bb-sjaj-g)" class="bb-sjaj"/>`;
+    if (lice === 'oba') return `${sjaj}<g class="bb-off" filter="url(#bb-siva)">${sloj}</g><g class="bb-on">${sloj}</g>`;
+    return `<g>${sloj}</g>`;
   };
   const defsLika = `<defs>
     <radialGradient id="bb-sjaj-g"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+    <filter id="bb-siva" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".2"/><feComponentTransfer><feFuncR type="linear" slope=".9"/><feFuncG type="linear" slope=".9"/><feFuncB type="linear" slope=".9"/></feComponentTransfer></filter>
     <radialGradient id="bb-nos-g"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
   </defs>`;
 
@@ -196,7 +154,7 @@
       <path d="M10 -14 L40 -10" stroke="${zelena}" stroke-width="6"/>
     </g>
   </g>
-  ${figura('mraz', 'oba')}
+  ${figura('mraz', 'oba', OKVIR_LIK)}
 </svg>`;
 
   /* ---------- kabel: kubna krivulja od rukavice do utikača, s 5 žaruljica ---------- */
