@@ -1,8 +1,8 @@
 // Bingo chat: plutajući gumb s glavicom i prozor za razgovor s AI asistentom (/api/bingo).
 // Povijest razgovora drži se samo u ovoj kartici preglednika (sessionStorage), bez kolačića.
 (() => {
-  const AVATAR = '/assets/bingo-ai/bingo-ai-avatar.svg';
-  const LIK = '/assets/bingo-ai/bingo-ai-mase.svg';
+  const AVATAR = '/assets/bingo-ai/bingo-ai-glava.webp';
+  const LIK = '/assets/bingo-ai/bingo-ai-lik.svg';
   const KLJUC = 'bingo-chat';
   // ime, oblik obraćanja (ti/vi) i rod iz pozdrava na stranici (bingo-osoba.js)
   const osoba = () => {
@@ -32,12 +32,12 @@
 .bc-oblak .bc-pitaj { padding: 10px 4px 10px 14px; }
 .bc-oblak .bc-makni { padding: 10px 10px 10px 6px; color: #8a8a8a; font-size: 18px; line-height: 1; }
 .bc-oblak .bc-makni:hover { color: #fff; }
-.bc-gumb { width: 74px; height: 95px; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .3s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.bc-gumb { width: 74px; height: 95px; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .3s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.22)); }
 .bc-gumb:hover { transform: translateY(-4px); }
 .bc-gumb img { width: 100%; height: 100%; display: block; }
 .bc-prozor { position: fixed; z-index: 75; right: var(--gy, 16px); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 32px)); background: #fff; color: #0b0b0b; border: 1px solid #000; display: grid; grid-template-rows: auto 1fr auto auto; font: 400 15px/1.45 var(--body, system-ui, sans-serif); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
 .bc-glava { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #000; color: #fff; }
-.bc-glava img { width: 34px; height: 34px; }
+.bc-glava img { width: 38px; height: 38px; object-fit: contain; }
 .bc-glava b { font-weight: 600; display: block; }
 .bc-glava small { font: 400 10px/1.2 var(--tech, ui-monospace, monospace); letter-spacing: .09em; text-transform: uppercase; color: #3faf7f; }
 .bc-zatvori { margin-left: auto; background: none; border: 0; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 6px; }
