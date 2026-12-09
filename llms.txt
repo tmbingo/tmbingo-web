@@ -1,6 +1,6 @@
 # TMBingo
 
-> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: branding, web i marketing za male i srednje firme, obrte i turizam. Jednokratno kroz tri velika paketa (Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €, na rate bez kamata) ili mjesečno od 199 € bez obveze trajanja. Od 6. 12. 2026. TMBingo ne radi sitne pojedinačne usluge (samo logo, letak, set objava, landing page). TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Dizajn i izradu radi Tonći Morić, dizajner i programer s 20 godina iskustva; AI asistent Bingo odgovara na upite i piše prve verzije tekstova koje Tonći pregleda.
+> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: branding, web i marketing za male i srednje firme, obrte i turizam. Jednokratno kroz tri velika paketa (Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €, na rate bez kamata) ili mjesečno od 199 € bez obveze trajanja. Od 6. 12. 2026. TMBingo ne radi sitne pojedinačne usluge (samo logo, letak, set objava, landing page). TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Svaki projekt vodi Tonći Morić, voditelj projekata, dizajner i programer s 20 godina iskustva: klijent sve dogovara s njim, pisanim putem, a on odobrava svaki dizajn i kod. Posao rade TMBingo dizajneri i programeri uz pomoć AI alata; Na početku upite i prvi dogovor vodi AI asistent Bingo; kad klijentu sve odgovara i želi krenuti u projekt, posao preuzima Tonći. Podaci klijenata ne koriste se za treniranje AI modela.
 
 Ključne činjenice:
 
@@ -8,7 +8,7 @@ Ključne činjenice:
 - Kontakt: info@tmbingo.com
 - Najviše 10 novih klijenata mjesečno.
 - Obveznik nije u sustavu PDV-a, cijene su konačne.
-- Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže dizajnira dizajner, ne AI.
+- Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže dizajnira dizajner, ne AI, a Tonći ih odobrava.
 - Bez obveze trajanja: pauza ili otkaz bilo kada, otkaz vrijedi od idućeg mjeseca. Godišnje plaćanje = 2 mjeseca gratis.
 
 ## Veliki paketi: branding, web i marketing (jednokratno, od 6. 12. 2026.)
@@ -87,7 +87,7 @@ Ključne činjenice:
 ## Česta pitanja
 
 - Koliko košta izrada web stranice u Zadru? Kod TMBinga web se radi u paketu s brendom i marketingom: Vidljivost od 2.490 € (5 rata po 498 €), Premium brend od 3.990 €, Web shop Pro od 5.490 €, ili 399 € mjesečno u TMBingo paketu s hostingom, održavanjem i dizajnom.
-- Tko radi web? Tonći Morić, dizajner i programer iz Zadra s 20 godina iskustva. AI asistent Bingo piše prve verzije tekstova i odgovara na upite, a dizajn i izradu radi Tonći osobno.
+- Tko radi web? Projekt vodi Tonći Morić, dizajner i programer iz Zadra s 20 godina iskustva. Klijent sve dogovara s njim, dizajn i kod rade TMBingo dizajneri i programeri uz AI, a Tonći odobrava svaki korak prije nego što ga klijent vidi.
 - Vidi li klijent dizajn prije izrade? Da, svaki dizajn prvo se odobri u Figmi.
 - Radi li TMBingo samo za Zadar? Ne. Najviše radi za Zadar i Zadarsku županiju (Bibinje, Sukošan, Nin, Biograd na Moru, Benkovac, Pag, otoci), ali i za cijelu Hrvatsku, pisanim putem, e-mailom.
 - Ima li obveze trajanja? Nema. Mjesečni paket se može pauzirati ili otkazati bilo kada.
