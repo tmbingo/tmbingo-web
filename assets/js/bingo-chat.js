@@ -2,7 +2,7 @@
 // Povijest razgovora drži se samo u ovoj kartici preglednika (sessionStorage), bez kolačića.
 (() => {
   const AVATAR = '/assets/bingo-ai/bingo-ai-glava.webp';
-  const LIK = '/assets/bingo-ai/bingo-ai-lik.webp';
+  const LIK = '/assets/bingo-ai/bingo-ai-lik.svg';
   const KLJUC = 'bingo-chat';
   // ime, oblik obraćanja (ti/vi) i rod iz pozdrava na stranici (bingo-osoba.js)
   const osoba = () => {
