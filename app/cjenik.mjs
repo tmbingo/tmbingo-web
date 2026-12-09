@@ -17,13 +17,13 @@ export const OBRT = {
 };
 
 // verzija CSV-a: povećaj za 1 kod svake objave novog cjenika
-export const VERZIJA = 6;
+export const VERZIJA = 7;
 // kada cjenik stupa na snagu (ide u ime datoteke, oblik GGGGMMDD_SSMM)
-export const VRIJEDI_OD = { datum: '2026-12-06', vrijeme: '15:30' };
+export const VRIJEDI_OD = { datum: '2026-12-09', vrijeme: '18:00' };
 
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
-  jednokratno: 'Veliki paketi: branding, web i marketing (jednokratno, moguće na rate)',
+  jednokratno: 'Premium landing stranica i veliki paketi: branding, web i marketing (jednokratno; veliki paketi mogući na rate)',
   seo: 'SEO optimizacija (mjesečno bez obveze trajanja, promjene se vide nakon otprilike 3 mjeseca)',
   oglasi: 'AI oglašavanje (mjesečno, najmanje 3 mjeseca; budžet za oglase klijent plaća izravno platformama)',
 };
@@ -36,10 +36,11 @@ export const STAVKE = [
   { sifra: 'TMB-PAKET-G', grupa: 'paketi', naziv: 'TMBingo paket, godišnje plaćanje', opseg: '12 mjeseci, 2 mjeseca gratis', jedinica: 'godišnje', cijena: 3990, bazna: 3990, datum: '2026-10-31' },
   { sifra: 'TMB-PRO-M', grupa: 'paketi', naziv: 'Pro paket', opseg: 'Sve iz TMBingo paketa, dva zadatka istovremeno, prednost', jedinica: 'mjesečno', cijena: 749, bazna: 749, datum: '2026-10-31' },
   { sifra: 'TMB-PRO-G', grupa: 'paketi', naziv: 'Pro paket, godišnje plaćanje', opseg: '12 mjeseci, 2 mjeseca gratis', jedinica: 'godišnje', cijena: 7490, bazna: 7490, datum: '2026-10-31' },
+  { sifra: 'TMB-LANDING-PREMIUM', grupa: 'jednokratno', naziv: 'Premium landing stranica', opseg: 'Jedna premium stranica do 6 sekcija: slojeviti hero, animacije na skrolanje, posebni kadrovi za mobitel, dizajn prvo u Figmi, obrazac za upit, osnovni SEO (naslov, opis, strukturirani podaci) i brzo učitavanje, rok oko 2 tjedna', jedinica: 'jednokratno', od: true, cijena: 699, bazna: 699, datum: '2026-12-09' },
   { sifra: 'TMB-VIDLJIVOST', grupa: 'jednokratno', naziv: 'Paket Vidljivost', opseg: 'Vizualni identitet, web do 6 podstranica (dizajn prvo u Figmi), SEO temelj i Google Business profil, CSV cjenik, postavljanje oglasa i prvi mjesec vođenja na jednoj platformi, 8 objava, vizitke i letak ili jelovnik, hosting i održavanje prva 3 mjeseca, rok oko 4 tjedna; ili 5 rata po 498 €', jedinica: 'jednokratno', od: true, cijena: 2490, bazna: 2490, datum: '2026-12-06' },
   { sifra: 'TMB-PREMIUM-BREND', grupa: 'jednokratno', naziv: 'Paket Premium brend', opseg: 'Sve iz paketa Vidljivost, s premium scroll stranicom (slojeviti hero, 4 do 6 scena s animacijama, posebni kadrovi za mobitel), SEO auditom i 3 mjeseca objava, rok 5 do 6 tjedana; ili 990 € + 6 rata po 500 €', jedinica: 'jednokratno', od: true, cijena: 3990, bazna: 3990, datum: '2026-12-06' },
   { sifra: 'TMB-WEBSHOP-PRO', grupa: 'jednokratno', naziv: 'Paket Web shop Pro', opseg: 'Vizualni identitet, web trgovina do 100 proizvoda (košarica, kartično plaćanje, dostava), CSV cjenik, postavljanje oglasa i 3 mjeseca AI oglasa na Meti i Googleu, 24 objave, 3 mjeseca vođenja shopa, hosting prva 3 mjeseca, rok 6 do 8 tjedana; ili 1.490 € + 8 rata po 500 €', jedinica: 'jednokratno', od: true, cijena: 5490, bazna: 5490, datum: '2026-12-06' },
-  { sifra: 'TMB-SEO-AUDIT', grupa: 'seo', naziv: 'SEO audit', opseg: 'Pregled weba do 50 stranica, tehničke greške, analiza 3 konkurenta, ključne riječi i plan rada u PDF-u, rok 5 radnih dana. Odbija se od prvog mjeseca ako u 30 dana kreneš s mjesečnim SEO paketom', jedinica: 'jednokratno', cijena: 447, bazna: 447, datum: '2026-12-01' },
+  { sifra: 'TMB-SEO-AUDIT', grupa: 'seo', naziv: 'SEO audit', opseg: 'Pregled weba do 50 stranica, tehničke greške, analiza 3 konkurenta, ključne riječi i plan rada u PDF-u, rok 5 radnih dana. Odbija se od prvog mjeseca ako u 30 dana kreneš s mjesečnim SEO paketom', jedinica: 'jednokratno', cijena: 699, bazna: 447, datum: '2026-12-01' },
   { sifra: 'TMB-SEO-LOKALNO', grupa: 'seo', naziv: 'SEO Lokalno', opseg: 'Jedna lokacija: Google Business profil, do 10 ključnih riječi, tehničko održavanje, 1 SEO tekst mjesečno, imenici, AI vidljivost, mjesečni pisani izvještaj', jedinica: 'mjesečno', cijena: 447, bazna: 447, datum: '2026-12-01' },
   { sifra: 'TMB-SEO-LOKALNO-P', grupa: 'seo', naziv: 'SEO Lokalno za klijente paketa', opseg: 'Isto kao SEO Lokalno, za klijente koji imaju TMBingo ili Pro paket', jedinica: 'mjesečno', cijena: 349, bazna: 349, datum: '2026-12-01' },
   { sifra: 'TMB-SEO-RAST', grupa: 'seo', naziv: 'SEO Rast', opseg: 'Sve iz SEO Lokalno, do 25 ključnih riječi, 3 SEO teksta ili nove podstranice mjesečno, interno povezivanje, 2 kvalitetna linka mjesečno, praćenje konkurencije', jedinica: 'mjesečno', cijena: 774, bazna: 774, datum: '2026-12-01' },

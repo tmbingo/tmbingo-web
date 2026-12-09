@@ -40,10 +40,11 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 
-# 6. 12. 2026.: landing page i Web za 14 dana više se ne prodaju zasebno (dio paketa Vidljivost)
+# 6. 12. 2026.: Web za 14 dana više se ne prodaje zasebno (dio paketa Vidljivost)
+# 9. 12. 2026.: landing page vraćen kao premium landing stranica od 699 € (stari blog o landingu od 299 € vodi na nju)
 [[redirects]]
   from = "/blog/landing-page-zadar/*"
-  to = "/blog/kako-mala-firma-postaje-vidljiva/"
+  to = "/premium-web-stranice/#landing"
   status = 301
   force = true
 
