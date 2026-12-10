@@ -461,6 +461,15 @@ a.u:hover { color: var(--green); }
 .case-t::after { content: " ↗"; color: var(--mid); font-size: .8em; }
 .cases a:hover .case-t { color: var(--green); }
 .cases .lbl { color: var(--mid); }
+.cases .feat { grid-column: 1 / -1; }
+.cases .feat > a { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto auto; column-gap: 16px; }
+.cases .feat .case-img { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+.cases .feat .case-t, .cases .feat .lbl, .cases .feat p { grid-column: 2; }
+.cases .feat .case-t { grid-row: 2; } .cases .feat .lbl { grid-row: 3; } .cases .feat p { grid-row: 4; color: var(--mid); max-width: 34em; margin-top: 10px; }
+.cases a:not([href]) .case-t::after { content: none; }
+.cases a:not([href]):hover .case-t { color: inherit; }
+@media (min-width: 1001px) { .work .cases .feat > a { grid-template-columns: calc((100% - 32px) * 2 / 3 + 16px) minmax(0, 1fr); } }
+@media (max-width: 800px) { .cases .feat > a { grid-template-columns: 1fr; grid-template-rows: auto; } .cases .feat .case-img { grid-row: auto; margin-bottom: 8px; } .cases .feat .case-t, .cases .feat .lbl, .cases .feat p { grid-column: 1; grid-row: auto; } }
 .projects { grid-column: 7 / -1; margin-top: 64px; border-top: 1px solid var(--line); }
 .projects li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); font: 500 20px/1.2 var(--body); }
 .projects li a { text-decoration: none; }
@@ -832,6 +841,7 @@ a.u:hover { color: var(--green); }
   <section class="work grid" id="radovi">
     <div class="head"><p class="lbl" data-scramble>Radovi</p><p class="lbl" data-scramble>Izdvojeni projekti</p></div>
     <ul class="cases">
+      <li class="feat"><a href="https://zekitch.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zekitch.jpg" alt="Nova web stranica ze.kitch na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">ze.kitch</span><span class="lbl">Web · kuhinje i namještaj</span><p>Novi web za ze.kitch, ze.living i ze.studio. Katalog od sedamdesetak svjetskih brendova kuhinja i namještaja, složen po kategorijama, s velikim galerijama i videom u pozadini. Projekt je vodio i svaki korak odobravao Tonći, a gradnju su odradili naši dizajneri i programeri uz Binga, našeg AI asistenta. Brz, pregledan i lak za održavanje.</p></a></li>
       <li><a href="https://frida-zadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/frida.jpg" alt="Web stranica Frida na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Frida</span><span class="lbl">Web · upravljanje zgradama</span></a></li>
       <li><a href="https://antuntun-zadar.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/antuntun.jpg" alt="Web stranica Antuntun na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Antuntun</span><span class="lbl">Identitet · Web</span></a></li>
       <li><a href="https://dalmaticamobility.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/dalmatica.jpg" alt="Web stranica Dalmatica Mobility na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Dalmatica Mobility</span><span class="lbl">Web · selidbe</span></a></li>
@@ -841,7 +851,7 @@ a.u:hover { color: var(--green); }
     </ul>
     <div class="clients">
       <p class="lbl dim">Klijenti</p>
-      <p>Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
+      <p>Zekić Factory (ze.kitch), Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
     </div>
   </section>
 
