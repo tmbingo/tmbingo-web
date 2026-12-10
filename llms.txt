@@ -1,6 +1,6 @@
 # TMBingo
 
-> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: branding, web i marketing za male i srednje firme, obrte i turizam. Jednokratno kroz tri velika paketa (Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €, na rate bez kamata) ili mjesečno od 199 € bez obveze trajanja. Od 6. 12. 2026. TMBingo ne radi sitne pojedinačne usluge (samo logo, letak, set objava, landing page). TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Svaki projekt vodi Tonći Morić, voditelj projekata, dizajner i programer s 20 godina iskustva: klijent sve dogovara s njim, pisanim putem, a on odobrava svaki dizajn i kod. Posao rade TMBingo dizajneri i programeri uz pomoć AI alata; Na početku upite i prvi dogovor vodi AI asistent Bingo; kad klijentu sve odgovara i želi krenuti u projekt, posao preuzima Tonći. Podaci klijenata ne koriste se za treniranje AI modela.
+> TMBingo je kreativni tim u jednom paketu iz Zadra, Hrvatska: branding, web i marketing za male i srednje firme, obrte i turizam. Jednokratno: premium landing stranica od 699 € ili tri velika paketa (Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €, na rate bez kamata) ili mjesečno od 199 € bez obveze trajanja. Nijedna jednokratna usluga nije jeftinija od 699 €; sitne pojedinačne usluge (samo logo, letak, set objava) TMBingo ne radi od 6. 12. 2026. TMBingo je usluga obrta Studio23k (vl. Tonći Morić, Jakova Gotovca 18, 23000 Zadar, OIB 13393375189), pa se predstavlja kao TMBingo by Studio23k. Za veće projekte po mjeri u Hrvatskoj (web platforme, aplikacije, veće trgovine na Shopifyju ili Medusa.js, brend identitet) isti tim radi projekte po mjeri: https://tmbingo.com/projekti-po-mjeri/ . Studio23k (https://www.studio23k.eu) je studio za klijente iz EU-a i inozemstva, na engleskom. Svaki projekt vodi Tonći Morić, voditelj projekata, dizajner i programer s 20 godina iskustva: klijent sve dogovara s njim, pisanim putem, a on odobrava svaki dizajn i kod. Posao rade TMBingo dizajneri i programeri uz pomoć AI alata; Na početku upite i prvi dogovor vodi AI asistent Bingo; kad klijentu sve odgovara i želi krenuti u projekt, posao preuzima Tonći. Podaci klijenata ne koriste se za treniranje AI modela.
 
 Ključne činjenice:
 
@@ -11,13 +11,14 @@ Ključne činjenice:
 - Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže dizajnira dizajner, ne AI, a Tonći ih odobrava.
 - Bez obveze trajanja: pauza ili otkaz bilo kada, otkaz vrijedi od idućeg mjeseca. Godišnje plaćanje = 2 mjeseca gratis.
 
-## Veliki paketi: branding, web i marketing (jednokratno, od 6. 12. 2026.)
+## Jednokratno: premium landing stranica i veliki paketi
 
+- Premium landing stranica: od 699 €, oko 2 tjedna. Jedna premium stranica do 6 sekcija za jednu ponudu ili kampanju: slojeviti hero, animacije na skrolanje, posebni kadrovi za mobitel, dizajn prvo u Figmi, obrazac za upit, osnovni SEO i brzo učitavanje. https://tmbingo.com/premium-web-stranice/#landing Upit: https://tmbingo.com/usluga/?u=landing
 - Vidljivost: od 2.490 € ili 5 rata po 498 €, oko 4 tjedna. Za male i srednje firme koje žele biti viđene: vizualni identitet (logo, boje, fontovi, pravila, predlošci), web do 6 podstranica s dizajnom prvo u Figmi, SEO temelj, Google Business profil i CSV cjenik, postavljanje oglasa i prvi mjesec vođenja na jednoj platformi, 8 objava, vizitke i letak ili jelovnik, hosting i održavanje prva 3 mjeseca. Upit: https://tmbingo.com/usluga/?u=vidljivost
 - Premium brend: od 3.990 € ili 990 € + 6 rata po 500 €, 5 do 6 tjedana. Sve iz Vidljivosti, s premium scroll stranicom (slojeviti hero, 4 do 6 scena s animacijama, posebni kadrovi za mobitel), SEO auditom i 3 mjeseca objava. Upit: https://tmbingo.com/usluga/?u=premium
 - Web shop Pro: od 5.490 € ili 1.490 € + 8 rata po 500 €, 6 do 8 tjedana. Web trgovina do 100 proizvoda, vizualni identitet, 3 mjeseca AI oglasa na Meti i Googleu, 24 objave, 3 mjeseca vođenja shopa (unos proizvoda, akcije, održavanje, izvještaj). Upit: https://tmbingo.com/usluga/?u=trgovina
 - Rate su bez kamata i bez banke, rata nikad veća od 500 €. https://tmbingo.com/uvjeti.html#rate
-- Logo, tiskovine, objave, banneri i landing page ne rade se zasebno: dio su velikih paketa ili mjesečnih paketa.
+- Logo, tiskovine, objave i banneri ne rade se zasebno: dio su velikih paketa ili mjesečnih paketa.
 - Projekti po mjeri (platforme, aplikacije, veće trgovine): obično od 10.000 €, https://tmbingo.com/projekti-po-mjeri/
 - Besplatni pregled weba: 5 stvari koje treba popraviti, u 24 sata. https://tmbingo.com/usluga/?u=pregled
 - Usporedba: https://tmbingo.com/paketi-za-firme/
@@ -32,7 +33,7 @@ Ključne činjenice:
 ## SEO optimizacija: cijene
 
 - SEO temelj je uključen u svaku web stranicu koju izradimo, bez doplate: naslovi i opisi, brzina, schema, sitemap, Google Search Console, Google Business profil, osnovna vidljivost u AI pretragama.
-- SEO audit: 447 € jednokratno, 5 radnih dana. Pregled weba, analiza 3 konkurenta, ključne riječi i plan rada u PDF-u. Odbija se od prvog mjeseca ako klijent u 30 dana krene s mjesečnim SEO paketom. Upit: https://tmbingo.com/usluga/?u=seo_audit
+- SEO audit: 699 € jednokratno, 5 radnih dana. Pregled weba, analiza 3 konkurenta, ključne riječi i plan rada u PDF-u. Odbija se od prvog mjeseca ako klijent u 30 dana krene s mjesečnim SEO paketom. Upit: https://tmbingo.com/usluga/?u=seo_audit
 - SEO Lokalno: 447 € mjesečno (349 € za klijente TMBingo i Pro paketa). Jedna lokacija, Google Business profil, do 10 ključnih riječi, 1 SEO tekst mjesečno, AI vidljivost, mjesečni pisani izvještaj.
 - SEO Rast: 774 € mjesečno. Do 25 ključnih riječi, 3 teksta ili podstranice mjesečno, kvalitetni linkovi, praćenje konkurencije.
 - SEO Premium: 1.123 € mjesečno. Do 50 ključnih riječi, 5 tekstova mjesečno, SEO za web trgovine i više lokacija, linkovi s autoritativnih portala.
@@ -59,7 +60,7 @@ Ključne činjenice:
 - [Sve usluge](https://tmbingo.com/usluge/)
 - [Paketi za firme](https://tmbingo.com/paketi-za-firme/): Vidljivost od 2.490 €, Premium brend od 3.990 €, Web shop Pro od 5.490 €
 - [Izrada web stranica u Zadru](https://tmbingo.com/izrada-web-stranica-zadar/): postupak, cijene i česta pitanja
-- [Premium web stranice](https://tmbingo.com/premium-web-stranice/): slojevi, dubina i animacije na skrolanje, u paketu Premium brend od 3.990 €
+- [Premium web stranice](https://tmbingo.com/premium-web-stranice/): slojevi, dubina i animacije na skrolanje: premium landing stranica od 699 € ili paket Premium brend od 3.990 €
 - [Izrada web trgovine](https://tmbingo.com/izrada-web-trgovine/): u paketu Web shop Pro od 5.490 €
 - [Vođenje društvenih mreža u Zadru](https://tmbingo.com/drustvene-mreze-zadar/): Facebook i Instagram, 8 objava mjesečno od 199 €
 - [Logo i grafički dizajn u Zadru](https://tmbingo.com/graficki-dizajn-zadar/)
@@ -67,7 +68,7 @@ Ključne činjenice:
 - [Tiskani materijali](https://tmbingo.com/tiskani-materijali-zadar/): vizitke, letci, jelovnici, plakati
 - [Web banneri i oglasi](https://tmbingo.com/web-banneri/)
 - [Newsletter](https://tmbingo.com/newsletter/)
-- [SEO optimizacija u Zadru](https://tmbingo.com/seo-optimizacija-zadar/): SEO audit 447 €, mjesečni SEO od 447 €, lokalni SEO i AI pretrage
+- [SEO optimizacija u Zadru](https://tmbingo.com/seo-optimizacija-zadar/): SEO audit 699 €, mjesečni SEO od 447 €, lokalni SEO i AI pretrage
 - [AI oglašavanje](https://tmbingo.com/ai-oglasavanje/): vođenje Meta, Google i TikTok oglasa od 397 € mjesečno
 - [Web hosting](https://tmbingo.com/web-hosting/): uključen u TMBingo paket
 - [Održavanje web stranica](https://tmbingo.com/odrzavanje-web-stranica/): od 199 € mjesečno
