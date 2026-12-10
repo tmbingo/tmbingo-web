@@ -48,10 +48,11 @@ h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 500 clamp(40px, 5vw, 72px)/1 v
 <main class="wrap">
   <header class="lbl"><a href="index.html">TMBingo</a><a href="index.html">← Natrag na stranicu</a></header>
   <h1>Kolačići</h1>
-  <p class="side lbl dim">Vrijedi od 29. 10. 2026.</p>
+  <p class="side lbl dim">Vrijedi od 10. 12. 2026.</p>
   <div class="doc">
     <h2>Ukratko</h2>
-    <p>Stranica tmbingo.com ne postavlja kolačiće. Nema analitike, oglasa, Facebook piksela ni drugih alata za praćenje. Fontovi i skripte učitavaju se s našeg servera, pa posjet stranici ne šalje tvoje podatke Googleu ni drugim servisima.</p>
+    <p>Bez tvog pristanka tmbingo.com ne postavlja kolačiće i ne šalje tvoje podatke Googleu ni drugim servisima. Fontovi i skripte učitavaju se s našeg servera.</p>
+    <p>Ako klikneš „Prihvaćam“ u obavijesti o kolačićima, učitava se Google oznaka za Google Ads. Ona nam govori je li posjet s Google oglasa završio upitom, da znamo koji oglasi rade. Ne koristimo je za personalizirane oglase ni analitiku, a nema ni Facebook piksela ni drugih alata za praćenje.</p>
 
     <h2>Što su kolačići</h2>
     <p>Kolačići su male datoteke koje stranica sprema u tvoj preglednik. Slično radi i lokalna pohrana preglednika (localStorage). Za sve što nije nužno za rad stranice zakon traži tvoj prethodni pristanak.</p>
@@ -61,16 +62,23 @@ h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 500 clamp(40px, 5vw, 72px)/1 v
       <thead><tr><th>Naziv</th><th>Vrsta</th><th>Svrha</th><th>Trajanje</th></tr></thead>
       <tbody>
         <tr><td>tmb-obavijest</td><td>Lokalna pohrana, nužno</td><td>Pamti da si zatvorio ili zatvorila obavijest o kolačićima, da ti ne iskače na svakoj posjeti. Sadrži samo vrijednost „1“ i ne šalje se nikome.</td><td>Dok ga ne obrišeš</td></tr>
+        <tr><td>tmb-pristanak</td><td>Lokalna pohrana, nužno</td><td>Pamti tvoj odgovor u obavijesti o kolačićima („da“ ili „ne“). Ne šalje se nikome.</td><td>Dok ga ne obrišeš</td></tr>
+        <tr><td>_gcl_au, _gcl_aw</td><td>Kolačići Google Adsa, samo uz pristanak</td><td>Povezuju klik na Google oglas s upitom poslanim na stranici, da Google Ads može izbrojati upite iz oglasa. Postavlja ih Google LLC (policies.google.com).</td><td>Do 90 dana</td></tr>
         <tr><td>sb-…-auth-token</td><td>Lokalna pohrana, nužno</td><td>Samo u TMBingo CRM-u (prijava za klijente): drži te prijavljenim. Nastaje tek kad se prijaviš i briše se kad se odjaviš.</td><td>Do odjave</td></tr>
       </tbody>
     </table>
-    <p>Taj zapis možeš obrisati u postavkama preglednika (brisanje podataka web stranica). Obavijest će se tada opet prikazati.</p>
+    <p>Zapise možeš obrisati u postavkama preglednika (brisanje podataka web stranica). Obavijest će se tada opet prikazati.</p>
+
+    <h2>Promjena pristanka</h2>
+    <p>Pristanak možeš dati ili povući u bilo kojem trenutku. Povlačenje ne utječe na zakonitost onoga što je bilo prije njega.</p>
+    <p><button type="button" id="pristanakPostavke" class="lbl" style="background:#000;color:#fff;border:0;padding:10px 14px;cursor:pointer">Postavke kolačića</button></p>
+    <script>document.getElementById('pristanakPostavke').addEventListener('click',function(){if(window.tmbPristanak&&window.tmbPristanak.aktivno()){window.tmbPristanak.otvori()}else{alert('Stranica trenutno ne koristi kolačiće za koje treba pristanak.')}});</script>
 
     <h2>Vanjske stranice</h2>
     <p>Kad klikneš na poveznicu prema drugoj stranici, npr. studio23k.eu, zdguide.com ili naše profile na društvenim mrežama, vrijede kolačići i pravila te stranice.</p>
 
     <h2>Ako nešto promijenimo</h2>
-    <p>Ako jednog dana dodamo analitiku ili chat na stranicu, prije toga ćemo zatražiti tvoj pristanak i ažurirati ovu stranicu.</p>
+    <p>Ako dodamo neki novi alat koji sprema podatke u tvoj preglednik, prije toga ćemo zatražiti tvoj pristanak i ažurirati ovu stranicu.</p>
 
     <h2>Propisi</h2>
     <p>Pravila o kolačićima propisuje Zakon o elektroničkim komunikacijama (NN 76/22), a obradu osobnih podataka Opća uredba o zaštiti podataka (GDPR). Više o osobnim podacima piše na stranici <a href="privatnost.html">Privatnost</a>.</p>
@@ -78,5 +86,6 @@ h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 500 clamp(40px, 5vw, 72px)/1 v
     <p class="dim lbl" style="margin-top:48px">Vidi i: <a href="uvjeti.html">Uvjeti poslovanja</a> · <a href="privatnost.html">Privatnost</a></p>
   </div>
 </main>
+<script src="/assets/js/pristanak.js?v=1" defer></script>
 </body>
 </html>

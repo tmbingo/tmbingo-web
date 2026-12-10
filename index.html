@@ -265,11 +265,6 @@
 <style>
 html, body { margin: 0; }
 [hidden] { display: none !important; }
-.cookie { position: fixed; z-index: 70; left: var(--gx, 16px); bottom: max(16px, env(safe-area-inset-bottom, 0px)); max-width: min(380px, calc(100vw - 32px)); background: var(--black); color: var(--white); padding: 16px; display: grid; gap: 12px; font-size: 14px; line-height: 1.45; }
-.cookie p { margin: 0; }
-.cookie a { color: inherit; }
-.cookie button { justify-self: start; background: var(--white); color: var(--black); border: 0; padding: 8px 14px; font: 400 12px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
-.cookie button:hover { background: var(--green); color: var(--white); }
 /* Layout: monochrome editorial on a 12-column grid (in the spirit of esrbespoke.au) — tiny technical
    uppercase labels in the first columns, large grotesk statements, full-bleed photography, one green accent. */
 :root {
@@ -897,11 +892,6 @@ a.u:hover { color: var(--green); }
   </div>
 </footer>
 
-<div class="cookie" id="cookie" role="region" aria-label="Obavijest o kolačićima" hidden>
-  <p>Ne koristimo kolačiće za praćenje, analitiku ni oglase. Fontovi i skripte učitavaju se s našeg servera. <a href="kolacici.html">Više o kolačićima</a></p>
-  <button type="button" id="cookieOk">U redu</button>
-</div>
-
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/bingo-osoba.js?v=2" defer></script>
 <script src="assets/js/bingo-chat.js?v=4" defer></script>
@@ -1046,15 +1036,6 @@ var MJESEC = 'studeni 2026';
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   /* copy */
-  /* cookie notice: informational only (no tracking); the dismissal is remembered in localStorage */
-  var ck = document.getElementById('cookie'), seen = false;
-  try { seen = localStorage.getItem('tmb-obavijest') === '1'; } catch (e) {}
-  if (!seen) ck.hidden = false;
-  document.getElementById('cookieOk').addEventListener('click', function () {
-    ck.hidden = true;
-    try { localStorage.setItem('tmb-obavijest', '1'); } catch (e) {}
-  });
-
   document.getElementById('copyMail').addEventListener('click', function () {
     var btn = this, txt = document.getElementById('mail');
     var done = function () { btn.textContent = 'Kopirano'; setTimeout(function () { btn.textContent = document.documentElement.dataset.oblik === 'vi' ? 'Kopirajte adresu' : 'Kopiraj adresu'; }, 1600); };
@@ -1234,5 +1215,6 @@ var MJESEC = 'studeni 2026';
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/assets/js/pristanak.js?v=1" defer></script>
 </body>
 </html>
