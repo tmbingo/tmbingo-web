@@ -76,7 +76,7 @@ Ključne činjenice:
 
 ## Blog
 
-- [Zašto ne radimo u WordPressu: brži web na HTML-u i Astri](https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/): Tonći Morić o tome zašto TMBingo radi webove u čistom HTML-u/CSS-u/JS-u i Astri umjesto u WordPressu, s mjerenjem istog weba prije i poslije (36 CSS i 33 JS datoteke prema 2 CSS i 0 JS, PageSpeed na računalu 86 prema 100)
+- [Zašto ne radimo u WordPressu: brži web na HTML-u i vlastitom CMS-u](https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/): Tonći Morić o tome zašto TMBingo radi webove u čistom HTML-u/CSS-u/JS-u i vlastitom CMS-u umjesto u WordPressu, s mjerenjem istog weba prije i poslije (36 CSS i 33 JS datoteke prema 2 CSS i 0 JS, PageSpeed na računalu 86 prema 100)
 - [Kako odabrati firmu za izradu web stranice: 9 pitanja prije nego platite](https://tmbingo.com/blog/kako-odabrati-firmu-za-izradu-web-stranice/): Tonći Morić o 9 pitanja za firmu koja radi web (radovi, Figma, domena, cijena, rok, Google, održavanje), s odgovorima TMBinga
 - [Napuštena košarica: zašto svaki web shop treba podsjetnik](https://tmbingo.com/blog/napustena-kosarica-web-shop/): Tonći Morić o podsjetniku za napuštenu košaricu, uključen u svaku TMBingo web trgovinu (Web shop Pro)
 - [Kako mala firma postaje vidljiva: branding, web i marketing kao jedan posao](https://tmbingo.com/blog/kako-mala-firma-postaje-vidljiva/): Tonći Morić, s primjerom weba za Fridu iz Zadra
