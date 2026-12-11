@@ -62,7 +62,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-   {"@type": "Question", "name": "Je li web bez WordPressa brži?", "acceptedAnswer": {"@type": "Answer", "text": "U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u našem CMS-u šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u naš CMS, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, a ocjena brzine na računalu porasla je s 86 na 100, uz isti sadržaj i isti dizajn."}},
+   {"@type": "Question", "name": "Je li web bez WordPressa brži?", "acceptedAnswer": {"@type": "Answer", "text": "U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u našem CMS-u šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u naš CMS, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, a ocjena brzine porasla je s 66 na 100 na mobitelu i s 86 na 100 na računalu, uz isti sadržaj i isti dizajn."}},
    {"@type": "Question", "name": "Što je vlastiti CMS TMBinga?", "acceptedAnswer": {"@type": "Answer", "text": "To je naš sustav za izradu i uređivanje weba koji stranice slaže unaprijed, prije objave, i pregledniku šalje čisti HTML i CSS. JavaScript se dodaje samo tamo gdje stvarno treba, na primjer za obrazac ili galeriju. Rezultat je web koji se ponaša kao ručno napisan, a lakše se održava kad ima puno stranica, brendova ili članaka."}},
    {"@type": "Question", "name": "Mogu li sam uređivati web koji nije na WordPressu?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Naš CMS ima jednostavno sučelje za uređivanje u pregledniku, pa klijent sam piše blog ili mijenja tekstove, a promjene se objave za minutu. Veće izmjene i nove stranice radi TMBingo, kroz održavanje ili mjesečni paket."}},
    {"@type": "Question", "name": "Je li WordPress loš?", "acceptedAnswer": {"@type": "Answer", "text": "Nije. WordPress pokreće 37,7 % svih webova na svijetu i dobar je izbor za velike portale s puno urednika. Za web male ili srednje firme, koji treba biti brz, siguran i bez stalnih nadogradnji dodataka, čisti HTML ili naš CMS obično je bolji izbor. Zato ih mi koristimo."}},
@@ -107,12 +107,13 @@
     <table class="usp">
       <thead><tr><th>Naslovna</th><th>WordPress + Elementor</th><th>Vlastiti CMS (TMBingo)</th></tr></thead>
       <tbody>
+        <tr><td>Ocjena brzine, mobitel</td><td>66 / 100</td><td>100 / 100</td></tr>
         <tr><td>Ocjena brzine, računalo</td><td>86 / 100</td><td>100 / 100</td></tr>
-        <tr><td>Ocjena brzine, mobitel</td><td>66 / 100</td><td>75 / 100</td></tr>
+        <tr><td>Glavni sadržaj vidljiv, mobitel</td><td>5,4 s</td><td>0,9 s</td></tr>
         <tr><td>Glavni sadržaj vidljiv, računalo</td><td>1,7 s</td><td>0,5 s</td></tr>
-        <tr><td>Stranica složena, mobitel (Speed Index)</td><td>7,9 s</td><td>2,9 s</td></tr>
-        <tr><td>Pristupačnost</td><td>78 / 100</td><td>92 / 100</td></tr>
-        <tr><td>Najbolje prakse</td><td>88 / 100</td><td>96 / 100</td></tr>
+        <tr><td>Stranica složena, mobitel (Speed Index)</td><td>7,9 s</td><td>0,9 s</td></tr>
+        <tr><td>Pristupačnost (mobitel)</td><td>78 / 100</td><td>93 / 100</td></tr>
+        <tr><td>Najbolje prakse (mobitel)</td><td>88 / 100</td><td>100 / 100</td></tr>
         <tr><td>CSS datoteke</td><td>36</td><td>2</td></tr>
         <tr><td>JavaScript datoteke</td><td>33</td><td>0</td></tr>
         <tr><td>Datoteke koje blokiraju prikaz</td><td>35</td><td>0</td></tr>
@@ -121,7 +122,7 @@
     </table>
     <p class="lbl dim">Mjerenje: PageSpeed Insights (Lighthouse 13), 11. 12. 2026. Broj datoteka: Lighthouse, isti dan. Rezultati se malo razlikuju od mjerenja do mjerenja, ali odnos ostaje isti.</p>
     <p>Najvažniji red je onaj o datotekama koje blokiraju prikaz. Preglednik ne smije ništa pokazati dok ih ne učita, pa posjetitelj gleda bijeli ekran. Na WordPress verziji takvih je 35, većinom stilovi i skripte graditelja stranica i dodataka. U našem CMS-u ih nema, pa se sadržaj pojavi gotovo odmah. Ne zato što je stari web loše napravljen, nego zato što WordPress i Elementor tako rade.</p>
-    <p>Na računalu nova verzija ima ocjenu 100 od 100, a glavni sadržaj pojavi se za pola sekunde. Na mobitelu je stranica složena gotovo tri puta brže. Novi web još dorađujemo, pa ćemo, kad smanjimo fotografije na naslovnoj, i mobilnu ocjenu dignuti iznad 90.</p>
+    <p>Nova verzija ima ocjenu 100 od 100 i na mobitelu i na računalu. Na mobitelu se glavni sadržaj pojavi za 0,9 sekundi umjesto 5,4, a cijela stranica je složena oko osam puta brže.</p>
     <p>Za usporedbu, naš <a href="/">tmbingo.com</a>, pisan ručno u čistom HTML-u, CSS-u i JavaScriptu, na istom alatu ima <b>98 na mobitelu i 98 na računalu</b>, a glavni sadržaj vidljiv je za 1,1 s na mobitelu i 0,3 s na računalu.</p>
     <p>Zašto je to bitno? Prema <a href="https://blog.google/products/admanager/the-need-for-mobile-speed/" target="_blank" rel="noopener">Googleovom istraživanju</a> <b>53 % posjeta s mobitela vjerojatno će odustati</b> ako se stranica učitava dulje od 3 sekunde. A Google brzinu računa i kad slaže rezultate pretrage.</p>
 
@@ -154,7 +155,7 @@
 
     <h2>Česta pitanja</h2>
     <div class="faq">
-      <details><summary>Je li web bez WordPressa brži?</summary><p>U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u našem CMS-u šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u naš CMS, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, a ocjena brzine na računalu porasla je s 86 na 100, uz isti sadržaj i isti dizajn.</p></details>
+      <details><summary>Je li web bez WordPressa brži?</summary><p>U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u našem CMS-u šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u naš CMS, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, a ocjena brzine porasla je s 66 na 100 na mobitelu i s 86 na 100 na računalu, uz isti sadržaj i isti dizajn.</p></details>
       <details><summary>Što je vlastiti CMS TMBinga?</summary><p>To je naš sustav za izradu i uređivanje weba koji stranice slaže unaprijed, prije objave, i pregledniku šalje čisti HTML i CSS. JavaScript se dodaje samo tamo gdje stvarno treba, na primjer za obrazac ili galeriju. Rezultat je web koji se ponaša kao ručno napisan, a lakše se održava kad ima puno stranica, brendova ili članaka.</p></details>
       <details><summary>Mogu li sam uređivati web koji nije na WordPressu?</summary><p>Da. Naš CMS ima jednostavno sučelje za uređivanje u pregledniku, pa klijent sam piše blog ili mijenja tekstove, a promjene se objave za minutu. Veće izmjene i nove stranice radi TMBingo, kroz održavanje ili mjesečni paket.</p></details>
       <details><summary>Je li WordPress loš?</summary><p>Nije. WordPress pokreće 37,7 % svih webova na svijetu i dobar je izbor za velike portale s puno urednika. Za web male ili srednje firme, koji treba biti brz, siguran i bez stalnih nadogradnji dodataka, čisti HTML ili naš CMS obično je bolji izbor. Zato ih mi koristimo.</p></details>
