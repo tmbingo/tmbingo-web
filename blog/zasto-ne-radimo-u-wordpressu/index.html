@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zašto ne radimo u WordPressu: brži web na HTML-u i Astri · TMBingo</title>
+<meta name="description" content="Tonći Morić o tome zašto TMBingo webove radi u čistom HTML-u, CSS-u i JavaScriptu i u Astri umjesto u WordPressu: brzina, sigurnost i održavanje, s mjerenjem na stvarnom webu.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="TMBingo">
+<meta property="og:url" content="https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/">
+<meta property="og:title" content="Zašto ne radimo u WordPressu: brži web na HTML-u i Astri">
+<meta property="og:description" content="Isti web, isti dizajn, druga tehnologija: od 33 JavaScript datoteke do nula. Brzina, sigurnost i održavanje bez dodataka.">
+<meta property="og:image" content="https://tmbingo.com/assets/blog/zasto-ne-wordpress.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/stranica.css?v=2">
+<style>
+.doc table.usp td:nth-child(3){font-weight:600}
+@media (max-width:800px){.doc table.usp{display:table;font-size:14px}.doc .usp thead{display:table-header-group}.doc .usp tbody{display:table-row-group}.doc .usp tr{display:table-row;padding:0}.doc .usp th,.doc .usp td{display:table-cell;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}}
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {"@type": "ListItem", "position": 1, "name": "TMBingo", "item": "https://tmbingo.com/"},
+   {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tmbingo.com/blog/"},
+   {"@type": "ListItem", "position": 3, "name": "Zašto ne radimo u WordPressu", "item": "https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/"}
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Zašto ne radimo u WordPressu: brži web na HTML-u i Astri",
+  "description": "Tonći Morić o tome zašto TMBingo webove radi u čistom HTML-u, CSS-u i JavaScriptu i u Astri umjesto u WordPressu: brzina, sigurnost i održavanje, s mjerenjem na stvarnom webu.",
+  "image": "https://tmbingo.com/assets/blog/zasto-ne-wordpress.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "inLanguage": "hr",
+  "mainEntityOfPage": "https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/",
+  "author": {
+   "@type": "Person",
+   "@id": "https://tmbingo.com/#tonci",
+   "name": "Tonći Morić",
+   "jobTitle": "Dizajner i programer, osnivač Studio23k",
+   "url": "https://tmbingo.com/",
+   "worksFor": {"@id": "https://tmbingo.com/#posao"},
+   "knowsAbout": ["izrada web stranica", "web dizajn", "brzina web stranica", "Astro", "WordPress", "lokalni SEO"],
+   "address": {"@type": "PostalAddress", "addressLocality": "Zadar", "addressCountry": "HR"}
+  },
+  "publisher": {"@id": "https://tmbingo.com/#posao"},
+  "about": ["izrada web stranica", "WordPress", "Astro", "brzina web stranice", "sigurnost web stranice"],
+  "citation": ["https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/", "https://w3techs.com/technologies/details/cm-wordpress", "https://blog.google/products/admanager/the-need-for-mobile-speed/"]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {"@type": "Question", "name": "Je li web bez WordPressa brži?", "acceptedAnswer": {"@type": "Answer", "text": "U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u Astri šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u Astro, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, uz isti sadržaj i isti dizajn."}},
+   {"@type": "Question", "name": "Što je Astro?", "acceptedAnswer": {"@type": "Answer", "text": "Astro je alat za izradu weba koji stranice slaže unaprijed, prije objave, i pregledniku šalje čisti HTML i CSS. JavaScript se dodaje samo tamo gdje stvarno treba, na primjer za obrazac ili galeriju. Rezultat je web koji se ponaša kao ručno napisan, a lakše se održava kad ima puno stranica, brendova ili članaka."}},
+   {"@type": "Question", "name": "Mogu li sam uređivati web koji nije na WordPressu?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Na webovima u Astri postavljamo jednostavno sučelje za uređivanje u pregledniku, pa klijent sam piše blog ili mijenja tekstove, a promjene se objave za minutu. Veće izmjene i nove stranice radi TMBingo, kroz održavanje ili mjesečni paket."}},
+   {"@type": "Question", "name": "Je li WordPress loš?", "acceptedAnswer": {"@type": "Answer", "text": "Nije. WordPress pokreće 37,7 % svih webova na svijetu i dobar je izbor za velike portale s puno urednika. Za web male ili srednje firme, koji treba biti brz, siguran i bez stalnih nadogradnji dodataka, čisti HTML ili Astro obično je bolji izbor. Zato ga mi koristimo."}},
+   {"@type": "Question", "name": "Koliko košta web bez WordPressa kod TMBinga?", "acceptedAnswer": {"@type": "Answer", "text": "Svi naši webovi rade se u čistom HTML-u, CSS-u i JavaScriptu ili u Astri, pa cijena ne ovisi o tehnologiji. Premium landing stranica je od 699 €, paket Vidljivost s webom do 6 podstranica od 2.490 € ili 5 rata po 498 €, Premium brend od 3.990 €, a web s hostingom, održavanjem i dizajnom moguć je i u TMBingo paketu za 399 € mjesečno. Obrt nije u sustavu PDV-a, pa su cijene konačne."}}
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top lbl">
+    <span><a href="/">TMBingo</a> <a class="by dim" href="https://studio23k.eu" target="_blank" rel="noopener">by Studio23k</a></span>
+    <nav aria-label="Glavna navigacija"><a href="/usluge/">Usluge</a><a href="/izrada-web-stranica-zadar/">Web</a><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="/#paket">Paketi</a></nav>
+  </header>
+  <p class="crumbs lbl dim"><a href="/">TMBingo</a> / <a href="/blog/">Blog</a> / <span>Zašto ne WordPress</span></p>
+  <h1>Zašto ne radimo u WordPressu: brži web na HTML-u i Astri</h1>
+  <aside class="side">
+    <p class="lbl dim">Blog · TMBingo</p>
+    <p class="lbl">Tonći Morić<br><span class="dim">Dizajner i programer, Zadar<br>20 godina iskustva</span></p>
+    <p class="lbl dim"><time datetime="2026-12-11">11. prosinca 2026.</time></p>
+    <p class="cta"><a class="btn" href="/izrada-web-stranica-zadar/">Izrada web stranica</a></p>
+  </aside>
+  <main class="doc">
+    <figure><img src="/assets/blog/zasto-ne-wordpress.jpg" alt="Svjetleći tunel s pokretnom trakom kao simbol brzine, uz naslov Zašto ne WordPress i usporedbu od 33 JavaScript datoteke do nula" width="1200" height="900"><figcaption class="lbl dim">Isti web, isti dizajn, druga tehnologija.</figcaption></figure>
+    <p class="lead">Godinama sam radio webove u WordPressu. Znam ga dobro, i baš zato ga danas ne koristimo. Svaki novi TMBingo web pišemo u čistom HTML-u, CSS-u i JavaScriptu, a veće webove slažemo u Astri. Ovo je objašnjenje zašto, s brojkama sa stvarnog weba koji smo upravo prenijeli s WordPressa.</p>
+
+    <h2>Kratki odgovor</h2>
+    <p>WordPress je napravljen da može sve, pa svaka stranica nosi i ono što joj ne treba: bazu podataka, PHP, temu, graditelj stranica i desetke dodataka. Mi radimo obrnuto. Web se složi unaprijed, a posjetitelj dobiva gotovu, laganu stranicu bez ičega viška. Rezultat je <b>brži web</b>, <b>manje mjesta za napad</b> i <b>održavanje bez stalnih nadogradnji dodataka</b>. Dizajn i sadržaj ostaju isti, samo je ispod haube drugi motor.</p>
+
+    <h2>Što znači „vanilla“ web</h2>
+    <p>„Vanilla“ je izraz koji programeri koriste za čisti kod, bez dodataka i gotovih paketa. Naš web <a href="/">tmbingo.com</a> je takav: svaka stranica je obična HTML datoteka, jedan zajednički CSS i nekoliko malih skripti tamo gdje stvarno trebaju, na primjer za chat ili obrazac. Nema baze, nema administracije na poslužitelju, nema dodataka koje treba nadograđivati. Preglednik dobije točno ono što vidite, i ništa više.</p>
+    <p>Kod takvog weba svaka sekunda je pod kontrolom. Ako se nešto učitava, znamo zašto, jer smo to sami napisali. Nema tuđe skripte koja se „za svaki slučaj“ učitava na svakoj stranici.</p>
+
+    <h2>Zašto Astro, kad web ima stotine stranica</h2>
+    <p>Kad web ima stotinjak brendova, kategorija i članaka, ručno pisati svaku stranicu nema smisla. Tu koristimo <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>. To je alat koji stranice složi unaprijed, prije objave, iz predložaka i podataka, i na web pošalje čisti HTML i CSS. JavaScript dodaje samo tamo gdje je stvarno potreban, a po zadanom ga nema.</p>
+    <p>Za posjetitelja je to isto kao ručno napisan web: brzo i lagano. Za nas i klijenta je jednostavnije, jer se nova kategorija ili brend doda jednom, a izbornik, popisi, sitemap i poveznice se slože sami. Klijent pritom može sam pisati blog kroz jednostavno sučelje u pregledniku, bez instalacija i bez straha da će nešto pokvariti.</p>
+
+    <h2>Primjer: isti web na WordPressu i u Astri</h2>
+    <p>Za Zekić Factory, zadarski salon kuhinja i namještaja s brendovima ze.kitch, ze.living i ze.studio, prenosimo web s WordPressa i Elementora u Astro. Web im je godinama dobro služio, a sada smo ga htjeli učiniti bržim i lakšim za izmjene. Dizajn smo zadržali 1 : 1, sadržaj isto, promijenili smo samo tehnologiju. Zato je to pošten test: jedina razlika je ono što je ispod.</p>
+    <p>Izmjerili smo naslovnu stranicu obje verzije 11. 12. 2026., Googleovim alatom Lighthouse, na simulaciji mobitela i računala:</p>
+    <table class="usp">
+      <thead><tr><th>Naslovna</th><th>WordPress + Elementor</th><th>Astro (TMBingo)</th></tr></thead>
+      <tbody>
+        <tr><td>CSS datoteke</td><td>36</td><td>2</td></tr>
+        <tr><td>JavaScript datoteke</td><td>33</td><td>0</td></tr>
+        <tr><td>Datoteke koje blokiraju prikaz</td><td>35</td><td>0</td></tr>
+        <tr><td>Ukupno zahtjeva prema poslužitelju</td><td>89</td><td>25</td></tr>
+        <tr><td>Veličina HTML-a naslovne</td><td>213 KB</td><td>19 KB</td></tr>
+        <tr><td>Odziv poslužitelja</td><td>oko 0,6 s</td><td>oko 0,2 s</td></tr>
+        <tr><td>Prvi prikaz sadržaja (mobitel)</td><td>6,0 s</td><td>1,6 s</td></tr>
+        <tr><td>Ocjena brzine, mobitel</td><td>60 / 100</td><td>86 / 100</td></tr>
+        <tr><td>Ocjena brzine, računalo</td><td>61 / 100</td><td>97 / 100</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl dim">Mjerenje: Lighthouse 12, simulacija mobitela i računala, 11. 12. 2026. Rezultati se razlikuju od mjerenja do mjerenja i ovise o mreži, ali odnos ostaje isti.</p>
+    <p>Najvažniji red je onaj o datotekama koje blokiraju prikaz. Preglednik ne smije ništa pokazati dok ih ne učita, pa posjetitelj gleda bijeli ekran. Na WordPress verziji takvih je 35, većinom stilovi i skripte graditelja stranica i dodataka. U Astri ih nema, pa se sadržaj pojavi gotovo odmah. Ne zato što je stari web loše napravljen, nego zato što WordPress i Elementor tako rade.</p>
+    <p>Zašto je to bitno? Prema <a href="https://blog.google/products/admanager/the-need-for-mobile-speed/" target="_blank" rel="noopener">Googleovom istraživanju</a> <b>53 % posjeta s mobitela vjerojatno će odustati</b> ako se stranica učitava dulje od 3 sekunde. A Google brzinu računa i kad slaže rezultate pretrage.</p>
+
+    <h2>Sigurnost: nema baze, nema ulaza</h2>
+    <p>WordPress pokreće <a href="https://w3techs.com/technologies/details/cm-wordpress" target="_blank" rel="noopener">37,7 % svih webova na svijetu</a>, i zato je najčešća meta automatiziranih napada. Problem rijetko je sam WordPress, nego dodaci. Prema <a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" target="_blank" rel="noopener">izvještaju Patchstacka za 2025.</a>:</p>
+    <ul>
+      <li>otkriveno je <b>11.334 novih ranjivosti</b> u WordPress ekosustavu, 42 % više nego godinu prije,</li>
+      <li><b>91 %</b> ih je bilo u dodacima, 9 % u temama, a u samoj jezgri samo 6,</li>
+      <li><b>46 %</b> nije imalo popravak u trenutku kad je ranjivost objavljena,</li>
+      <li>kod najčešće napadanih ranjivosti masovni napadi kreću obično već <b>oko 5 sati</b> nakon objave.</li>
+    </ul>
+    <p>Web u čistom HTML-u ili Astri nema bazu podataka, nema PHP i nema stranicu za prijavu na poslužitelju. Na njemu su samo gotove datoteke, pa napadač nema gdje ući. Uređivanje bloga ide preko odvojenog, zaključanog sučelja, a ne preko samog weba.</p>
+
+    <h2>Održavanje: bez nadogradnji svaki tjedan</h2>
+    <p>WordPress web traži stalnu brigu: nadogradnje jezgre, teme i svakog dodatka, licence za premium dodatke koje se obnavljaju svake godine, i provjeru da nova verzija jednog dodatka nije pokvarila drugi. Ako se to preskoči, web postaje spor ili ranjiv.</p>
+    <p>Naš web nema što nadograđivati. Izmjena teksta ili cijene je izmjena jedne datoteke, objavljena za minutu, i uvijek se može vratiti na prethodnu verziju jer pamtimo svaku promjenu. Hosting je jednostavniji i jeftiniji, jer gotove datoteke poslužuje mreža poslužitelja po cijelom svijetu, bliže posjetitelju. Zato i <a href="/odrzavanje-web-stranica/">održavanje weba</a> kod nas znači stvarne izmjene i poboljšanja, a ne gašenje požara.</p>
+
+    <h2>A kad WordPress ima smisla?</h2>
+    <p>Pošteno je reći i drugu stranu. WordPress je dobar izbor za veliki portal s puno urednika koji svaki dan objavljuju desetke članaka, ili kad firma ima vlastitog čovjeka koji ga održava. Za web male ili srednje firme, obrta, restorana, apartmana ili salona, gdje web treba biti brz, siguran i lijep, i raditi godinama bez brige, čisti kod i Astro su bolji izbor. Zato ih koristimo na svakom projektu.</p>
+
+    <h2>Kako to izgleda kod TMBinga</h2>
+    <p>Tehnologija ne mijenja cijenu ni način rada. Dizajn prvo vidite u Figmi, a tek kad ga odobrite kreće izrada. Sve se dogovara sa mnom, pisanim putem. Dizajn i kod rade kolege uz pomoć AI-ja, a ja odobravam svaki korak.</p>
+    <ul>
+      <li><b>Premium landing stranica</b> od 699 €: jedna brza stranica za ponudu ili kampanju (<a href="/premium-web-stranice/#landing">detalji</a>).</li>
+      <li><b>Vidljivost</b> od 2.490 € ili 5 rata po 498 €: vizualni identitet, web do 6 podstranica, Google profil i SEO temelj (<a href="/paketi-za-firme/#vidljivost">detalji</a>).</li>
+      <li><b>Premium brend</b> od 3.990 € i <b>Web shop Pro</b> od 5.490 € (<a href="/paketi-za-firme/">svi paketi</a>).</li>
+      <li><b>TMBingo paket</b> za 399 € mjesečno: web, hosting, održavanje i dizajn, bez obveze trajanja (<a href="/paket/">detalji</a>).</li>
+    </ul>
+    <p>Imate WordPress web koji je spor ili vam je dosadilo nadograđivati dodatke? Pošaljite adresu za <a href="/usluga/?u=pregled">besplatni pregled</a> i napisat ću vam što bi se dobilo prelaskom, s brojkama za vaš web.</p>
+
+    <h2>Česta pitanja</h2>
+    <div class="faq">
+      <details><summary>Je li web bez WordPressa brži?</summary><p>U pravilu da. Web napisan u čistom HTML-u i CSS-u ili složen u Astri šalje pregledniku gotove stranice, bez baze podataka, PHP-a i desetaka datoteka iz dodataka. Na webu koji smo prenijeli s WordPressa i Elementora u Astro, naslovna je pala s 36 CSS i 33 JavaScript datoteke na 2 CSS datoteke i nula JavaScripta, uz isti sadržaj i isti dizajn.</p></details>
+      <details><summary>Što je Astro?</summary><p>Astro je alat za izradu weba koji stranice slaže unaprijed, prije objave, i pregledniku šalje čisti HTML i CSS. JavaScript se dodaje samo tamo gdje stvarno treba, na primjer za obrazac ili galeriju. Rezultat je web koji se ponaša kao ručno napisan, a lakše se održava kad ima puno stranica, brendova ili članaka.</p></details>
+      <details><summary>Mogu li sam uređivati web koji nije na WordPressu?</summary><p>Da. Na webovima u Astri postavljamo jednostavno sučelje za uređivanje u pregledniku, pa klijent sam piše blog ili mijenja tekstove, a promjene se objave za minutu. Veće izmjene i nove stranice radi TMBingo, kroz održavanje ili mjesečni paket.</p></details>
+      <details><summary>Je li WordPress loš?</summary><p>Nije. WordPress pokreće 37,7 % svih webova na svijetu i dobar je izbor za velike portale s puno urednika. Za web male ili srednje firme, koji treba biti brz, siguran i bez stalnih nadogradnji dodataka, čisti HTML ili Astro obično je bolji izbor. Zato ga mi koristimo.</p></details>
+      <details><summary>Koliko košta web bez WordPressa kod TMBinga?</summary><p>Svi naši webovi rade se u čistom HTML-u, CSS-u i JavaScriptu ili u Astri, pa cijena ne ovisi o tehnologiji. Premium landing stranica je od 699 €, paket Vidljivost s webom do 6 podstranica od 2.490 € ili 5 rata po 498 €, Premium brend od 3.990 €, a web s hostingom, održavanjem i dizajnom moguć je i u TMBingo paketu za 399 € mjesečno. Obrt nije u sustavu PDV-a, pa su cijene konačne.</p></details>
+    </div>
+
+    <h2>O autoru</h2>
+    <p><b>Tonći Morić</b> je dizajner i programer iz Zadra s 20 godina iskustva u brendiranju, izradi weba i web trgovina te marketingu za male firme, obrte i turizam. Kroz Studio23k radio je za Fridu, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanove Dvore, ZadarSub, Zekić Factory i mnoge druge firme. Danas vodi TMBingo: klijenti sve dogovaraju s njim, a dizajn i kod rade kolege uz pomoć AI-ja, uz njegovo odobrenje svakog koraka.</p>
+    <p>Povezano: <a href="/izrada-web-stranica-zadar/">izrada web stranica</a> · <a href="/blog/kako-odabrati-firmu-za-izradu-web-stranice/">kako odabrati firmu za web</a> · <a href="/blog/koliko-kosta-web-stranica/">koliko košta web stranica</a> · <a href="/odrzavanje-web-stranica/">održavanje weba</a></p>
+  </main>
+  <footer class="foot lbl">
+    <p class="a">TMBingo je usluga obrta<br>Studio23k, vl. Tonći Morić<br>Jakova Gotovca 18, 23000 Zadar<br><a href="mailto:info@tmbingo.com">info@tmbingo.com</a><br><span class="dim">Bazne cijene: sve cijene na ovoj stranici jednake su baznim cijenama, s datumima u </span><a href="/cjenik/">cjeniku</a></p>
+    <nav class="b grp" aria-label="Usluge"><div><span class="dim">Web</span><a href="/izrada-web-stranica-zadar/">Izrada web stranica</a><a href="/premium-web-stranice/">Premium web stranice</a><a href="/izrada-web-trgovine/">Izrada web trgovine</a><a href="/odrzavanje-web-stranica/">Održavanje weba</a><a href="/web-hosting/">Web hosting</a></div><div><span class="dim">Marketing</span><a href="/seo-optimizacija-zadar/">SEO optimizacija</a><a href="/ai-oglasavanje/">AI oglašavanje</a><a href="/drustvene-mreze-zadar/">Društvene mreže</a><a href="/newsletter/">Newsletter</a></div><div><span class="dim">Dizajn</span><a href="/branding-zadar/">Branding i identitet</a><a href="/graficki-dizajn-zadar/">Logo i grafički dizajn</a><a href="/tiskani-materijali-zadar/">Tiskani materijali</a><a href="/web-banneri/">Web banneri</a></div><div><span class="dim">Paketi</span><a href="/paketi-za-firme/">Paketi za firme</a><a href="/paket/">Mjesečni paketi</a><a href="/usluge/">Sve usluge</a></div></nav>
+    <nav class="c" aria-label="Više"><span class="dim">Više</span><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="https://www.facebook.com/TMBingodotcom/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/tmbingo_design_studio/" target="_blank" rel="noopener">Instagram</a><a href="/uvjeti.html">Uvjeti</a><a href="/privatnost.html">Privatnost</a></nav>
+  </footer>
+</div>
+<script src="/assets/js/pristanak.js?v=1" defer></script>
+</body>
+</html>
