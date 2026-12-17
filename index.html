@@ -461,15 +461,8 @@ a.u:hover { color: var(--green); }
 .case-t::after { content: " ↗"; color: var(--mid); font-size: .8em; }
 .cases a:hover .case-t { color: var(--green); }
 .cases .lbl { color: var(--mid); }
-.cases .feat { grid-column: 1 / -1; }
-.cases .feat > a { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto auto; column-gap: 16px; }
-.cases .feat .case-img { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
-.cases .feat .case-t, .cases .feat .lbl, .cases .feat p { grid-column: 2; }
-.cases .feat .case-t { grid-row: 2; } .cases .feat .lbl { grid-row: 3; } .cases .feat p { grid-row: 4; color: var(--mid); max-width: 34em; margin-top: 10px; }
 .cases a:not([href]) .case-t::after { content: none; }
 .cases a:not([href]):hover .case-t { color: inherit; }
-@media (min-width: 1001px) { .work .cases .feat > a { grid-template-columns: calc((100% - 32px) * 2 / 3 + 16px) minmax(0, 1fr); } }
-@media (max-width: 800px) { .cases .feat > a { grid-template-columns: 1fr; grid-template-rows: auto; } .cases .feat .case-img { grid-row: auto; margin-bottom: 8px; } .cases .feat .case-t, .cases .feat .lbl, .cases .feat p { grid-column: 1; grid-row: auto; } }
 .projects { grid-column: 7 / -1; margin-top: 64px; border-top: 1px solid var(--line); }
 .projects li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); font: 500 20px/1.2 var(--body); }
 .projects li a { text-decoration: none; }
@@ -598,8 +591,8 @@ a.u:hover { color: var(--green); }
 
 /* Radovi: tri u redu */
 .work .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1000px) { .work .cases { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .work .cases { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .work .cases { grid-template-columns: 1fr 1fr; } .work .cases > li:nth-child(9) { display: none; } }
+@media (max-width: 560px) { .work .cases { grid-template-columns: 1fr; } .work .cases > li:nth-child(9) { display: block; } }
 
 /* Blog uz pitanja */
 .blog-mini { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: 64px; display: grid; gap: 14px; }
@@ -841,17 +834,19 @@ a.u:hover { color: var(--green); }
   <section class="work grid" id="radovi">
     <div class="head"><p class="lbl" data-scramble>Radovi</p><p class="lbl" data-scramble>Izdvojeni projekti</p></div>
     <ul class="cases">
-      <li class="feat"><a href="https://zekitch.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zekitch.jpg" alt="Nova web stranica ze.kitch na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">ze.kitch</span><span class="lbl">Web · kuhinje i namještaj</span><p>Novi web za ze.kitch, ze.living i ze.studio. Katalog od sedamdesetak svjetskih brendova kuhinja i namještaja, složen po kategorijama, s velikim galerijama i videom u pozadini. Projekt je vodio i svaki korak odobravao Tonći, a gradnju su odradili naši dizajneri i programeri uz Binga, našeg AI asistenta. Brz, pregledan i lak za održavanje.</p></a></li>
+      <li><a href="https://zdguide.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zdguide.jpg" alt="Turistički portal Zadar Region Guide na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Zadar Region Guide</span><span class="lbl">Portal · događanja i turizam</span></a></li>
+      <li><a href="https://zekitch.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zekitch.jpg" alt="Web stranica ze.kitch na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">ze.kitch</span><span class="lbl">Web · kuhinje i namještaj</span></a></li>
       <li><a href="https://frida-zadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/frida.jpg" alt="Web stranica Frida na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Frida</span><span class="lbl">Web · upravljanje zgradama</span></a></li>
       <li><a href="https://antuntun-zadar.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/antuntun.jpg" alt="Web stranica Antuntun na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Antuntun</span><span class="lbl">Identitet · Web</span></a></li>
       <li><a href="https://dalmaticamobility.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/dalmatica.jpg" alt="Web stranica Dalmatica Mobility na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Dalmatica Mobility</span><span class="lbl">Web · selidbe</span></a></li>
       <li><a href="https://protexzadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/protex.jpg" alt="Web stranica Protex na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Protex</span><span class="lbl">Web · videonadzor</span></a></li>
       <li><a href="https://l-design.hr/en/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/ldesign.jpg" alt="Web stranica L-Design na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">L-Design</span><span class="lbl">Web · tapeciranje i nautika</span></a></li>
       <li><a href="https://focx.store/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/focx.jpg" alt="Web stranica Focx na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Focx</span><span class="lbl">Web trgovina</span></a></li>
+      <li><a href="https://goveer.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/goveer.jpg" alt="Web trgovina Goveer na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Goveer</span><span class="lbl">Web trgovina</span></a></li>
     </ul>
     <div class="clients">
       <p class="lbl dim">Klijenti</p>
-      <p>Zekić Factory (ze.kitch), Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
+      <p>Zadar Region Guide, Zekić Factory (ze.kitch), Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
     </div>
   </section>
 
