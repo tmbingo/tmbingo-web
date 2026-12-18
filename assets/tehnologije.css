@@ -1,0 +1,103 @@
+/* Tehnologije i Medusa.js: stranice partnera u stilu agencijskog landinga (široki sektori), na istoj mreži kao stranica.css. */
+.tp { grid-column: 1 / -1; }
+.tp-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; padding-bottom: 96px; border-bottom: 1px solid var(--line); }
+.tp-hero .x { grid-column: 1 / -1; margin: 0 0 20px; display: flex; gap: 12px; align-items: center; }
+.tp-hero .x i { font-style: normal; color: var(--green); }
+.tp-hero h1 { grid-column: 1 / -1; margin: 0; max-width: none; font: 500 clamp(56px, 10.5vw, 168px)/.9 var(--body); letter-spacing: -.035em; }
+.tp-hero h1 span { display: block; color: var(--mid); font-size: .42em; line-height: 1.05; letter-spacing: -.02em; margin-top: .35em; max-width: 22ch; }
+.tp-hero .lead { grid-column: 7 / -1; margin: 56px 0 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; max-width: 34ch; }
+.tp-hero .cta { grid-column: 7 / -1; margin-top: 24px; }
+
+.tp-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; padding: 64px 0; border-bottom: 1px solid var(--line); }
+.tp-sec > .k { grid-column: 1 / span 4; margin: 0 0 24px; }
+.tp-sec > .k h2 { font: 400 14px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; margin: 0 0 12px; }
+.tp-sec > .k p { margin: 0; color: var(--mid); max-width: 32ch; }
+.tp-sec > .v { grid-column: 5 / -1; }
+.tp-sec .big { font: 500 clamp(28px, 3vw, 44px)/1.12 var(--body); letter-spacing: -.015em; margin: 0 0 24px; max-width: 24ch; }
+
+/* Pet blokova: zašto */
+.tp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.tp-grid li { border-top: 1px solid var(--ink); padding: 16px 0 32px; }
+.tp-grid .n { display: block; margin-bottom: 20px; color: var(--green); }
+.tp-grid h3 { font: 500 24px/1.2 var(--body); margin: 0 0 8px; letter-spacing: -.01em; }
+.tp-grid p { margin: 0; color: #3a3a3a; }
+
+/* Usluge u redovima */
+.tp-rows { list-style: none; margin: 0; padding: 0; }
+.tp-rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+.tp-rows li:last-child { border-bottom: 1px solid var(--line); }
+.tp-rows b { font: 500 22px/1.25 var(--body); }
+.tp-rows span a { text-decoration: underline; }
+.tp-rows span { color: #3a3a3a; }
+
+/* Traka tehnologija */
+.tp-band { grid-column: 1 / -1; overflow: hidden; padding: 28px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tp-band div { display: inline-flex; gap: 48px; animation: tp-klizi 40s linear infinite; font: 500 clamp(28px, 3.4vw, 48px)/1 var(--body); letter-spacing: -.02em; }
+.tp-band span:nth-child(even) { color: var(--mid); }
+@keyframes tp-klizi { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tp-band div { animation: none; } }
+
+/* Tri načina suradnje */
+.tp-3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tp-3 li { background: #f4f4f2; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.tp-3 .lbl { color: var(--green); }
+.tp-3 h3 { font: 500 26px/1.15 var(--body); margin: 0; }
+.tp-3 p { margin: 0; }
+.tp-3 .dim { font-size: 15px; }
+
+/* Primjer */
+.tp-case { background: var(--black); color: var(--white); padding: 40px; display: grid; gap: 16px; }
+.tp-case .lbl { color: var(--green); }
+.tp-case h3 { font: 500 clamp(28px, 3vw, 44px)/1.1 var(--body); margin: 0; letter-spacing: -.015em; }
+.tp-case p { margin: 0; color: #cfcfcf; max-width: 60ch; }
+.tp-case ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-case li { border: 1px solid rgba(255,255,255,.3); padding: 6px 10px; }
+
+/* Tablica i popisi */
+.tp-sec table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tp-sec th, .tp-sec td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.tp-sec thead th { font: 400 12px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; color: var(--mid); }
+.tp-sec tbody th { font-weight: 500; }
+.tp-sec td.da { color: #1f7a52; }
+.tp-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+/* Skupine tehnologija (stranica Tehnologije) */
+.tp-stack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.tp-stack li { border-top: 1px solid var(--line); padding: 16px 0 24px; }
+.tp-stack b { display: block; font: 500 22px/1.2 var(--body); margin-bottom: 6px; }
+.tp-stack .lbl { display: block; margin-bottom: 8px; }
+.tp-stack p { margin: 0; color: #3a3a3a; font-size: 16px; }
+.tp-stack > li > a { text-decoration: none; }
+.tp-stack p a { text-decoration: underline; }
+.tp-stack .fokus b::after { content: "Fokus"; margin-left: 10px; vertical-align: 3px; font: 400 11px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; background: var(--green); color: var(--white); padding: 4px 6px; }
+
+/* Obrazac i FAQ unutar širokih sektora */
+.tp-sec .faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.tp-sec .faq details:last-child { border-bottom: 1px solid var(--line); }
+.tp-sec .faq summary { cursor: pointer; font-weight: 500; font-size: 19px; }
+.tp-sec .faq details p { margin: 10px 0 0; max-width: 68ch; }
+.fm { display: grid; gap: 12px; max-width: 640px; }
+.fm label { display: grid; gap: 6px; }
+.fm input, .fm textarea, .fm select { font: inherit; padding: 12px; border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 0; width: 100%; }
+.fm .hp { display: none; }
+.fm button { border: 0; cursor: pointer; justify-self: start; }
+.tp-rel { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-rel a { display: inline-block; padding: 10px 14px; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .tp-grid, .tp-3, .tp-stack { grid-template-columns: minmax(0, 1fr); }
+  .tp-3 { gap: 12px; }
+}
+@media (max-width: 800px) {
+  .tp-hero { padding-bottom: 56px; }
+  .tp-hero .lead, .tp-hero .cta, .tp-sec > .k, .tp-sec > .v { grid-column: 1 / -1; }
+  .tp-hero .lead { margin-top: 36px; }
+  .tp-sec { padding: 48px 0; }
+  .tp-rows li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tp-case { padding: 28px 20px; }
+  .tp-sec table, .tp-sec tbody, .tp-sec tr, .tp-sec td, .tp-sec tbody th { display: block; }
+  .tp-sec thead { display: none; }
+  .tp-sec td, .tp-sec tbody th { border: 0; padding: 2px 0; }
+  .tp-sec td::before { content: attr(data-k) ": "; color: var(--mid); }
+  .tp-sec tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+}
