@@ -20,6 +20,8 @@ Ključne činjenice:
 - Rate su bez kamata i bez banke, rata nikad veća od 500 €. https://tmbingo.com/uvjeti.html#rate
 - Logo, tiskovine, objave i banneri ne rade se zasebno: dio su velikih paketa ili mjesečnih paketa.
 - Projekti po mjeri (platforme, aplikacije, veće trgovine): obično od 10.000 €, https://tmbingo.com/projekti-po-mjeri/
+- Medusa.js agencija (veće web trgovine, B2B i B2C na istom webu, Medusa.js 2 i Next.js, veze s ERP-om i eRačunom): https://tmbingo.com/medusa-js/
+- Tehnologije (Medusa.js, Next.js, Sanity CMS, CRM po mjeri na Supabaseu, Shopify, Stripe, Cloudflare): https://tmbingo.com/tehnologije/
 - Besplatni pregled weba: 5 stvari koje treba popraviti, u 24 sata. https://tmbingo.com/usluga/?u=pregled
 - Usporedba: https://tmbingo.com/paketi-za-firme/
 - Cijene su konačne (obrt nije u sustavu PDV-a). Ponuda s cijenom i rokom u 24 sata radnim danom.
@@ -107,4 +109,6 @@ Web stranice (primjeri): Frida https://frida-zadar.hr/, Antuntun https://antuntu
 - Facebook: https://www.facebook.com/TMBingodotcom/
 - Instagram: https://www.instagram.com/tmbingo_design_studio/
 - Projekti po mjeri: https://tmbingo.com/projekti-po-mjeri/
+- Medusa.js agencija: https://tmbingo.com/medusa-js/
+- Tehnologije: https://tmbingo.com/tehnologije/
 - Studio23k (EU, engleski): https://www.studio23k.eu
