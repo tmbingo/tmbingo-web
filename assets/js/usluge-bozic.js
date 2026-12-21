@@ -153,3 +153,22 @@
   });
   lw = innerWidth; slikaj();
 })();
+
+/* SOBOVI I BOŽIĆNI DAR: za blagdane se 4 paketa zovu po sobovima Djeda Mraza (pravi naziv ostaje ispod),
+   a na kartice ide traka s božićnim darom. Sve se vraća samo od sebe kad završi sezona. */
+(function () {
+  if (!document.documentElement.classList.contains('bozic')) return;
+  var DAR = 'Dar: 2 mjeseca Start paketa gratis';
+  var SOBOVI = { '/premium-web-stranice/#landing': 'Komet', '/paketi-za-firme/#vidljivost': 'Munja', '/paketi-za-firme/#premium-brend': 'Grom', '/paketi-za-firme/#web-shop-pro': 'Rudolf' };
+  Object.keys(SOBOVI).forEach(function (href) {
+    var k = document.querySelector('#uslTrack .uk[data-href="' + href + '"]'); if (!k) return;
+    var a = k.querySelector('h3 a'); if (!a) return;
+    var pravo = a.textContent;
+    a.textContent = SOBOVI[href];
+    var s = document.createElement('small'); s.className = 'uk-pravo lbl'; s.textContent = pravo;
+    a.parentNode.insertAdjacentElement('afterend', s);
+    var d = document.createElement('p'); d.className = 'uk-dar lbl'; d.textContent = DAR;
+    k.querySelector('.uk-c').insertAdjacentElement('afterend', d);
+    k.setAttribute('aria-label', k.getAttribute('aria-label').replace(pravo, SOBOVI[href] + ' (' + pravo + ')'));
+  });
+})();

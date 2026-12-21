@@ -588,7 +588,8 @@ a.u:hover { color: var(--green); }
    naslov kolekcije lijevo, kartice desno od naslova (kao izdvojena kolekcija), grančica na kartici */
 .usl > .usl-xmas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .usl-xmas canvas { position: absolute; inset: 0; display: block; }
-.usl-ed { display: none; }
+.usl-ed, .bozic-samo { display: none; }
+html.bozic .bozic-samo { display: block; }
 html.bozic .usl { background: linear-gradient(180deg, #0b3d75 0%, #1580b8 38%, #7a4f9e 62%, #f0456b 82%, #ff7a59 100%); }
 html.bozic .usl > :not(.usl-bg):not(.usl-xmas):not(.usl-ed) { z-index: 2; }
 html.bozic .usl-bg { display: none; }
@@ -614,6 +615,10 @@ html.bozic .uk.on { box-shadow: 0 0 0 1px rgba(255,214,140,.9) inset, 0 30px 80p
 .usl-vij-gd { top: 0; right: 0; }
 .usl-vij-dl { bottom: 0; left: 0; width: min(30vw, 500px); transform: rotate(180deg); }
 @media (max-width: 800px) { .usl-vij-gd { width: 72vw; top: 40px; } .usl-vij-dl { width: 56vw; } }
+html.bozic .uk { grid-template-rows: auto auto auto 1fr auto auto auto auto; }
+html.bozic .uk h3 { margin-top: 28px; }
+.uk-pravo { margin-top: 8px; font-size: 11px; color: #b3122f; }
+.uk-dar { margin: -4px 0 14px; justify-self: start; font-size: 11px; color: #fff; background: linear-gradient(90deg, #c8102e, #e8324f); padding: 6px 10px; border-radius: 3px; }
 html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
 @media (min-width: 1101px) {
   html.bozic .usl-track { --off: min(11vw, 170px); padding-left: calc(50vw - var(--w) / 2 + var(--off)); padding-right: calc(50vw - var(--w) / 2 - var(--off)); scroll-padding-left: calc(var(--off) * 2); }
@@ -756,7 +761,7 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
     <div class="usl-ed" id="uslEd">
       <p class="lbl">Izdvojena kolekcija</p>
       <h2>Božićno izdanje</h2>
-      <p data-ti="Usluge i paketi s kojima tvoja firma ulazi u 2027. spremna. Pošalji upit do Sveta tri kralja i dogovaramo početak radova u siječnju." data-vi="Usluge i paketi s kojima Vaša firma ulazi u 2027. spremna. Pošaljite upit do Sveta tri kralja i dogovaramo početak radova u siječnju.">Usluge i paketi s kojima tvoja firma ulazi u 2027. spremna. Pošalji upit do Sveta tri kralja i dogovaramo početak radova u siječnju.</p>
+      <p data-ti="Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis." data-vi="Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis.">Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis.</p>
       <div class="usl-ed-cta"><a class="btn-x" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><a class="u lbl" href="/usluge/">Sve usluge →</a></div>
     </div>
     <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
@@ -835,6 +840,7 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
     <div class="usl-note grid">
       <div class="note c7w">
         <p>Cijene su u eurima i konačne. PDV nije obračunat temeljem čl. 90. st. 2. Zakona o porezu na dodanu vrijednost, obrt Studio23k nije u sustavu PDV-a. Bazna (sidrena) cijena je cijena na 10. 9. 2026. ili, za usluge ponuđene kasnije, na dan prve ponude. Sve cijene su i u <a href="/cjenik/">cjeniku</a> i u <a href="/cjenik/cjenik.csv">CSV datoteci</a>.</p>
+        <p class="bozic-samo"><b>Božićni dar.</b> Uz pakete Komet (Premium landing), Munja (Vidljivost), Grom (Premium brend) i Rudolf (Web shop Pro) odabrane i potvrđene uplatom predujma ili prve rate do 6. 1. 2027. dobivaš 2 mjeseca Start paketa gratis (8 objava mjesečno i održavanje weba, vrijednost 398 €). Dar se ne mijenja za novac ni popust.</p>
         <p id="rate"><b>Plaćanje na rate.</b> <span data-ti="Velike pakete možeš platiti" data-vi="Velike pakete možete platiti">Velike pakete možeš platiti</span> u mjesečnim ratama od najviše 500 €, bez kamata i bez banke. <a href="/uvjeti.html#rate">Uvjeti</a></p>
       </div>
     </div>
@@ -971,7 +977,7 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
   function ucitaj(src) { var s = document.createElement('script'); s.src = src; s.defer = true; document.body.appendChild(s); }
   /* Božićno izdanje usluga (blagdanska pozadina i naslov u sekciji Usluge i cijene), isti termin kao lampice */
-  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=2'); }
+  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=3'); }
   if (!pregled && !(LAMPICE && sezona)) return;
   ucitaj('/assets/js/bingo-bozic.js?v=4');
 })();
