@@ -76,6 +76,7 @@ Ključne činjenice:
 
 ## Blog
 
+- [Redizajn web stranice: 7 znakova da je stari web vrijeme zamijeniti](https://tmbingo.com/blog/redizajn-web-stranice/): Tonći Morić o tome kada stari web treba redizajn, redizajn ili popravak, kako zamijeniti web bez pada na Googleu (popis adresa, 301 preusmjeravanja, Search Console) te rokovi i cijene paketa
 - [Koliko traje izrada web stranice: realan raspored tjedan po tjedan](https://tmbingo.com/blog/koliko-traje-izrada-web-stranice/): Tonći Morić o rokovima izrade weba (premium landing oko 2 tjedna, Vidljivost oko 4 tjedna, Premium brend 5 do 6, Web shop Pro 6 do 8 tjedana) i rasporedu po tjednima
 - [Zašto ne radimo u WordPressu: brži web na HTML-u i vlastitom CMS-u](https://tmbingo.com/blog/zasto-ne-radimo-u-wordpressu/): Tonći Morić o tome zašto TMBingo radi webove u čistom HTML-u/CSS-u/JS-u i vlastitom CMS-u umjesto u WordPressu, s mjerenjem istog weba prije i poslije (36 CSS i 33 JS datoteke prema 2 CSS i 0 JS, PageSpeed 66 prema 100 na mobitelu i 86 prema 100 na računalu)
 - [Kako odabrati firmu za izradu web stranice: 9 pitanja prije nego platite](https://tmbingo.com/blog/kako-odabrati-firmu-za-izradu-web-stranice/): Tonći Morić o 9 pitanja za firmu koja radi web (radovi, Figma, domena, cijena, rok, Google, održavanje), s odgovorima TMBinga
