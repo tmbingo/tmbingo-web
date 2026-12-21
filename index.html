@@ -584,6 +584,45 @@ a.u:hover { color: var(--green); }
 .usl-note a { border-bottom: 1px solid currentColor; }
 @media (max-width: 800px) { .uk { height: min(480px, 100%); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
 
+/* BOŽIĆNO IZDANJE USLUGA (html.bozic, 15. 12. do 6. 1. ili ?bozic=1): blagdanska pozadina iz usluge-bozic.js,
+   naslov kolekcije lijevo, kartice desno od naslova (kao izdvojena kolekcija), grančica na kartici */
+.usl > .usl-xmas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.usl-xmas canvas { position: absolute; inset: 0; display: block; }
+.usl-ed { display: none; }
+html.bozic .usl { background: linear-gradient(180deg, #0b3d75 0%, #1580b8 38%, #7a4f9e 62%, #f0456b 82%, #ff7a59 100%); }
+html.bozic .usl > :not(.usl-bg):not(.usl-xmas):not(.usl-ed) { z-index: 2; }
+html.bozic .usl-bg { display: none; }
+html.bozic .usl-ed { display: grid; position: absolute; z-index: 3; left: var(--gx); top: 50%; transform: translateY(-50%); width: min(30vw, 420px); gap: 14px; color: #fff; text-shadow: 0 2px 24px rgba(4,24,60,.45); }
+.usl-ed .lbl { font-size: 12px; color: #ffe1a8; display: flex; align-items: center; gap: 10px; }
+.usl-ed .lbl::before, .usl-ed .lbl::after { content: ""; height: 1px; background: currentColor; opacity: .6; flex: 1; max-width: 40px; }
+.usl-ed h2 { margin: 0; font: 700 clamp(44px, 4.8vw, 76px)/.92 var(--mark); letter-spacing: -.04em; }
+.usl-ed p { margin: 0; font-size: 16px; line-height: 1.5; max-width: 34ch; }
+.usl-ed .usl-ed-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 6px; }
+.usl-ed .btn-x { background: #fff; color: var(--ink); padding: 12px 18px; border-radius: 999px; font: 500 14px/1 var(--body); text-shadow: none; transition: background .25s, color .25s; }
+.usl-ed .btn-x:hover { background: #ffe1a8; }
+.usl-ed .u { font-size: 12px; border-bottom: 1px solid currentColor; }
+html.bozic .usl-head .tabs button { background: rgba(6,30,70,.28); border-color: rgba(255,255,255,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.bozic .usl-head .tabs button.on { background: #fff; }
+html.bozic .usl-head .tabs button span { color: #ffe1a8; }
+html.bozic .usl-head .tabs button.on span { color: #e01e4b; }
+html.bozic .usl-bar, html.bozic .usl-bar a { color: #fff; }
+html.bozic .usl-dots i { background: rgba(255,255,255,.4); }
+html.bozic .usl-dots i.on { background: #fff; }
+html.bozic .uk { position: relative; overflow: visible; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,214,140,.5) inset; }
+html.bozic .uk.on { box-shadow: 0 0 0 1px rgba(255,214,140,.9) inset, 0 30px 80px rgba(60,0,30,.45), 0 0 60px rgba(255,190,120,.35); }
+html.bozic .uk::after { content: ""; position: absolute; right: -18px; top: -22px; width: 84px; height: 64px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 64'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M8 40 Q42 30 76 14' stroke='%233b2a2a' stroke-width='2.4' fill='none'/%3E%3Cg stroke='%231aa39b' stroke-width='2'%3E%3Cpath d='M16 38l4-11M16 38l6 9M26 35l4-12M26 35l7 9M36 32l3-12M36 32l7 8M46 28l3-11M46 28l7 8M56 24l2-10M56 24l7 7M66 19l1-9M66 19l7 5'/%3E%3C/g%3E%3C/g%3E%3Cellipse cx='30' cy='22' rx='13' ry='5' transform='rotate(-30 30 22)' fill='%23ff3d5a'/%3E%3Cellipse cx='58' cy='36' rx='12' ry='4.5' transform='rotate(25 58 36)' fill='%23e01e4b'/%3E%3Ccircle cx='40' cy='34' r='5' fill='%23c8102e'/%3E%3Ccircle cx='48' cy='38' r='4.2' fill='%23c8102e'/%3E%3Ccircle cx='44' cy='29' r='3.8' fill='%23c8102e'/%3E%3Ccircle cx='38.5' cy='32.5' r='1.4' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='46.7' cy='36.7' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") no-repeat center / contain; }
+html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
+@media (min-width: 1101px) {
+  html.bozic .usl-track { --off: min(11vw, 170px); padding-left: calc(50vw - var(--w) / 2 + var(--off)); padding-right: calc(50vw - var(--w) / 2 - var(--off)); scroll-padding-left: calc(var(--off) * 2); }
+  html.bozic .uk.prev-k { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 1100px) {
+  html.bozic .usl-ed { position: static; transform: none; width: auto; padding: 14px var(--gy) 0 var(--gx); gap: 6px; z-index: 2; }
+  html.bozic .usl-ed h2 { font-size: clamp(30px, 8vw, 44px); }
+  html.bozic .usl-ed p, html.bozic .usl-ed .usl-ed-cta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html.bozic .uk.prev-k { transition: none; } }
+
 /* Paketi: tri kartice */
 .paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .paket { padding-bottom: 120px; }
@@ -710,6 +749,12 @@ a.u:hover { color: var(--green); }
     <div class="usl-head grid" id="cijene">
       <p class="lbl c1" data-scramble>Usluge i cijene</p>
       <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="paketi" aria-selected="true" class="on">Web i paketi <span>4</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>2</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Po mjeri i pregled <span>2</span></button></div>
+    </div>
+    <div class="usl-ed" id="uslEd">
+      <p class="lbl">Izdvojena kolekcija</p>
+      <h2>Božićno izdanje</h2>
+      <p data-ti="Usluge i paketi s kojima tvoja firma ulazi u 2027. spremna. Pošalji upit do Sveta tri kralja i dogovaramo početak radova u siječnju." data-vi="Usluge i paketi s kojima Vaša firma ulazi u 2027. spremna. Pošaljite upit do Sveta tri kralja i dogovaramo početak radova u siječnju.">Usluge i paketi s kojima tvoja firma ulazi u 2027. spremna. Pošalji upit do Sveta tri kralja i dogovaramo početak radova u siječnju.</p>
+      <div class="usl-ed-cta"><a class="btn-x" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><a class="u lbl" href="/usluge/">Sve usluge →</a></div>
     </div>
     <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
       <div class="uk" data-href="/premium-web-stranice/#landing" data-k="paketi" role="group" aria-roledescription="slide" aria-label="Web i paketi, 1 od 4: Premium landing stranica">
@@ -906,6 +951,7 @@ a.u:hover { color: var(--green); }
    Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), na Netlify pregledima uvijek, isključivanje pregleda: ?bozic=0 */
 (function () {
   var LAMPICE = true; /* false = isključi lampice i izvan pregleda */
+  var USLUGE_BOZIC = true; /* false = isključi božićno izdanje usluga */
   var q = location.search, pregled = false;
   try {
     if (/[?&]bozic=1/.test(q)) sessionStorage.setItem('tmb-bozic', '1');
@@ -920,10 +966,11 @@ a.u:hover { color: var(--green); }
     dijelovi.forEach(function (x) { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
   } catch (e) { m = n.getMonth() + 1; d = n.getDate(); }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
+  function ucitaj(src) { var s = document.createElement('script'); s.src = src; s.defer = true; document.body.appendChild(s); }
+  /* Božićno izdanje usluga (blagdanska pozadina i naslov u sekciji Usluge i cijene), isti termin kao lampice */
+  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=1'); }
   if (!pregled && !(LAMPICE && sezona)) return;
-  var s = document.createElement('script');
-  s.src = '/assets/js/bingo-bozic.js?v=4'; s.defer = true;
-  document.body.appendChild(s);
+  ucitaj('/assets/js/bingo-bozic.js?v=4');
 })();
 </script>
 <script>
@@ -1088,15 +1135,17 @@ var MJESEC = 'studeni 2026';
   var tabs = document.querySelectorAll('.usl-head .tabs [data-k]');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, cur = -1, ds = [];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* pomak aktivne kartice udesno (božićno izdanje na desktopu: naslov kolekcije lijevo) */
+  function off() { var p = parseFloat(getComputedStyle(tr).scrollPaddingLeft); return p > 0 ? p / 2 : 0; }
   function set(i) {
     if (i === cur) return; cur = i;
-    ks.forEach(function (k, j) { k.classList.toggle('on', j === i); k.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = j === i ? 0 : -1; }); });
+    ks.forEach(function (k, j) { k.classList.toggle('on', j === i); k.classList.toggle('prev-k', j < i); k.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = j === i ? 0 : -1; }); });
     ds.forEach(function (d, j) { d.classList.toggle('on', j === i); });
     no.textContent = pad(i + 1);
   }
   function go(i, instant) {
     i = Math.max(0, Math.min(ks.length - 1, i));
-    var k = ks[i]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2, behavior: reduce || instant ? 'auto' : 'smooth' });
+    var k = ks[i]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2 - off(), behavior: reduce || instant ? 'auto' : 'smooth' });
     set(i);
   }
   var bg = document.getElementById('uslBg'), bgs = bg.querySelector('span'), bgT = 0;
@@ -1119,7 +1168,7 @@ var MJESEC = 'studeni 2026';
   tr.addEventListener('scroll', function () {
     if (raf) return;
     raf = requestAnimationFrame(function () {
-      raf = 0; var mid = tr.scrollLeft + tr.clientWidth / 2, best = 0, bd = Infinity;
+      raf = 0; var mid = tr.scrollLeft + tr.clientWidth / 2 + off(), best = 0, bd = Infinity;
       ks.forEach(function (k, j) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = j; } });
       set(best);
     });
