@@ -11,6 +11,13 @@
   wrap.className = 'usl-xmas'; wrap.setAttribute('aria-hidden', 'true');
   var bgc = document.createElement('canvas'), snc = document.createElement('canvas');
   wrap.appendChild(bgc); wrap.appendChild(snc);
+  /* ilustrirani vijenci (AI ilustracija, prozirna pozadina) u gornjem desnom i donjem lijevom kutu */
+  ['gd', 'dl'].forEach(function (k) {
+    var im = new Image(); im.className = 'usl-vij usl-vij-' + k; im.alt = ''; im.decoding = 'async';
+    im.src = '/assets/bozic/vijenac.webp?v=1'; im.srcset = '/assets/bozic/vijenac-m.webp?v=1 560w, /assets/bozic/vijenac.webp?v=1 1100w';
+    im.sizes = '(max-width: 800px) 70vw, 46vw';
+    wrap.appendChild(im);
+  });
   sec.insertBefore(wrap, sec.firstChild);
   var bx = bgc.getContext('2d'), sx = snc.getContext('2d');
   if (!bx || !sx) return;
@@ -25,41 +32,6 @@
     g.addColorStop(.55, 'rgba(' + col + ',' + a * .45 + ')');
     g.addColorStop(1, 'rgba(' + col + ',0)');
     c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
-  }
-
-  /* grančica jele s crvenim lišćem i bobicama, kao vijenac u kutu */
-  function grana(c, x, y, len, ang, sc, R) {
-    c.save(); c.translate(x, y); c.rotate(ang); c.scale(sc, sc);
-    c.lineCap = 'round';
-    c.strokeStyle = '#3b2a2a'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * .5, -len * .06, len, len * .04); c.stroke();
-    for (var t = .05; t < 1; t += .028) {
-      var px = len * t, py = -len * .06 * Math.sin(t * Math.PI) + len * .04 * t;
-      var n = 24 + 26 * (1 - Math.abs(t - .45));
-      for (var s = -1; s <= 1; s += 2) {
-        c.strokeStyle = R() < .5 ? '#1aa39b' : (R() < .5 ? '#0d6e78' : '#4fd1c5');
-        c.lineWidth = 2 + R() * 1.4;
-        c.beginPath(); c.moveTo(px, py);
-        c.lineTo(px + n * .55, py + s * n * (.8 + R() * .3)); c.stroke();
-      }
-    }
-    /* crveno lišće */
-    for (var i = 0; i < 5; i++) {
-      var lx = len * (.15 + R() * .8), ly = (R() - .5) * 60;
-      c.save(); c.translate(lx, ly); c.rotate(R() * 6.28);
-      c.fillStyle = R() < .5 ? '#ff3d5a' : '#e01e4b';
-      c.beginPath(); c.ellipse(0, 0, 20 + R() * 10, 7 + R() * 3, 0, 0, 6.28); c.fill();
-      c.strokeStyle = 'rgba(255,190,200,.6)'; c.lineWidth = 1.2;
-      c.beginPath(); c.moveTo(-24, 0); c.lineTo(24, 0); c.stroke();
-      c.restore();
-    }
-    /* bobice */
-    for (var j = 0; j < 9; j++) {
-      var bxp = len * (.2 + R() * .75), byp = (R() - .5) * 46, br = 5 + R() * 4;
-      c.fillStyle = '#c8102e'; c.beginPath(); c.arc(bxp, byp, br, 0, 6.28); c.fill();
-      c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(bxp - br * .35, byp - br * .35, br * .3, 0, 6.28); c.fill();
-    }
-    c.restore();
   }
 
   /* blagdanski sajam u daljini: dva reda kućica s toplim prozorima i lampice između njih */
@@ -130,16 +102,6 @@
     for (var k = 0; k < (mob ? 22 : 40); k++) glow(bx, R() * W, H * (.62 + R() * .36), (mob ? 14 : 22) + R() * (mob ? 30 : 50), R() < .5 ? '255,180,110' : '255,90,150', .25 + R() * .3);
     /* mala svjetla u daljini */
     for (var j = 0; j < (mob ? 60 : 140); j++) glow(bx, R() * W, H * (.55 + R() * .3), 2 + R() * 4, '255,230,170', .8);
-
-    /* grančice u kutovima (kao vijenac), na mobitelu manje */
-    var sc = mob ? .5 : Math.min(1, W / 1440);
-    var RG = rnd(5);
-    grana(bx, W + 20, -10, 300, 2.55, sc, RG);
-    grana(bx, W + 30, 90 * sc, 260, 2.95, sc, RG);
-    grana(bx, W - 140 * sc, -30, 220, 1.95, sc * .9, RG);
-    grana(bx, -30, H + 10, 300, -.55, sc, RG);
-    grana(bx, -20, H - 110 * sc, 240, -.15, sc * .9, RG);
-    if (!mob) grana(bx, W + 30, H + 20, 260, -2.6, sc * .9, RG);
 
     /* lagano zatamnjenje iza naslova da se tekst čita */
     if (!mob) {

@@ -610,7 +610,10 @@ html.bozic .usl-dots i { background: rgba(255,255,255,.4); }
 html.bozic .usl-dots i.on { background: #fff; }
 html.bozic .uk { position: relative; overflow: visible; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,214,140,.5) inset; }
 html.bozic .uk.on { box-shadow: 0 0 0 1px rgba(255,214,140,.9) inset, 0 30px 80px rgba(60,0,30,.45), 0 0 60px rgba(255,190,120,.35); }
-html.bozic .uk::after { content: ""; position: absolute; right: -18px; top: -22px; width: 84px; height: 64px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 64'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M8 40 Q42 30 76 14' stroke='%233b2a2a' stroke-width='2.4' fill='none'/%3E%3Cg stroke='%231aa39b' stroke-width='2'%3E%3Cpath d='M16 38l4-11M16 38l6 9M26 35l4-12M26 35l7 9M36 32l3-12M36 32l7 8M46 28l3-11M46 28l7 8M56 24l2-10M56 24l7 7M66 19l1-9M66 19l7 5'/%3E%3C/g%3E%3C/g%3E%3Cellipse cx='30' cy='22' rx='13' ry='5' transform='rotate(-30 30 22)' fill='%23ff3d5a'/%3E%3Cellipse cx='58' cy='36' rx='12' ry='4.5' transform='rotate(25 58 36)' fill='%23e01e4b'/%3E%3Ccircle cx='40' cy='34' r='5' fill='%23c8102e'/%3E%3Ccircle cx='48' cy='38' r='4.2' fill='%23c8102e'/%3E%3Ccircle cx='44' cy='29' r='3.8' fill='%23c8102e'/%3E%3Ccircle cx='38.5' cy='32.5' r='1.4' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='46.7' cy='36.7' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") no-repeat center / contain; }
+.usl-vij { position: absolute; width: min(46vw, 760px); height: auto; filter: drop-shadow(0 18px 30px rgba(10,20,50,.35)); }
+.usl-vij-gd { top: 0; right: 0; }
+.usl-vij-dl { bottom: 0; left: 0; width: min(30vw, 500px); transform: rotate(180deg); }
+@media (max-width: 800px) { .usl-vij-gd { width: 72vw; top: 40px; } .usl-vij-dl { width: 56vw; } }
 html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
 @media (min-width: 1101px) {
   html.bozic .usl-track { --off: min(11vw, 170px); padding-left: calc(50vw - var(--w) / 2 + var(--off)); padding-right: calc(50vw - var(--w) / 2 - var(--off)); scroll-padding-left: calc(var(--off) * 2); }
@@ -968,7 +971,7 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
   function ucitaj(src) { var s = document.createElement('script'); s.src = src; s.defer = true; document.body.appendChild(s); }
   /* Božićno izdanje usluga (blagdanska pozadina i naslov u sekciji Usluge i cijene), isti termin kao lampice */
-  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=1'); }
+  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=2'); }
   if (!pregled && !(LAMPICE && sezona)) return;
   ucitaj('/assets/js/bingo-bozic.js?v=4');
 })();
