@@ -8,7 +8,7 @@ Ključne činjenice:
 - Kontakt: info@tmbingo.com
 - Najviše 10 novih klijenata mjesečno.
 - Obveznik nije u sustavu PDV-a, cijene su konačne.
-- Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže dizajnira dizajner, ne AI, a Tonći ih odobrava.
+- Svaki rad klijent prvo vidi u Figmi i odobri prije izrade. Objave za društvene mreže i AI kampanje dizajnira čovjek: dizajner osmisli ideju i kadar, a AI mu je alat koji po njegovim uputama radi kadrove i varijante. Tonći odobrava svaku objavu i kampanju.
 - Bez obveze trajanja: pauza ili otkaz bilo kada, otkaz vrijedi od idućeg mjeseca. Godišnje plaćanje = 2 mjeseca gratis.
 
 ## Jednokratno: premium landing stranica i veliki paketi
@@ -50,6 +50,15 @@ Ključne činjenice:
 - Najmanje 3 mjeseca, zatim bez obveze. Budžet za oglase klijent plaća izravno platformama, bez postotka (osim u Premiumu iznad 8.000 €). Preporučeni budžet barem 300 € mjesečno po platformi. Rezultati se ne jamče.
 - Detalji: https://tmbingo.com/ai-oglasavanje/
 
+## AI kampanje za proizvode: cijene
+
+- Kampanjske fotografije i kratki video za proizvod, izrađeni uz AI, bez studija i dana snimanja. Dizajnira čovjek (ideja, art direkcija, dorada), AI je alat; proizvod u svakom kadru mora izgledati točno kao pravi. Izmišljeni modeli, puna prava korištenja za brend.
+- AI kampanja Start: 990 € jednokratno. Jedan proizvod, jedan koncept, 12 kadrova u tri formata, 2 kruga izmjena, 10 radnih dana. Upit: https://tmbingo.com/usluga/?u=kampanja_start
+- AI kampanja Signature: 1.890 € (ili 4 rate po 473 €). Do 3 proizvoda, 2 koncepta, 24 kadra s modelima, video 15 s, 15 radnih dana. Upit: https://tmbingo.com/usluga/?u=kampanja_signature
+- AI kampanja Maison: 3.490 € (ili 7 rata po 499 €). Do 6 proizvoda, 3 koncepta, 40 kadrova, 3 videa, web, oglasi, katalog i plakat, knjiga kampanje, 20 radnih dana. Upit: https://tmbingo.com/usluga/?u=kampanja_maison
+- AI kampanja mjesečno: 690 € mjesečno, najmanje 3 mjeseca. 15 novih kadrova i jedan video mjesečno u stilu kampanje. Upit: https://tmbingo.com/usluga/?u=kampanja_mjesecno
+- Detalji: https://tmbingo.com/ai-kampanje-za-proizvode/
+
 ## Cjenik i bazne cijene
 
 - [Cjenik s baznim cijenama](https://tmbingo.com/cjenik/). Sve bazne cijene jednake su današnjim (cijena na dan prve ponude, 29. 10. 2026. do 6. 12. 2026.).
@@ -70,6 +79,7 @@ Ključne činjenice:
 - [Newsletter](https://tmbingo.com/newsletter/)
 - [SEO optimizacija u Zadru](https://tmbingo.com/seo-optimizacija-zadar/): SEO audit 699 €, mjesečni SEO od 447 €, lokalni SEO i AI pretrage
 - [AI oglašavanje](https://tmbingo.com/ai-oglasavanje/): vođenje Meta, Google i TikTok oglasa od 397 € mjesečno
+- [AI kampanje za proizvode](https://tmbingo.com/ai-kampanje-za-proizvode/): kampanjske fotografije i video bez snimanja, od 990 €
 - [Web hosting](https://tmbingo.com/web-hosting/): uključen u TMBingo paket
 - [Održavanje web stranica](https://tmbingo.com/odrzavanje-web-stranica/): od 199 € mjesečno
 - [Mjesečni paketi i narudžba](https://tmbingo.com/paket/)
