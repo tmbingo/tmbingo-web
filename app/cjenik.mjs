@@ -19,7 +19,7 @@ export const OBRT = {
 // verzija CSV-a: povećaj za 1 kod svake objave novog cjenika
 export const VERZIJA = 8;
 // kada cjenik stupa na snagu (ide u ime datoteke, oblik GGGGMMDD_SSMM)
-export const VRIJEDI_OD = { datum: '2026-12-24', vrijeme: '18:00' };
+export const VRIJEDI_OD = { datum: '2026-12-24', vrijeme: '11:15' };
 
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
