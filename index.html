@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TMBingo · branding, web i marketing za firme iz Hrvatske i svijeta</title>
 <meta name="description" content="Branding, web i marketing za firme iz Zadra: premium landing stranica od 699 €, paket Vidljivost od 2.490 € na rate, web shop s marketingom od 5.490 €, mjesečni paketi od 199 €. Svaki projekt vodi Tonći, 20 godina iskustva.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0a1513">
 <link rel="canonical" href="https://tmbingo.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hr_HR">
@@ -18,6 +18,10 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-400-italic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/lux/hero.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="assets/lux/hero-1024.webp" media="(max-width: 700px)">
 <script type="application/ld+json">
 [
  {
@@ -269,657 +273,476 @@
 ]
 </script>
 <style>
-html, body { margin: 0; }
+/* TMBingo naslovna, luxury stil (24. 12. 2026.): papir, tamnozelena, bronca, Playfair s jednom riječi u kurzivu */
+:root { --paper: #efe9df; --paper2: #e6dfd2; --card: #f4efe7; --ink: #1b1a17; --mute: #5b564d; --green: #0d3f38; --deep: #0a1513; --bronze: #6f5430; --gold: #d9c29a; --line: rgba(27,26,23,.16); --lineL: rgba(244,239,230,.18);
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif; --body: 'Instrument Sans', system-ui, sans-serif; --tech: 'Chakra Petch', ui-monospace, monospace; --gy: 18px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Layout: monochrome editorial on a 12-column grid (in the spirit of esrbespoke.au) — tiny technical
-   uppercase labels in the first columns, large grotesk statements, full-bleed photography, one green accent. */
-:root {
-  --black: #000000;
-  --ink: #0b0b0b;
-  --white: #ffffff;
-  --grey: #d4d4d4;
-  --mid: #757575;
-  --line: rgba(0,0,0,.14);
-  --line-d: rgba(255,255,255,.18);
-  --green: #3faf7f;
-  --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --tech: "Chakra Petch", "Eurostile", "DIN Alternate", ui-monospace, monospace;
-  --mark: "Syne", "Avenir Next", system-ui, sans-serif;
-  --gx: max(16px, env(safe-area-inset-left, 0px));
-  --gy: max(16px, env(safe-area-inset-right, 0px));
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { background: var(--white); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--black); }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--body); background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; font-size: 17px; line-height: 1.55; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lab { font-family: var(--tech); font-weight: 500; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; }
+.lab.b { color: var(--bronze); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+h1 i, h2 i, h3 i { font-style: italic; }
+.rule { width: 56px; height: 1px; background: currentColor; opacity: .5; margin: 22px 0 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--tech); font-weight: 500; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; padding: 18px 30px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.btn.fill { background: var(--green); border-color: var(--green); color: #f4efe6; }
+.btn.fill:hover { background: #12564c; border-color: #12564c; }
+.btn:not(.fill):hover { background: rgba(244,239,230,.12); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.lbl { font: 400 14px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; }
-.lbl.dim { color: var(--mid); }
-.grid {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px;
-  padding-left: var(--gx); padding-right: var(--gy);
-}
-.c1 { grid-column: 1 / span 2; } .c3 { grid-column: 3 / span 4; } .c7 { grid-column: 7 / span 4; } .c11 { grid-column: 11 / span 2; }
-.c7w { grid-column: 7 / -1; } .full { grid-column: 1 / -1; }
-@media (max-width: 800px) {
-  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .c1 { grid-column: 1 / span 3; } .c3 { grid-column: 4 / span 3; } .c7, .c7w { grid-column: 1 / -1; } .c11 { grid-column: 4 / span 3; }
-}
+/* NAV */
+.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; color: #f4efe6; }
+.nav .in { display: flex; align-items: center; justify-content: space-between; height: 92px; padding: 0 56px; }
+.nav .logo img { height: 30px; width: auto; }
+.nav ul { display: flex; gap: 38px; list-style: none; align-items: center; }
+.nav li a { font-family: var(--tech); font-weight: 500; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.nav li a:hover { opacity: .75; }
+.nav .cta a { border: 1px solid rgba(244,239,230,.7); padding: 12px 20px; display: inline-block; }
+.burger { display: none; background: none; border: 1px solid rgba(244,239,230,.7); color: #f4efe6; width: 46px; height: 42px; cursor: pointer; }
+.burger i { display: block; width: 18px; height: 1px; background: currentColor; margin: 5px auto; }
 
-/* Preloader */
-.pre { position: fixed; inset: 0; z-index: 80; background: var(--black); color: var(--white); display: grid; align-content: end; padding: 0 var(--gy) 40px var(--gx); transition: transform .9s cubic-bezier(.77,0,.18,1); }
-.pre.out { transform: translateY(-100%); }
-.pre .row { display: flex; gap: 10vw; margin-bottom: 18px; }
-.pre .mask { overflow: hidden; }
-.pre img { height: clamp(64px, 12vw, 150px); width: auto; transform: translateY(105%); animation: rise .9s .15s cubic-bezier(.2,.8,.2,1) forwards; }
-@keyframes rise { to { transform: translateY(0); } }
-html.no-pre .pre { display: none; }
+/* MENI (mobitel) */
+.menu { position: fixed; inset: 0; z-index: 90; background: var(--deep); color: #f4efe6; padding: 28px 24px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.menu.open { opacity: 1; visibility: visible; }
+.menu .mtop { display: flex; justify-content: space-between; align-items: center; }
+.menu .close { background: none; border: 0; color: inherit; cursor: pointer; }
+.menu .links { display: flex; flex-direction: column; gap: 8px; margin-top: 56px; }
+.menu .links a { font-family: var(--serif); font-size: 40px; line-height: 1.2; }
+.menu .mfoot { margin-top: auto; color: var(--gold); font-size: 11px; }
 
-/* Header */
-.top { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 20; color: var(--white); padding-top: 16px; }
-.top nav ul { display: grid; gap: 2px; }
-.top nav a:hover, .menu a:hover, .top .by:hover { color: var(--green); }
-.top .by { border-bottom: 1px solid currentColor; }
-.burger { justify-self: end; width: 22px; height: 14px; display: grid; align-content: space-between; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
-.burger i { display: block; height: 1.5px; background: currentColor; }
-.chip {
-  position: fixed; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 14px); right: var(--gy);
-  display: flex; gap: 4px; transform: translateY(-160%); transition: transform .5s cubic-bezier(.2,.8,.2,1);
-}
-.chip.on { transform: none; }
-.chip a, .chip button { background: #2b2b2b; color: var(--white); font: 400 12px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; padding: 8px 10px; border: 0; cursor: pointer; display: grid; place-items: center; }
-.chip button { width: 32px; padding: 8px; }
-.chip button span { width: 14px; height: 9px; display: grid; align-content: space-between; }
-.chip button span i { display: block; height: 1.5px; background: currentColor; }
+/* HERO */
+.hero { position: relative; height: max(720px, min(100vh, 920px)); overflow: hidden; background: #2a2116; color: #fbf7f0; }
+.hero picture, .hero .bg { position: absolute; inset: 0; }
+.hero .bg { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero .sh { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,8,.55), rgba(10,10,8,0) 22%), linear-gradient(to right, rgba(10,10,8,0) 45%, rgba(30,22,12,.32) 100%); }
+.hero .txt { position: absolute; right: 72px; top: 50%; transform: translateY(-48%); width: 540px; }
+.hero h1 { font-size: 68px; line-height: 1.04; text-shadow: 0 2px 24px rgba(40,25,10,.35); }
+.hero .txt > p:not(.lab) { font-size: 18px; line-height: 1.6; margin-top: 24px; opacity: .95; text-shadow: 0 1px 12px rgba(40,25,10,.5); }
+.hero .row { display: flex; gap: 16px; margin-top: 36px; align-items: center; flex-wrap: wrap; }
+.hero .meta { position: absolute; left: 56px; right: 56px; bottom: 30px; display: flex; justify-content: center; align-items: center; color: #f4efe6; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.hero .meta ul { display: flex; gap: 64px; list-style: none; opacity: .9; }
+.bpill { display: inline-flex; margin-top: 26px; align-items: center; gap: 14px; background: rgba(244,239,230,.94); color: var(--ink); padding: 8px 22px 8px 8px; border-radius: 999px; border: 0; cursor: pointer; text-align: left; box-shadow: 0 12px 40px rgba(20,12,4,.35); text-shadow: none; font: inherit; transition: transform .3s; }
+.bpill:hover { transform: translateY(-2px); }
+.bpill img { width: 46px; height: 46px; border-radius: 50%; background: #e4ddd0; }
+.bpill b { font-family: var(--serif); font-weight: 400; font-size: 18px; display: block; line-height: 1.1; }
+.bpill small { font-family: var(--tech); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--green); }
+.bpill .on { width: 8px; height: 8px; border-radius: 50%; background: #4fd39a; box-shadow: 0 0 0 4px rgba(79,211,154,.2); margin-left: 6px; }
 
-/* Menu overlay */
-.menu { position: fixed; inset: 0; z-index: 70; background: var(--black); color: var(--white); display: grid; grid-template-rows: auto 1fr auto; padding-block: calc(env(safe-area-inset-top, 0px) + 16px) 24px; clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.77,0,.18,1); }
-.menu.open { clip-path: inset(0 0 0 0); }
-.menu .links { align-self: center; display: grid; gap: 4px; }
-.menu .links a { font: 500 clamp(40px, 7vw, 92px)/1 var(--body); letter-spacing: -.01em; }
-.menu .close { justify-self: end; background: none; border: 0; color: inherit; cursor: pointer; }
+/* UVOD */
+.intro { padding: 140px 0 120px; }
+.intro .g { display: grid; grid-template-columns: 1fr 1.05fr; gap: 96px; align-items: center; }
+.intro .ph { aspect-ratio: 4/5; width: 100%; height: auto; object-fit: cover; }
+.intro h2 { font-size: 60px; line-height: 1.05; }
+.intro p.l { font-size: 18px; color: var(--mute); margin-top: 28px; max-width: 540px; }
+.who { display: flex; gap: 18px; align-items: center; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.who .av { width: 54px; height: 54px; flex: none; border-radius: 50%; background: var(--green); color: #f4efe6; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 26px; }
+.who b { font-family: var(--serif); font-weight: 400; font-size: 22px; display: block; }
+.who a { color: var(--mute); font-size: 10px; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 110px; border-top: 1px solid var(--line); list-style: none; }
+.steps li { padding: 26px 24px 0 0; font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.steps li .lab { display: block; font-size: 12px; letter-spacing: .2em; color: var(--green); margin-bottom: 12px; }
 
-/* Hero */
-.hero { position: relative; background: var(--black); color: var(--white); height: min(100svh, 900px); min-height: 560px; overflow: hidden; }
-.hero .bg { position: absolute; inset: 0; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 65%, rgba(0,0,0,.5) 100%); pointer-events: none; }
-.hero .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; transform: scale(1.08); }
-.hero .bg img.on { opacity: .5; animation: drift 9s linear forwards; }
-@keyframes drift { from { transform: scale(1.12); } to { transform: scale(1.0); } }
-.hero .stage { position: relative; z-index: 2; height: 100%; grid-template-rows: 1fr auto; padding-bottom: 16px; }
-.hero h1 { grid-column: 1 / span 6; align-self: center; font: 700 clamp(34px, 4.2vw, 62px)/1.02 var(--mark); letter-spacing: -.04em; max-width: 16ch; text-wrap: balance; }
-.hero .side { grid-column: 7 / span 3; align-self: center; max-width: 30ch; }
-.hero .foot { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
-.hero .foot > :first-child { grid-column: 1 / span 6; }
-.hero .foot > :last-child { grid-column: 7 / span 6; }
-@media (max-width: 800px) { .top nav { display: none; } .top .burger { grid-column: 6; } .hero h1 { grid-column: 1 / -1; } .hero .side { display: none; } .hero .foot > :first-child { grid-column: 1 / span 3; } .hero .foot > :last-child { grid-column: 4 / span 3; } }
+/* USLUGE */
+.usl { padding: 120px 0; background: var(--paper2); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 56px; }
+.head h2 { font-size: 56px; line-height: 1.05; }
+.head > p { max-width: 380px; color: var(--mute); }
+.ukol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.uk { position: relative; background: var(--paper2); padding: 34px 30px 30px; min-height: 300px; display: flex; flex-direction: column; transition: background .3s; }
+.uk:hover { background: #ece5d9; }
+.uk .lab { color: var(--bronze); font-size: 11px; }
+.uk h3 { font-size: 28px; line-height: 1.12; margin-top: 18px; }
+.uk h3 a::after { content: ""; position: absolute; inset: 0; }
+.uk p { font-size: 15px; color: var(--mute); margin-top: 12px; flex: 1; }
+.uk .pr { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 22px; }
+.uk .pr b { font-family: var(--serif); font-weight: 400; font-size: 26px; white-space: nowrap; }
+.uk .pr small { font-family: var(--tech); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); text-align: right; }
+.uk.img { color: #f6f1e8; justify-content: flex-end; min-height: 420px; grid-column: span 2; overflow: hidden; }
+.uk.img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.uk.img:hover > img { transform: scale(1.04); }
+.uk.img::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(8,10,9,.9), rgba(8,10,9,.35) 55%, rgba(8,10,9,0) 85%); }
+.uk.img > *:not(img) { position: relative; z-index: 2; }
+.uk.img h3 { font-size: 40px; }
+.uk.img p { flex: 0; color: rgba(246,241,232,.84); max-width: 520px; }
+.uk.img .pr small { color: rgba(246,241,232,.82); }
+.uk.img .lab { color: var(--gold); }
+.uk.img .pr { border-color: rgba(246,241,232,.25); }
+.usl .note { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 56px; font-size: 13px; color: var(--mute); }
+.usl .note p:first-child { grid-row: span 2; }
+.usl .note a { text-decoration: underline; text-underline-offset: 2px; }
+.bozic-samo { display: none; }
+.bozic .bozic-samo { display: block; }
+.usl .more { display: flex; gap: 28px; margin-top: 32px; }
+.usl .more a { border-bottom: 1px solid currentColor; padding-bottom: 4px; font-size: 11px; }
 
-/* Intro */
-.intro { padding-block: 16px 64px; row-gap: 160px; }
-.intro .large { grid-column: 1 / -1; }
-.large { font: 500 clamp(26px, 2.8vw, 40px)/1.02 var(--body); letter-spacing: -.01em; text-wrap: pretty; max-width: 60ch; }
-.large .g { color: var(--green); }
-.bingo-head { display: inline-block; width: 1.25em; height: 1.25em; margin: 0 .2em -.24em 0; vertical-align: baseline; transform-origin: 50% 90%; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
-.intro .large:hover .bingo-head { transform: rotate(-8deg); }
-.upoznaj { grid-column: 1 / -1; margin-top: -112px; display: flex; align-items: flex-end; gap: 14px; max-width: 640px; }
-.up-lik { width: 112px; height: auto; flex: none; }
-.up-oblak { position: relative; margin: 0 0 12px; background: #e8f2f1; padding: 12px 16px; font-size: 18px; line-height: 1.35; }
-.up-oblak::before { content: ""; position: absolute; left: -10px; bottom: 14px; border: 10px solid transparent; border-left: 0; border-right-color: #e8f2f1; }
+/* AI KAMPANJE */
+.feat { display: grid; grid-template-columns: 1fr 1fr; min-height: 820px; background: var(--deep); color: #f4efe6; }
+.feat .ph { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.feat .t { padding: 120px 96px; display: flex; flex-direction: column; justify-content: center; }
+.feat h2 { font-size: 64px; line-height: 1.04; }
+.feat p { font-size: 18px; opacity: .82; margin-top: 24px; max-width: 470px; }
+.feat ol { list-style: none; margin-top: 44px; border-top: 1px solid var(--lineL); }
+.feat li { display: grid; grid-template-columns: 60px 1fr auto; padding: 20px 0; border-bottom: 1px solid var(--lineL); align-items: baseline; }
+.feat li b { font-family: var(--tech); font-weight: 400; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+.feat li span { font-family: var(--serif); font-size: 22px; }
+.feat li em { font-style: normal; font-family: var(--tech); font-size: 12px; letter-spacing: .18em; opacity: .85; }
+.feat .btn { margin-top: 44px; align-self: flex-start; }
+
+/* PAKETI */
+.pak { padding: 130px 0; }
+.per { display: inline-flex; border: 1px solid var(--line); margin-bottom: 28px; }
+.per button { background: none; border: 0; padding: 12px 20px; font-family: var(--tech); font-weight: 500; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); cursor: pointer; }
+.per button.on { background: var(--ink); color: #f4efe6; }
+.per span { color: var(--bronze); margin-left: 6px; }
+.per button.on span { color: var(--gold); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); padding: 44px 38px; background: var(--card); transition: transform .4s, box-shadow .4s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(40,30,15,.10); }
+.card.featured { background: var(--green); color: #f4efe6; border-color: var(--green); }
+.card .lab { font-size: 11px; color: var(--bronze); }
+.card.featured .lab { color: var(--gold); }
+.card h3 { font-size: 30px; margin-top: 14px; }
+.card .amt { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; margin-top: 28px; }
+.card small { display: block; font-family: var(--tech); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; margin-top: 10px; }
+.card .sub { margin-top: 24px; font-size: 15px; opacity: .85; }
+.card ul { list-style: none; margin-top: 18px; border-top: 1px solid var(--line); flex: 1; }
+.card.featured ul, .card.featured li { border-color: var(--lineL); }
+.card li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.card .go { margin-top: 26px; font-size: 11px; }
+.slots { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 34px; color: var(--mute); flex-wrap: wrap; }
+.slots .lab { font-size: 11px; }
+.slots .acts { display: flex; gap: 14px; flex-wrap: wrap; }
+.slots .btn:not(.fill) { color: var(--ink); }
+.slots .btn:not(.fill):hover { background: rgba(27,26,23,.05); }
+
+/* BINGO */
+.bng { padding: 0 0 130px; }
+.bng .box { display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(160deg, #e9e1d3, #d9cdb9); overflow: hidden; }
+.bng .st { position: relative; min-height: 640px; background: radial-gradient(ellipse at 50% 40%, rgba(255,250,240,.9), rgba(255,250,240,0) 60%); }
+.bng .plinth { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 380px; height: 170px; background: url(assets/lux/mramor.webp) center/cover; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 -20px 40px rgba(60,40,20,.12); }
+.bng .lik { position: absolute; left: 50%; bottom: 164px; transform: translateX(-50%); width: 340px; height: auto; filter: drop-shadow(0 30px 30px rgba(40,30,15,.28)); background: none; border: 0; padding: 0; cursor: pointer; }
+.bng .lik img { width: 100%; height: auto; }
+.bng .t { padding: 96px 84px; display: flex; flex-direction: column; justify-content: center; }
+.bng h2 { font-size: 56px; line-height: 1.05; }
+.bng p.l { color: var(--mute); margin-top: 22px; max-width: 460px; }
+.upoznaj { margin-top: 32px; max-width: 470px; }
+.up-oblak { background: #f6f1e8; border: 1px solid var(--line); padding: 14px 18px; font-size: 16px; line-height: 1.45; margin-bottom: 14px; }
+.up-oblak::before { content: "Bingo"; display: block; font-family: var(--tech); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--bronze); margin-bottom: 4px; }
 .up-tijelo { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
-.up-forma { display: flex; gap: 8px; flex-wrap: wrap; }
-.up-forma input { font: inherit; font-size: 16px; padding: 9px 12px; border: 0; box-shadow: inset 0 0 0 1px var(--ink); min-width: 0; width: 200px; background: var(--white); color: var(--ink); }
+.up-forma { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.up-forma input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); min-width: 0; width: 190px; background: #fbf8f2; color: var(--ink); }
 .up-forma input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.up-forma .btn, .up-izbor .btn { padding: 12px 18px; font-size: 11px; }
+.up-forma .btn:not(.ghost), .up-izbor .btn { background: var(--green); border-color: var(--green); color: #f4efe6; }
 .up-izbor { display: flex; gap: 8px; }
-.up-promijeni { font: 400 12px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; background: none; border: 0; padding: 0; color: var(--mid); cursor: pointer; text-decoration: underline; }
-@media (max-width: 800px) { .upoznaj { margin-top: -56px; } .up-lik { width: 84px; } .up-oblak { font-size: 16px; } .up-forma input { width: 100%; } }
-@media (max-width: 800px) { .intro { row-gap: 96px; } }
+.up-promijeni { font: 500 11px/1 var(--tech); letter-spacing: .2em; text-transform: uppercase; background: none; border: 0; padding: 0; color: var(--mute); cursor: pointer; text-decoration: underline; }
+.bng .btn { margin-top: 30px; align-self: flex-start; }
 
-/* Full-bleed photos */
-.bleed { position: relative; height: min(80vw, 760px); overflow: hidden; background: #1a1a1a; }
-.bleed img, .bleed video { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
-.bleed .lbl { position: absolute; left: var(--gx); top: 16px; z-index: 2; color: var(--white); background: #000; padding: 2px 6px; }
+/* RADOVI */
+.rad { padding: 0 0 130px; }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px; list-style: none; }
+.cases li:nth-child(3n+2) { margin-top: 70px; }
+.case-img { display: block; overflow: hidden; }
+.case-img img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: top; filter: saturate(.85); transition: transform 1s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.cases a:hover .case-img img { transform: scale(1.03); filter: none; }
+.case-t { display: block; font-family: var(--serif); font-size: 24px; margin-top: 18px; }
+.cases .lab { font-size: 11px; letter-spacing: .22em; color: var(--mute); }
+.clients { margin-top: 90px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+.clients p:last-child { font-family: var(--serif); font-size: 21px; line-height: 1.5; color: var(--mute); }
 
-.blog { padding-block: 120px 40px; }
-.blog .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-bottom: 48px; }
-.blog .head > :first-child { grid-column: 1 / span 6; }
-.blog .head > :last-child { grid-column: 7 / span 4; }
-.blog .posts { grid-column: 7 / -1; border-top: 1px solid var(--line); }
-.blog .posts a { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--line); font: 500 20px/1.25 var(--body); transition: color .2s ease; }
-.blog .posts a:hover { color: var(--green); }
-.blog .posts span { font: 400 12px/1.6 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
-.blog .more { grid-column: 7 / -1; margin-top: 16px; }
-a.u { border-bottom: 1px solid currentColor; }
-a.u:hover { color: var(--green); }
-@media (max-width: 800px) { .blog .head > :first-child { grid-column: 1 / span 3; } .blog .head > :last-child { grid-column: 4 / span 3; } .blog .posts, .blog .more { grid-column: 1 / -1; } .blog .posts a { grid-template-columns: 1fr; gap: 4px; } }
+/* PITANJA */
+.faq { padding: 120px 0; background: var(--paper2); }
+.faq .g { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; }
+.faq h2 { font-size: 52px; line-height: 1.05; }
+.qs details { border-top: 1px solid var(--line); }
+.qs details:last-child { border-bottom: 1px solid var(--line); }
+.qs summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 50px 1fr 24px; align-items: baseline; padding: 24px 0; font-family: var(--serif); font-size: 22px; line-height: 1.25; }
+.qs summary::-webkit-details-marker { display: none; }
+.qs summary::after { content: "+"; font-family: var(--body); font-size: 22px; color: var(--bronze); text-align: right; }
+.qs details[open] summary::after { content: "−"; }
+.qs summary .lbl { font-family: var(--tech); font-size: 11px; letter-spacing: .2em; color: var(--green); }
+.qs p { padding: 0 24px 26px 50px; color: var(--mute); font-size: 16px; }
+.qs a, .blog-mini a { text-decoration: underline; text-underline-offset: 2px; }
+.blog-mini { margin-top: 56px; }
+.blog-mini .lbl { font-family: var(--tech); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--bronze); }
+.posts { list-style: none; margin: 18px 0; }
+.posts li { border-top: 1px solid var(--line); }
+.posts a { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; text-decoration: none; font-size: 15px; }
+.posts span { font-family: var(--tech); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); white-space: nowrap; }
+.blog-mini .u { font-family: var(--tech); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
 
-/* Dark package section */
-.dark { background: var(--black); color: var(--white); }
-.paket { padding-block: 16px 80px; row-gap: 160px; }
-.paket .large { grid-column: 1 / -1; }
-.price { grid-column: 1 / span 6; font: 500 clamp(64px, 9vw, 140px)/.9 var(--body); letter-spacing: -.03em; }
-.price small { display: block; margin-top: 14px; font: 400 14px/1.4 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--mid); }
-.slots { grid-column: 7 / span 6; display: grid; gap: 14px; align-content: end; }
-.plans-l { display: grid; gap: 20px; }
-.per { display: inline-flex; justify-self: start; border: 1px solid var(--line-d); }
-.per button { white-space: nowrap; background: transparent; color: var(--white); border: 0; padding: 10px 12px; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.per button span { color: var(--green); margin-left: 6px; }
-.per button.on { background: var(--white); color: var(--ink); }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.card { border-top: 1px solid var(--line-d); padding-top: 14px; display: grid; gap: 10px; align-content: start; color: var(--white); }
-.card.featured { border-top: 3px solid var(--green); padding-top: 12px; }
-.card em { font-style: normal; color: var(--green); margin-left: 8px; }
-.card .amt { font: 500 clamp(44px, 5vw, 80px)/.9 var(--body); letter-spacing: -.03em; }
-.card .sub { font-size: 18px; }
-.card ul { display: grid; color: var(--mid); }
-.card li { border-top: 1px solid var(--line-d); padding: 7px 0; }
-.card .go { margin-top: 6px; }
-.card:hover .go, .card:hover .amt { color: var(--green); }
-@media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
-@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
-.slot-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 420px; }
-.slot-grid i { aspect-ratio: 1; border: 1px solid var(--line-d); }
-.slot-grid i.taken { background: var(--white); border-color: var(--white); }
-.slot-grid i.free { background: var(--green); border-color: var(--green); }
-@media (max-width: 800px) { .price, .slots { grid-column: 1 / -1; } }
-.paket .slots { grid-column: 1 / -1; }
-.extra { padding-block: 0 120px; row-gap: 80px; }
-.extra > .lbl.c1 { padding-top: 18px; border-top: 1px solid var(--line-d); }
-.extra > .lbl.c3 { padding-top: 18px; }
-.extra .large { grid-column: 1 / -1; }
-.extra .card .amt { font-size: clamp(40px, 4vw, 64px); }
-.extra .card .sub { color: var(--grey); font-size: 16px; line-height: 1.45; }
-.card .bz { font-size: 12px; margin-top: -4px; }
-.card .rt { font-size: 12px; color: var(--green); }
-.extra .rok { border-top: 1px solid var(--line-d); padding-top: 10px; }
-.extra .rok .dim { color: var(--mid); margin-right: 6px; }
-.extra .cards { row-gap: 56px; }
-.extra .note { max-width: 70ch; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
-.extra .note .dim { color: var(--mid); }
+/* ZAVRŠNI POZIV */
+.q { position: relative; height: 620px; color: #f4efe6; overflow: hidden; }
+.q > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.q::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, rgba(6,10,18,.8), rgba(6,10,18,.15)); }
+.q .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.q h2 { font-size: 72px; line-height: 1.03; }
+.q p { max-width: 460px; margin-top: 22px; opacity: .85; }
+.q .mail { font-family: var(--serif); font-size: 30px; margin-top: 28px; }
+.q .acts { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
 
-.list { padding-block: 0 120px; }
-.list > .lbl { grid-column: 1 / span 6; padding-top: 18px; border-top: 1px solid var(--line-d); }
-.list ol { grid-column: 7 / -1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-d); }
-.list li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line-d); font: 500 20px/1.2 var(--body); }
-.list li .lbl { color: var(--mid); font-size: 12px; }
-.list li em { font-style: normal; font: 400 12px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--green); }
-.light .list > .lbl, .light .list ol { border-color: var(--line); }
-.light .list li { border-color: var(--line); }
-@media (max-width: 800px) { .list > .lbl { grid-column: 1 / -1; border-top: 0; } .list ol { grid-column: 1 / -1; margin-top: 12px; } .list li { grid-template-columns: 40px 1fr; } .list li em { grid-column: 2; } }
+/* PODNOŽJE */
+footer { background: var(--deep); color: #e9e3d8; padding: 90px 0 40px; }
+footer .g { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 48px; }
+footer .logo img { height: 34px; width: auto; }
+footer .h5 { font-family: var(--tech); font-weight: 500; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+footer ul { list-style: none; }
+footer li { font-size: 15px; opacity: .82; padding: 4px 0; }
+footer li a:hover { opacity: .7; }
+footer .big { font-family: var(--serif); font-size: 30px; line-height: 1.2; margin-top: 26px; }
+footer .pravno { font-size: 13px; opacity: .6; margin-top: 26px; line-height: 1.7; }
+footer .partner img { height: 44px; width: auto; margin-top: 10px; opacity: .85; }
+footer .bt { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 70px; padding-top: 24px; border-top: 1px solid rgba(233,227,216,.15); opacity: .6; font-size: 10px; }
+footer .bt .links { display: flex; gap: 20px; flex-wrap: wrap; }
 
-/* Work */
-.work { padding-block: 16px 140px; row-gap: 16px; }
-.work .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-bottom: 104px; }
-.work .head > :first-child { grid-column: 1 / span 6; }
-.work .head > :last-child { grid-column: 7 / span 3; }
-.cases { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
-.cases a { display: grid; gap: 6px; text-decoration: none; color: inherit; }
-.case-img { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #eee; margin-bottom: 8px; }
-.case-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-.cases a:hover img { transform: scale(1.04); }
-.case-t { font: 500 20px/1.2 var(--body); }
-.case-t::after { content: " ↗"; color: var(--mid); font-size: .8em; }
-.cases a:hover .case-t { color: var(--green); }
-.cases .lbl { color: var(--mid); }
-.cases a:not([href]) .case-t::after { content: none; }
-.cases a:not([href]):hover .case-t { color: inherit; }
-.projects { grid-column: 7 / -1; margin-top: 64px; border-top: 1px solid var(--line); }
-.projects li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); font: 500 20px/1.2 var(--body); }
-.projects li a { text-decoration: none; }
-.projects li a::after { content: " ↗"; color: var(--mid); font-size: .8em; }
-.projects li a:hover { color: var(--green); }
-.projects li span { font: 400 12px/1.6 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--mid); }
-.clients { grid-column: 1 / span 5; margin-top: 64px; display: grid; gap: 18px; }
-.clients p { font-size: 15px; color: #444; max-width: 46ch; }
-@media (max-width: 800px) { .work .head > :first-child { grid-column: 1 / span 3; } .work .head > :last-child { grid-column: 4 / span 3; } .cases { grid-template-columns: 1fr; gap: 32px; } .projects, .clients { grid-column: 1 / -1; } }
+/* Bingo chat u luxury bojama (gumb i prozor dolaze iz bingo-chat.js) */
+body .bc-oblak { background: var(--green); font-family: var(--body); }
+body .bc-oblak::after { border-top-color: var(--green); }
+body .bc-oblak .bc-makni { color: rgba(244,239,230,.6); }
+body .bc-prozor { background: #fbf8f2; border-color: var(--green); }
+body .bc-glava { background: var(--deep); }
+body .bc-glava b { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+body .bc-glava small { color: var(--gold); }
+body .bc-p.bingo, body .bc-tipka { background: #ece5d9; }
+body .bc-p.korisnik { background: var(--green); }
+body .bc-unos { border-top-color: var(--line); }
+body .bc-unos textarea { background: #fbf8f2; }
+body .bc-unos button { background: var(--green); }
 
-/* FAQ */
-.faq { padding-block: 16px 140px; }
-.faq > .lbl { grid-column: 1 / span 6; }
-.faq .qs { grid-column: 7 / -1; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1fr 20px; gap: 12px; padding-block: 18px; font: 500 20px/1.25 var(--body); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .lbl { color: var(--mid); font-size: 12px; padding-top: 4px; }
-.faq summary::after { content: "+"; font: 400 18px/1 var(--tech); text-align: right; padding-top: 3px; }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { padding: 0 0 22px 68px; color: #444; max-width: 60ch; }
-@media (max-width: 800px) { .faq > .lbl { grid-column: 1 / -1; margin-bottom: 40px; } .faq .qs { grid-column: 1 / -1; } .faq summary { grid-template-columns: 40px 1fr 20px; } .faq details p { padding-left: 52px; } }
+/* ulazak sekcija */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } * { scroll-behavior: auto !important; } }
 
-/* Footer */
-.foot-wrap { border-top: 1px solid var(--line); }
-.ft { padding-block: 16px 16px; row-gap: 40px; }
-.ft .c3 p, .ft .c7 p { line-height: 1.5; }
-.ft .mail { font: 500 clamp(28px, 3.4vw, 48px)/1.05 var(--body); letter-spacing: -.01em; overflow-wrap: anywhere; user-select: all; }
-.ft .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.btn { font: 400 12px/1 var(--tech); letter-spacing: .09em; text-transform: uppercase; padding: 10px 12px; background: var(--ink); color: var(--white); border: 0; cursor: pointer; display: inline-flex; align-items: center; }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.btn:hover { background: var(--green); color: var(--white); box-shadow: none; }
-.btn.light { background: var(--white); color: var(--ink); }
-.btn.ghost.light { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
-.btn.light:hover { background: var(--green); color: var(--white); box-shadow: none; }
-.slots .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.ft dl { margin: 0; display: grid; gap: 18px; }
-.ft dt { color: var(--mid); }
-.ft dd { margin: 4px 0 0; }
-.ft .partner img { height: 34px; width: auto; margin-top: 8px; }
-.giant span { display: inline-block; }
-.giant { grid-column: 1 / -1; font: 800 18vw/.86 var(--mark); letter-spacing: -.06em; color: var(--ink); padding-top: 40px; white-space: nowrap; overflow: hidden; }
-.ft .bottom { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: 12px; }
-.ft .bottom .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.ft .bottom a:hover { color: var(--green); }
-.ft .bottom > :nth-child(1) { grid-column: 1 / span 2; } .ft .bottom > :nth-child(2) { grid-column: 3 / span 4; } .ft .bottom > :nth-child(3) { grid-column: 7 / -1; }
-@media (max-width: 800px) { .ft .bottom > :nth-child(1) { grid-column: 1 / span 3; } .ft .bottom > :nth-child(2) { grid-column: 4 / span 3; } .ft .bottom > :nth-child(3) { grid-column: 1 / -1; } }
-
-/* Hero: rečenica koja se mijenja */
-.hero { background: #050505; }
-.hero::after { display: none; }
-.hero-glow { position: absolute; inset: -20%; background: radial-gradient(38% 45% at 78% 70%, rgba(63,175,127,.28), transparent 70%), radial-gradient(30% 35% at 10% 20%, rgba(63,175,127,.10), transparent 70%); pointer-events: none; }
-.hero h1.h1-big { grid-column: 1 / span 10; max-width: 18ch; align-self: end; font: 500 clamp(44px, 6.4vw, 112px)/.98 var(--body); letter-spacing: -.035em; text-wrap: balance; }
-.hero .stage { grid-template-rows: 1fr auto auto; row-gap: 36px; }
-.hero-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.55) 38%, rgba(5,5,5,0) 70%), linear-gradient(0deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,0) 45%); }
-@media (max-width: 800px) { .hero-shade { background: linear-gradient(0deg, rgba(5,5,5,.96) 0%, rgba(5,5,5,.8) 50%, rgba(5,5,5,.1) 80%); } }
-.hero .side { grid-column: 6 / -1; max-width: none; display: grid; justify-items: start; gap: 22px; }
-.hero .lead { font: 400 clamp(19px, 1.7vw, 27px)/1.35 var(--body); color: #d6d6d6; max-width: 40ch; text-wrap: pretty; }
-.facts { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-/* Hero: tri činjenice + upit */
-.facts li::before { content: "● "; color: var(--green); }
-@media (max-width: 800px) { .hero .stage { grid-template-rows: 1fr auto auto; row-gap: 20px; } .hero h1.h1-big { grid-column: 1 / -1; font-size: clamp(38px, 11vw, 60px); } .hero .lead { font-size: 17px; } .hero .side { display: grid; justify-items: start; grid-column: 1 / -1; align-self: start; gap: 14px; margin-bottom: 8px; } .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; } }
-
-/* Kako radimo: jedan red */
-.steps { list-style: none; margin: -72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); }
-.steps li { padding-top: 12px; font: 500 18px/1.25 var(--body); display: grid; gap: 6px; }
-.steps li .lbl { color: var(--mid); font-size: 12px; }
-@media (max-width: 800px) { .steps { margin-top: -40px; grid-template-columns: 1fr 1fr; row-gap: 20px; } }
-
-/* Usluge i cijene: horizontalni klizač, aktivna kartica u sredini */
-.usl { background: linear-gradient(180deg, #0b0b0b 0%, #1d2a25 45%, #e9efec 100%); color: var(--white); padding-block: 16px; overflow: hidden; height: max(100svh, 640px); display: flex; flex-direction: column; position: relative; }
-.usl > :not(.usl-bg) { position: relative; z-index: 1; }
-.usl-bg { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; margin: 0; pointer-events: none; overflow: hidden; }
-.usl-bg span { font: 700 200px/.9 var(--mark); letter-spacing: -.05em; white-space: nowrap; color: rgba(255,255,255,.07); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
-@media (max-width: 800px) { .usl-bg span { white-space: normal; text-align: center; font-size: 25vw !important; line-height: .88; padding-inline: 8px; overflow-wrap: anywhere; } }
-.usl-bg.mijena span { opacity: 0; transform: translateY(24px); }
-.usl-after { background: #e9efec; padding-block: 8px 72px; }
-.usl-head { align-items: start; row-gap: 12px; flex: none; }
-.usl-head .tabs { grid-column: 3 / -1; }
-.usl-head .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.usl-head .tabs button { background: transparent; color: var(--white); border: 1px solid var(--line-d); padding: 10px 14px; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-.usl-head .tabs button span { color: var(--mid); margin-left: 6px; }
-.usl-head .tabs button:hover { border-color: var(--white); }
-.usl-head .tabs button.on { background: var(--white); color: var(--ink); border-color: var(--white); }
-.usl-head .tabs button.on span { color: var(--green); }
-.usl-track .uk[hidden] { display: none !important; }
-.usl-bar a.u:hover { color: var(--green); }
-@media (max-width: 800px) { .usl-head .tabs { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-bar .c7 { display: none; } .usl-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gy)); padding-right: var(--gy); } .usl-head .tabs button { flex: none; } }
-.usl-track { --w: min(400px, 80vw); display: flex; gap: clamp(32px, 6vw, 96px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50vw - var(--w) / 2); flex: 1 1 auto; min-height: 0; align-items: center; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
-.usl-track::-webkit-scrollbar { display: none; }
-.uk { flex: 0 0 var(--w); height: min(500px, 100%); overflow: hidden; scroll-snap-align: center; background: var(--white); color: var(--ink); padding: 20px 20px 0; display: grid; grid-template-rows: auto 1fr auto auto auto; transform: scale(.9); opacity: .32; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease, box-shadow .5s ease; cursor: pointer; }
-.uk.on { transform: none; opacity: 1; cursor: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
-.uk-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
-.uk-top i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.uk.on .uk-top { color: var(--ink); }
-.uk.on .uk-top i { background: var(--green); }
-.uk h3 { margin: 40px 0 0; font: 500 clamp(32px, 3.4vw, 48px)/1.02 var(--body); letter-spacing: -.02em; text-wrap: balance; }
-.uk h3 a:hover { color: var(--green); }
-.uk-t { align-self: end; margin: 24px 0 0; max-width: 34ch; color: #444; font-size: 16px; line-height: 1.45; }
-.uk-c { display: grid; gap: 4px; margin: 22px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.uk-c b { font: 500 clamp(34px, 3vw, 44px)/1 var(--body); letter-spacing: -.03em; margin-bottom: 6px; }
-.uk-c small { font-size: 11px; }
-.uk-c .rt { color: #23855c; }
-.uk-vise { justify-self: start; margin-bottom: 18px; font-size: 12px; border-bottom: 1px solid currentColor; }
-.uk-vise:hover { color: var(--green); }
-.uk.on { cursor: pointer; }
-.uk-nav { display: grid; grid-template-columns: 1fr 1fr; margin: 0 -20px; border-top: 1px solid var(--line); }
-.uk-nav button { background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; font-size: 12px; color: inherit; padding: 16px 20px; display: flex; justify-content: space-between; cursor: pointer; }
-.uk-nav button + button { border-left: 1px solid var(--line); }
-.uk-nav button:hover { color: var(--green); }
-.uk:not(.on) .uk-nav { visibility: hidden; }
-.usl-bar { flex: none; align-items: center; color: var(--ink); }
-.usl-dots { grid-column: 3 / span 4; display: flex; flex-wrap: wrap; gap: 6px; }
-.usl-dots i { width: 18px; height: 2px; background: rgba(0,0,0,.2); transition: background .3s, width .3s; }
-.usl-dots i.on { width: 36px; background: var(--ink); }
-.usl-note { color: #333; }
-.usl-note .note { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; max-width: 70ch; }
-.usl-note a { border-bottom: 1px solid currentColor; }
-@media (max-width: 800px) { .uk { height: min(480px, 100%); } .usl-dots { grid-column: 3 / -1; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; } .usl-dots i { width: 8px; } .usl-dots i.on { width: 20px; } .usl-note .note { grid-column: 1 / -1; } }
-
-/* BOŽIĆNO IZDANJE USLUGA (html.bozic, 15. 12. do 6. 1. ili ?bozic=1): blagdanska pozadina iz usluge-bozic.js,
-   naslov kolekcije lijevo, kartice desno od naslova (kao izdvojena kolekcija), grančica na kartici */
-.usl > .usl-xmas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.usl-xmas canvas { position: absolute; inset: 0; display: block; }
-.usl-ed, .bozic-samo { display: none; }
-html.bozic .bozic-samo { display: block; }
-html.bozic .usl { background: linear-gradient(180deg, #0b3d75 0%, #1580b8 38%, #7a4f9e 62%, #f0456b 82%, #ff7a59 100%); }
-html.bozic .usl > :not(.usl-bg):not(.usl-xmas):not(.usl-ed) { z-index: 2; }
-html.bozic .usl-bg { display: none; }
-html.bozic .usl-ed { display: grid; position: absolute; z-index: 3; left: var(--gx); top: 50%; transform: translateY(-50%); width: min(30vw, 420px); gap: 14px; color: #fff; text-shadow: 0 2px 24px rgba(4,24,60,.45); }
-.usl-ed .lbl { font-size: 12px; color: #ffe1a8; display: flex; align-items: center; gap: 10px; }
-.usl-ed .lbl::before, .usl-ed .lbl::after { content: ""; height: 1px; background: currentColor; opacity: .6; flex: 1; max-width: 40px; }
-.usl-ed h2 { margin: 0; font: 700 clamp(44px, 4.8vw, 76px)/.92 var(--mark); letter-spacing: -.04em; }
-.usl-ed p { margin: 0; font-size: 16px; line-height: 1.5; max-width: 34ch; }
-.usl-ed .usl-ed-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 6px; }
-.usl-ed .btn-x { background: #fff; color: var(--ink); padding: 12px 18px; border-radius: 999px; font: 500 14px/1 var(--body); text-shadow: none; transition: background .25s, color .25s; }
-.usl-ed .btn-x:hover { background: #ffe1a8; }
-.usl-ed .u { font-size: 12px; border-bottom: 1px solid currentColor; }
-html.bozic .usl-head .tabs button { background: rgba(6,30,70,.28); border-color: rgba(255,255,255,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-html.bozic .usl-head .tabs button.on { background: #fff; }
-html.bozic .usl-head .tabs button span { color: #ffe1a8; }
-html.bozic .usl-head .tabs button.on span { color: #e01e4b; }
-html.bozic .usl-bar, html.bozic .usl-bar a { color: #fff; }
-html.bozic .usl-dots i { background: rgba(255,255,255,.4); }
-html.bozic .usl-dots i.on { background: #fff; }
-html.bozic .uk { position: relative; overflow: visible; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,214,140,.5) inset; }
-html.bozic .uk.on { box-shadow: 0 0 0 1px rgba(255,214,140,.9) inset, 0 30px 80px rgba(60,0,30,.45), 0 0 60px rgba(255,190,120,.35); }
-.usl-vij { position: absolute; width: min(46vw, 760px); height: auto; filter: drop-shadow(0 18px 30px rgba(10,20,50,.35)); }
-.usl-vij-gd { top: 0; right: 0; }
-.usl-vij-dl { bottom: 0; left: 0; width: min(30vw, 500px); transform: rotate(180deg); }
-@media (max-width: 800px) { .usl-vij-gd { width: 72vw; top: 40px; } .usl-vij-dl { width: 56vw; } }
-html.bozic .uk { grid-template-rows: auto auto auto 1fr auto auto auto auto; }
-html.bozic .uk h3 { margin-top: 28px; }
-.uk-pravo { margin-top: 8px; font-size: 11px; color: #b3122f; }
-.uk-dar { margin: -4px 0 14px; justify-self: start; font-size: 11px; color: #fff; background: linear-gradient(90deg, #c8102e, #e8324f); padding: 6px 10px; border-radius: 3px; }
-html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
-@media (min-width: 1101px) {
-  html.bozic .usl-track { --off: min(11vw, 170px); padding-left: calc(50vw - var(--w) / 2 + var(--off)); padding-right: calc(50vw - var(--w) / 2 - var(--off)); scroll-padding-left: calc(var(--off) * 2); }
-  html.bozic .uk.prev-k { opacity: 0; pointer-events: none; }
-}
+/* TABLET */
 @media (max-width: 1100px) {
-  html.bozic .usl-ed { position: static; transform: none; width: auto; padding: 14px var(--gy) 0 var(--gx); gap: 6px; z-index: 2; }
-  html.bozic .usl-ed h2 { font-size: clamp(30px, 8vw, 44px); }
-  html.bozic .usl-ed p, html.bozic .usl-ed .usl-ed-cta { display: none; }
+  .wrap { padding: 0 40px; }
+  .nav ul li:not(.cta) { display: none; }
+  .hero .txt { width: 480px; right: 40px; }
+  .hero h1 { font-size: 56px; }
+  .ukol { grid-template-columns: repeat(2, 1fr); }
+  .feat .t { padding: 90px 56px; }
+  .feat h2 { font-size: 52px; }
+  .bng .t { padding: 72px 48px; }
 }
-@media (prefers-reduced-motion: reduce) { html.bozic .uk.prev-k { transition: none; } }
-
-/* Paketi: tri kartice */
-.paket .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.paket { padding-bottom: 120px; }
-@media (max-width: 1000px) { .paket .cards { grid-template-columns: 1fr; } }
-
-/* Radovi: tri u redu */
-.work .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1000px) { .work .cases { grid-template-columns: 1fr 1fr; } .work .cases > li:nth-child(9) { display: none; } }
-@media (max-width: 560px) { .work .cases { grid-template-columns: 1fr; } .work .cases > li:nth-child(9) { display: block; } }
-
-/* Blog uz pitanja */
-.blog-mini { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: 64px; display: grid; gap: 14px; }
-.blog-mini .posts { border-top: 1px solid var(--line); }
-.blog-mini .posts a { display: grid; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--line); font: 500 17px/1.3 var(--body); }
-.blog-mini .posts a:hover { color: var(--green); }
-.blog-mini .posts span { font: 400 11px/1.6 var(--tech); letter-spacing: .09em; text-transform: uppercase; color: var(--mid); }
-.faq > .lbl { grid-row: 1; }
-.faq .qs { grid-row: 1 / span 2; }
-@media (max-width: 800px) { .blog-mini { grid-column: 1 / -1; grid-row: auto; } .faq .qs { grid-row: auto; } }
-
-/* premium web stranice: scroll sektor */
-.pm { position: relative; height: 320vh; background: var(--black); color: var(--white); }
-.pm-st { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1600px; }
-.pm-glow { position: absolute; inset: -20%; background: radial-gradient(40% 40% at 68% 55%, rgba(63,175,127,.55), rgba(15,59,46,.25) 45%, transparent 70%); transform: scale(var(--g, .6)); opacity: var(--go, .4); will-change: transform, opacity; }
-.pm-copy { position: absolute; left: var(--gx); top: 50%; transform: translateY(-50%); width: min(46vw, 640px); z-index: 3; }
-.pm-copy .lbl { color: var(--green); }
-.pm-copy p.lbl { opacity: 1; margin: 0; }
-.pm-copy h2 { margin: 18px 0 22px; font: 700 clamp(42px, 5.4vw, 92px)/.92 var(--mark); letter-spacing: -.035em; }
-.pm-copy h2 span { display: block; opacity: var(--o, .12); transform: translateY(calc((1 - var(--o, .12)) * 24px)); transition: opacity .2s linear; }
-.pm-copy h2 span:last-child { color: #8fe3bd; }
-.pm-copy p { margin: 0 0 26px; max-width: 40ch; color: #cfd8d4; opacity: var(--po, 0); }
-.pm-copy .pm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; opacity: var(--po, 0); }
-.pm-btn { display: inline-flex; padding: 15px 24px; border-radius: 999px; background: var(--white); color: var(--black); font: 500 14px/1 var(--tech); text-transform: uppercase; letter-spacing: .08em; transition: background .3s, transform .3s; }
-.pm-btn:hover { background: #8fe3bd; color: var(--black); transform: translateY(-2px); }
-.pm-stack { position: absolute; left: 70%; top: 52%; width: min(44vw, 640px); aspect-ratio: 16 / 10; transform-style: preserve-3d; will-change: transform; }
-.pm-pl { position: absolute; inset: 0; border-radius: 12px; will-change: transform; }
-.pm-pl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pm-sky { overflow: hidden; background: linear-gradient(180deg, #0f2333 0%, #2c4660 34%, #c9825a 72%, #f2c28b 100%); box-shadow: 0 40px 100px rgba(0,0,0,.6); }
-.pm-sky i { position: absolute; left: 58%; top: 52%; width: 15%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff6df 0 45%, rgba(255,214,150,.6) 55%, transparent 72%); }
-.pm-txt { display: grid; place-items: center; font: 700 clamp(26px, 4.6vw, 70px)/1 var(--mark); letter-spacing: -.03em; color: #fff; }
-.pm-tag { position: absolute; right: -8px; bottom: -24px; font: 400 11px/1 var(--tech); letter-spacing: .1em; text-transform: uppercase; color: #8fe3bd; opacity: var(--to, 0); white-space: nowrap; }
-@media (max-width: 800px) {
-  .pm { height: 300vh; }
-  .pm-copy { top: auto; bottom: 7svh; transform: none; width: auto; right: var(--gy); }
-  .pm-copy h2 { font-size: clamp(38px, 11vw, 60px); margin: 12px 0 16px; }
-  .pm-copy p { font-size: 16px; margin-bottom: 18px; }
-  .pm-stack { left: 50%; top: 30%; width: 78vw; }
-  .pm-glow { background: radial-gradient(50% 35% at 50% 30%, rgba(63,175,127,.55), rgba(15,59,46,.25) 45%, transparent 70%); }
+/* MOBITEL */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 24px; }
+  .nav .in { padding: 0 20px; height: 72px; }
+  .nav ul { display: none; }
+  .burger { display: block; }
+  .nav .logo img { height: 24px; }
+  .hero { height: max(720px, 100svh); }
+  .hero .bg { object-position: 30% center; }
+  .hero .sh { background: linear-gradient(to bottom, rgba(10,10,8,.45), rgba(10,10,8,0) 25%, rgba(10,10,8,0) 38%, rgba(10,10,8,.84) 100%); }
+  .hero .txt { left: 24px; right: 24px; width: auto; top: max(110px, calc(100svh - 700px)); bottom: auto; transform: none; }
+  .hero .meta { display: none; }
+  .hero h1 { font-size: 42px; }
+  .hero .txt > p:not(.lab) { font-size: 16px; margin-top: 18px; }
+  .hero .row { flex-direction: column; align-items: stretch; margin-top: 26px; gap: 12px; }
+  .hero .meta { left: 24px; right: 24px; bottom: 26px; font-size: 9px; }
+  .hero .meta ul { gap: 18px; }
+  .hero .meta li:nth-child(2) { display: none; }
+  .hero .bpill { display: none; }
+  .hero .meta { justify-content: flex-start; }
+  .intro { padding: 80px 0; }
+  .intro .g { grid-template-columns: 1fr; gap: 44px; }
+  .intro h2 { font-size: 40px; }
+  .steps { grid-template-columns: 1fr; margin-top: 64px; }
+  .steps li { display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .steps li .lab { margin: 0; }
+  .usl, .faq { padding: 80px 0; }
+  .head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+  .head h2, .faq h2 { font-size: 40px; }
+  .ukol { grid-template-columns: 1fr; }
+  .uk { min-height: 0; }
+  .uk.img { grid-column: auto; min-height: 440px; }
+  .uk.img h3 { font-size: 34px; }
+  .usl .note { grid-template-columns: 1fr; }
+  .feat { grid-template-columns: 1fr; }
+  .feat .ph { height: 520px; }
+  .feat .t { padding: 64px 24px; }
+  .feat h2 { font-size: 42px; }
+  .pak { padding: 80px 0; }
+  .cards { grid-template-columns: 1fr; }
+  .card .amt { font-size: 56px; }
+  .slots { flex-direction: column; align-items: stretch; }
+  .slots .btn { width: 100%; }
+  .bng { padding-bottom: 80px; }
+  .bng .wrap { padding: 0; }
+  .bng .box { grid-template-columns: 1fr; }
+  .bng .st { min-height: 460px; }
+  .bng .plinth { width: 260px; height: 120px; }
+  .bng .lik { width: 240px; bottom: 116px; }
+  .bng .t { padding: 56px 24px; }
+  .bng h2 { font-size: 38px; }
+  .rad { padding-bottom: 80px; }
+  .cases { grid-template-columns: 1fr; gap: 44px; }
+  .cases li:nth-child(3n+2) { margin-top: 0; }
+  .clients { grid-template-columns: 1fr; gap: 12px; margin-top: 56px; }
+  .clients p:last-child { font-size: 18px; }
+  .faq .g { grid-template-columns: 1fr; gap: 32px; }
+  .qs summary { font-size: 19px; grid-template-columns: 40px 1fr 20px; }
+  .qs p { padding-left: 40px; padding-right: 0; }
+  .q { height: 600px; }
+  .q h2 { font-size: 44px; }
+  .q .mail { font-size: 24px; }
+  footer .g { grid-template-columns: 1fr 1fr; }
+  footer .g > div:first-child { grid-column: span 2; }
+  footer .bt { flex-direction: column; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pm { height: auto; }
-  .pm-st { position: relative; }
-  .pm-copy h2 span { opacity: 1; transform: none; }
-  .pm-copy p, .pm-copy .pm-row { opacity: 1; }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .pre { display: none; }
-  .hero .bg img.on { animation: none; transform: none; }
-  .menu, .chip, .uk { transition: none; }
-}
 </style>
 </head>
 <body>
 
-<div class="pre" id="pre" aria-hidden="true">
-  <div class="row lbl"><span data-type>TMBingo</span><span data-type>by Studio23k</span></div>
-  <div class="mask"><img src="assets/logo-light.png" alt=""></div>
-</div>
-
-<div class="chip" id="chip"><a href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><button type="button" class="open-menu" aria-label="Otvori izbornik"><span><i></i><i></i></span></button></div>
-
 <div class="menu" id="menu" aria-hidden="true" inert>
-  <div class="grid"><span class="lbl c1">TMBingo</span><span class="lbl c3">Izbornik</span><button class="lbl close c11" type="button" id="closeMenu">Zatvori</button></div>
-  <nav class="grid" aria-label="Izbornik"><div class="links full">
-    <a href="#usluge">Usluge</a><a href="#paket">Paketi</a><a href="#radovi">Radovi</a><a href="/cjenik/">Cjenik</a><a href="/blog/">Blog</a><a href="#kontakt">Kontakt</a><a href="/app/">Prijava</a>
-  </div></nav>
-  <div class="grid"><span class="lbl c1">info@tmbingo.com</span><span class="lbl c3 dim">Bez obveze trajanja · od 199 € / mj</span></div>
+  <div class="mtop"><img src="assets/logo-light.png" alt="TMBingo" width="303" height="96" style="height:26px;width:auto"><button class="lab close" type="button" id="closeMenu">Zatvori</button></div>
+  <nav class="links" aria-label="Izbornik">
+    <a href="#usluge">Usluge</a><a href="/ai-kampanje-za-proizvode/">AI kampanje</a><a href="#paket">Paketi</a><a href="#radovi">Radovi</a><a href="/cjenik/">Cjenik</a><a href="/o-nama/">O nama</a><a href="/blog/">Blog</a><a href="#kontakt">Kontakt</a><a href="/app/">Prijava</a>
+  </nav>
+  <p class="lab mfoot">info@tmbingo.com · bez obveze trajanja</p>
 </div>
 
 <header class="hero" id="vrh">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <canvas class="hero-cv" id="heroCv" aria-hidden="true"></canvas>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="top grid">
-    <a class="lbl c1" href="#vrh">TMBingo</a>
-    <span class="lbl c3">Kreativni tim · <a class="by" href="https://studio23k.eu" target="_blank" rel="noopener">by Studio23k</a></span>
-    <nav class="lbl c7" aria-label="Glavna navigacija"><ul><li><a href="#usluge">Usluge</a></li><li><a href="#radovi">Radovi</a></li><li><a href="/cjenik/">Cjenik</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
-    <button class="burger c11 open-menu" type="button" aria-label="Otvori izbornik"><i></i><i></i></button>
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/lux/hero-1024.webp">
+    <img class="bg" src="assets/lux/hero.webp" alt="Dizajnerica u kamenom ateljeu uz more pregledava ispisani dizajn web stranice" width="1536" height="864" fetchpriority="high">
+  </picture>
+  <div class="sh" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Glavna navigacija"><div class="in">
+    <a class="logo" href="#vrh"><img src="assets/logo-light.png" alt="TMBingo" width="303" height="96"></a>
+    <ul><li><a href="#usluge">Usluge</a></li><li><a href="/ai-kampanje-za-proizvode/">AI kampanje</a></li><li><a href="#radovi">Radovi</a></li><li><a href="/cjenik/">Cjenik</a></li><li><a href="/o-nama/">O nama</a></li><li class="cta"><a href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a></li></ul>
+    <button class="burger open-menu" type="button" aria-label="Otvori izbornik"><i></i><i></i></button>
+  </div></nav>
+  <div class="txt">
+    <p class="lab">TMBingo · kreativni studio</p><div class="rule"></div>
+    <h1 data-ti="Web, brend i dizajn koji &lt;i&gt;podižu&lt;/i&gt; vrijednost tvoje firme." data-vi="Web, brend i dizajn koji &lt;i&gt;podižu&lt;/i&gt; vrijednost Vaše firme.">Web, brend i dizajn koji <i>podižu</i> vrijednost tvoje firme.</h1>
+    <p>Web stranice, trgovine, identiteti i kampanje za firme koje žele izgledati skupo od prvog pogleda. Tonći, s 20 godina iskustva, vodi i odobrava svaki projekt.</p>
+    <div class="row"><a class="btn fill" href="/usluga/"><span data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</span> <span aria-hidden="true">→</span></a><a class="btn" href="#usluge">Usluge i cijene</a></div>
+    <button class="bpill" type="button" data-bingo-chat aria-label="Razgovaraj s Bingom, AI pomoćnikom"><img src="assets/bingo-ai/bingo-ai-glava.webp" alt="" width="46" height="46"><span><b>Pitaj Binga</b><small>AI pomoćnik · 0–24</small></span><span class="on" aria-hidden="true"></span></button>
   </div>
-  <div class="grid stage">
-    <h1 class="h1-big" data-ti="Web, brend i dizajn koji podižu vrijednost tvoje firme." data-vi="Web, brend i dizajn koji podižu vrijednost Vaše firme.">Web, brend i dizajn koji podižu vrijednost tvoje firme.</h1>
-    <div class="side">
-      <p class="lead">TMBingo je kreativni studio iz Zadra. Radimo web stranice, web trgovine, vizualne identitete, tiskovine i društvene mreže za firme, obrte i turizam diljem Hrvatske. Posao rade naši dizajneri i programeri uz AI, a Tonći, s 20 godina iskustva, vodi svaki projekt: s njim se sve dogovara i on odobrava svaki dizajn i kod.</p>
-      <ul class="facts lbl"><li>Ponuda u 24 h</li><li>Bez obveze trajanja</li><li>Plaćanje na rate</li></ul>
-      <a class="btn light" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a>
-    </div>
-    <div class="foot"><span class="lbl">Web od 699 € · paketi od 2.490 € · mjesečno od 199 €</span><a class="lbl" href="#usluge">Usluge i cijene ↓</a></div>
+  <div class="meta">
+    <ul class="lab"><li>Ponuda u 24 h</li><li>Svaki rad prvo vidiš u Figmi</li><li>Plaćanje na rate</li></ul>
   </div>
 </header>
 
 <main>
-  <section class="intro grid" id="tim">
-    <p class="lbl c1" data-scramble>Tim + AI</p>
-    <p class="lbl c3" data-scramble>Tonći · voditelj projekata<br>20 godina iskustva</p>
-    <h2 class="large"><img class="bingo-head" src="assets/bingo-ai/bingo-ai-glava.webp" alt="" width="48" height="48" data-bingo-chat title="Razgovaraj s Bingom">Sve se dogovara s Tonćijem. Dizajn i kod rade kolege uz AI, a Tonći <span class="g">odobrava svaki korak</span>, da sve ide glatko i da klijent bude bez brige.</h2>
-    <div class="upoznaj" id="upoznaj" hidden aria-live="polite">
-      <img class="up-lik" src="assets/bingo-ai/bingo-ai-tipka.svg" alt="" width="112" height="120">
-      <div><p class="up-oblak"></p><div class="up-tijelo"></div></div>
+  <section class="intro" id="tim"><div class="wrap">
+    <div class="g">
+      <img class="ph rv" src="assets/lux/skulptura.webp" alt="Kamena skulptura na postolju od zelenog mramora u mekom svjetlu" width="800" height="1000" loading="lazy">
+      <div class="rv">
+        <p class="lab b">Studio · pristup</p><div class="rule"></div>
+        <h2>Manje, ali <i>bolje.</i><br>Svaki detalj s namjerom.</h2>
+        <p class="l">TMBingo je kreativni studio iz Zadra. Radimo web stranice, web trgovine, vizualne identitete, tiskovine, kampanje i društvene mreže za firme, obrte i turizam iz Hrvatske i svijeta. Posao rade naši dizajneri i programeri uz AI, a Tonći, s 20 godina iskustva, vodi svaki projekt: s njim se sve dogovara i on odobrava svaki dizajn i kod.</p>
+        <p class="l" style="margin-top:14px">Najviše deset novih klijenata mjesečno, kako bi svaki projekt dobio pažnju koju zaslužuje.</p>
+        <div class="who"><div class="av" aria-hidden="true">T</div><div><b>Tonći, voditelj projekata</b><a class="lab" href="/o-nama/">20 godina dizajna i programiranja · o nama →</a></div></div>
+      </div>
     </div>
-    <ol class="steps full" aria-label="Kako radimo">
-      <li><span class="lbl">01</span>Upit e-mailom</li>
-      <li><span class="lbl">02</span>Prijedlog u Figmi</li>
-      <li><span class="lbl">03</span><span data-ti="Tvoje odobrenje" data-vi="Vaše odobrenje">Tvoje odobrenje</span></li>
-      <li><span class="lbl">04</span>Izrada i Tonćijeva provjera</li>
-      <li><span class="lbl">05</span>Objava i održavanje</li>
+    <ol class="steps rv" aria-label="Kako radimo">
+      <li><span class="lab">01</span>Upit e-mailom</li>
+      <li><span class="lab">02</span>Prijedlog u Figmi</li>
+      <li><span class="lab">03</span><span data-ti="Tvoje odobrenje" data-vi="Vaše odobrenje">Tvoje odobrenje</span></li>
+      <li><span class="lab">04</span>Izrada i Tonćijeva provjera</li>
+      <li><span class="lab">05</span>Objava i održavanje</li>
     </ol>
-  </section>
+  </div></section>
 
-  <div class="bleed" aria-hidden="true"><span class="lbl">Studio</span><video data-parallax data-lazyplay muted loop playsinline preload="none" poster="assets/team-2.webp"><source src="assets/studio.mp4" type="video/mp4"></video></div>
-
-  <section class="usl" id="usluge" aria-roledescription="carousel" aria-label="Usluge i cijene">
-    <p class="usl-bg" id="uslBg" aria-hidden="true"><span>Web i paketi</span></p>
-    <div class="usl-head grid" id="cijene">
-      <p class="lbl c1" data-scramble>Usluge i cijene</p>
-      <div class="tabs lbl" role="tablist" aria-label="Kategorije usluga"><button type="button" role="tab" data-k="paketi" aria-selected="true" class="on">Web i paketi <span>4</span></button><button type="button" role="tab" data-k="mreze" aria-selected="false">Mreže, oglasi i SEO <span>3</span></button><button type="button" role="tab" data-k="ostalo" aria-selected="false">Po mjeri i pregled <span>2</span></button></div>
+  <section class="usl" id="usluge" aria-labelledby="usl-n"><div class="wrap" id="cijene">
+    <div class="head rv"><div><p class="lab b">Usluge i cijene</p><div class="rule"></div><h2 id="usl-n">Kolekcija <i>usluga</i></h2></div><p>Jasne cijene od prvog dana. Poslovi od 690 € mogu se platiti na rate, bez kamata i bez obveze trajanja.</p></div>
+    <div class="ukol rv">
+      <article class="uk img"><img src="assets/lux/atelier.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:center 30%"><p class="lab">Premium web · paket</p><h3><a href="/paketi-za-firme/#premium-brend">Premium <i>brend</i></a></h3><p>Sve iz Vidljivosti, s premium scroll stranicom, SEO auditom i 3 mjeseca objava. Za brendove koji prodaju dojam.</p><div class="pr"><b>od 3.990 €</b><small>ili 990 € + 6 rata po 500 €</small></div></article>
+      <article class="uk"><p class="lab">01 · Web</p><h3><a href="/premium-web-stranice/#landing">Premium landing</a></h3><p>Jedna premium stranica za jednu ponudu: slojeviti hero, animacije na skrolanje i obrazac za upit.</p><div class="pr"><b>od 699 €</b><small>oko 2 tjedna</small></div></article>
+      <article class="uk"><p class="lab">02 · Paket</p><h3><a href="/paketi-za-firme/#vidljivost">Vidljivost</a></h3><p>Identitet, web, Google, prvi mjesec oglasa i objave za malu ili srednju firmu.</p><div class="pr"><b>od 2.490 €</b><small>ili 5 rata po 498 €</small></div></article>
+      <article class="uk"><p class="lab">03 · Trgovina</p><h3><a href="/paketi-za-firme/#web-shop-pro">Web shop Pro</a></h3><p>Web trgovina, branding, 3 mjeseca AI oglasa i objava te 3 mjeseca vođenja shopa.</p><div class="pr"><b>od 5.490 €</b><small>1.490 € + 8 rata</small></div></article>
+      <article class="uk"><p class="lab">04 · Google</p><h3><a href="/seo-optimizacija-zadar/">SEO optimizacija</a></h3><p>Google, karta i AI pretrage, s mjesečnim pisanim izvještajem. SEO audit 699 €.</p><div class="pr"><b>od 447 €</b><small>mjesečno</small></div></article>
+      <article class="uk img"><img src="assets/lux/parfem.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:center 40%"><p class="lab">Novo · AI kampanje za proizvode</p><h3><a href="/ai-kampanje-za-proizvode/">Kampanja bez <i>studija</i></a></h3><p>Kampanjske fotografije i video za tvoj proizvod, bez studija, putovanja i dana snimanja.</p><div class="pr"><b>od 990 €</b><small>od 10 radnih dana</small></div></article>
+      <article class="uk img"><img src="assets/lux/jahta.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:center 62%"><p class="lab">Meta · Google · TikTok</p><h3><a href="/ai-oglasavanje/">AI <i>oglašavanje</i></a></h3><p>Kreativa, ciljanje i testiranje oglasa, kreative dizajnira čovjek. Bez postotka na budžet.</p><div class="pr"><b>od 397 €</b><small>mjesečno · min. 3 mjeseca</small></div></article>
+      <article class="uk"><p class="lab">05 · Po mjeri</p><h3><a href="/projekti-po-mjeri/">Projekti po mjeri</a></h3><p>Platforme, veće trgovine, web aplikacije i CRM sustavi. Ponuda nakon pisanog opisa projekta.</p><div class="pr"><b>od 10.000 €</b><small>po ponudi</small></div></article>
+      <article class="uk"><p class="lab">06 · Besplatno</p><h3><a href="/usluga/?u=pregled">Pregled weba</a></h3><p data-ti="Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti." data-vi="Pošaljite adresu weba i dobit ćete 5 konkretnih stvari koje treba popraviti.">Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti.</p><div class="pr"><b>0 €</b><small>u 24 sata</small></div></article>
     </div>
-    <div class="usl-ed" id="uslEd">
-      <p class="lbl">Izdvojena kolekcija</p>
-      <h2>Božićno izdanje</h2>
-      <p data-ti="Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis." data-vi="Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis.">Za blagdane naši paketi nose imena sobova. Tko odabere paket do Sveta tri kralja, uz njega dobiva BOŽIĆNI DAR: 2 mjeseca Start paketa gratis.</p>
-      <div class="usl-ed-cta"><a class="btn-x" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a><a class="u lbl" href="/usluge/">Sve usluge →</a></div>
-    </div>
-    <div class="usl-track" id="uslTrack" tabindex="0" aria-label="Usluge, strelicama lijevo i desno">
-      <div class="uk" data-href="/premium-web-stranice/#landing" data-k="paketi" role="group" aria-roledescription="slide" aria-label="Web i paketi, 1 od 4: Premium landing stranica">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 1 / 4</span></div>
-        <h3><a href="/premium-web-stranice/#landing">Premium landing</a></h3>
-        <p class="uk-t">Jedna premium stranica za jednu ponudu: slojeviti hero, animacije na skrolanje, posebni kadrovi za mobitel i obrazac za upit.</p>
-        <div class="uk-c"><b>od 699 €</b><small class="lbl dim">jednokratno · Rok oko 2 tjedna</small><small class="lbl dim">Bazna cijena od 699 € (9. 12. 2026.)</small></div>
-        <a class="uk-vise lbl" href="/premium-web-stranice/#landing" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/paketi-za-firme/#vidljivost" data-k="paketi" role="group" aria-roledescription="slide" aria-label="Web i paketi, 2 od 4: Vidljivost">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 2 / 4</span></div>
-        <h3><a href="/paketi-za-firme/#vidljivost">Vidljivost</a></h3>
-        <p class="uk-t">Branding, web i marketing za malu ili srednju firmu: identitet, web, Google, prvi mjesec oglasa i objave.</p>
-        <div class="uk-c"><b>od 2.490 €</b><small class="lbl dim">jednokratno · Rok oko 4 tjedna</small><small class="lbl dim">Bazna cijena od 2.490 € (6. 12. 2026.)</small><small class="lbl rt">ili 5 rata po 498 € mjesečno</small></div>
-        <a class="uk-vise lbl" href="/paketi-za-firme/#vidljivost" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/paketi-za-firme/#premium-brend" data-k="paketi" role="group" aria-roledescription="slide" aria-label="Web i paketi, 3 od 4: Premium brend">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 4</span></div>
-        <h3><a href="/paketi-za-firme/#premium-brend">Premium brend</a></h3>
-        <p class="uk-t">Sve iz Vidljivosti, s premium scroll stranicom, SEO auditom i 3 mjeseca objava. Za brendove koji prodaju dojam.</p>
-        <div class="uk-c"><b>od 3.990 €</b><small class="lbl dim">jednokratno · Rok 5 do 6 tjedana</small><small class="lbl dim">Bazna cijena od 3.990 € (6. 12. 2026.)</small><small class="lbl rt">ili 990 € + 6 rata po 500 €</small></div>
-        <a class="uk-vise lbl" href="/paketi-za-firme/#premium-brend" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/paketi-za-firme/#web-shop-pro" data-k="paketi" role="group" aria-roledescription="slide" aria-label="Web i paketi, 4 od 4: Web shop Pro">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 4 / 4</span></div>
-        <h3><a href="/paketi-za-firme/#web-shop-pro">Web shop Pro</a></h3>
-        <p class="uk-t">Web trgovina, branding, 3 mjeseca AI oglasa i objava te 3 mjeseca vođenja shopa.</p>
-        <div class="uk-c"><b>od 5.490 €</b><small class="lbl dim">jednokratno · Rok 6 do 8 tjedana</small><small class="lbl dim">Bazna cijena od 5.490 € (6. 12. 2026.)</small><small class="lbl rt">ili 1.490 € + 8 rata po 500 €</small></div>
-        <a class="uk-vise lbl" href="/paketi-za-firme/#web-shop-pro" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/seo-optimizacija-zadar/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 1 od 3: SEO optimizacija">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 3</span></div>
-        <h3><a href="/seo-optimizacija-zadar/">SEO optimizacija</a></h3>
-        <p class="uk-t">Google, karta i AI pretrage, s mjesečnim pisanim izvještajem. SEO audit 699 €.</p>
-        <div class="uk-c"><b>od 447 €</b><small class="lbl dim">mjesečno · bez obveze trajanja · Rezultati nakon ~3 mjeseca</small><small class="lbl dim">Bazna cijena od 447 € (1. 12. 2026.)</small></div>
-        <a class="uk-vise lbl" href="/seo-optimizacija-zadar/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/ai-oglasavanje/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 2 od 3: AI oglašavanje">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 3</span></div>
-        <h3><a href="/ai-oglasavanje/">AI oglašavanje</a></h3>
-        <p class="uk-t">Meta, Google i TikTok oglasi s AI ciljanjem, kreative dizajnira čovjek. Bez postotka na budžet.</p>
-        <div class="uk-c"><b>od 397 €</b><small class="lbl dim">mjesečno · najmanje 3 mjeseca · postavljanje 349 €</small><small class="lbl dim">Bazna cijena od 397 € (4. 12. 2026.)</small></div>
-        <a class="uk-vise lbl" href="/ai-oglasavanje/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/ai-kampanje-za-proizvode/" data-k="mreze" role="group" aria-roledescription="slide" aria-label="Mreže, oglasi i SEO, 3 od 3: AI kampanje za proizvode">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>Novo · 3 / 3</span></div>
-        <h3><a href="/ai-kampanje-za-proizvode/">AI kampanje za proizvode</a></h3>
-        <p class="uk-t">Kampanjske fotografije i video za tvoj proizvod, bez studija i dana snimanja. Dizajnira čovjek, AI je alat.</p>
-        <div class="uk-c"><b>od 990 €</b><small class="lbl dim">jednokratno · Rok od 10 radnih dana</small><small class="lbl dim">Bazna cijena od 990 € (24. 12. 2026.)</small><small class="lbl rt">Signature i Maison i na rate</small></div>
-        <a class="uk-vise lbl" href="/ai-kampanje-za-proizvode/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/projekti-po-mjeri/" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Po mjeri i pregled, 1 od 2: Projekti po mjeri">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>1 / 2</span></div>
-        <h3><a href="/projekti-po-mjeri/">Projekti po mjeri</a></h3>
-        <p class="uk-t">Platforme, veće trgovine, web aplikacije i CRM sustavi. Ponuda nakon pisanog opisa projekta.</p>
-        <div class="uk-c"><b>od 10.000 €</b><small class="lbl dim">po ponudi · Rok po dogovoru</small></div>
-        <a class="uk-vise lbl" href="/projekti-po-mjeri/" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-      <div class="uk" data-href="/usluga/?u=pregled" data-k="ostalo" role="group" aria-roledescription="slide" aria-label="Po mjeri i pregled, 2 od 2: Pregled weba">
-        <div class="uk-top lbl"><i aria-hidden="true"></i><span>2 / 2</span></div>
-        <h3><a href="/usluga/?u=pregled">Pregled weba</a></h3>
-        <p class="uk-t" data-ti="Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti." data-vi="Pošaljite adresu weba i dobit ćete 5 konkretnih stvari koje treba popraviti.">Pošalji adresu weba i dobiješ 5 konkretnih stvari koje treba popraviti.</p>
-        <div class="uk-c"><b>0 €</b><small class="lbl dim">besplatno · Rok 24 sata</small></div>
-        <a class="uk-vise lbl" href="/usluga/?u=pregled" data-ti="Saznaj više →" data-vi="Saznajte više →">Saznaj više →</a>
-        <div class="uk-nav lbl"><button type="button" data-dir="-1"><span aria-hidden="true">←</span> Prethodna</button><button type="button" data-dir="1">Sljedeća <span aria-hidden="true">→</span></button></div>
-      </div>
-    </div>
-    <div class="usl-bar grid">
-      <p class="lbl c1"><span id="uslNo">01</span> / <span id="uslUk">03</span></p>
-      <div class="usl-dots c3" id="uslDots" aria-hidden="true"></div>
-      <p class="lbl c7"><a class="u" href="/usluge/">Sve usluge →</a> &nbsp; <a class="u" href="/cjenik/">Cjenik →</a></p>
-    </div>
-  </section>
-  <div class="usl-after">
-    <div class="usl-note grid">
-      <div class="note c7w">
+    <p class="more lab"><a href="/usluge/">Sve usluge →</a><a href="/cjenik/">Cjenik →</a></p>
+    <div class="note">
         <p>Cijene su u eurima i konačne. PDV nije obračunat temeljem čl. 90. st. 2. Zakona o porezu na dodanu vrijednost, obrt Studio23k nije u sustavu PDV-a. Bazna (sidrena) cijena je cijena na 10. 9. 2026. ili, za usluge ponuđene kasnije, na dan prve ponude. Sve cijene su i u <a href="/cjenik/">cjeniku</a> i u <a href="/cjenik/cjenik.csv">CSV datoteci</a>.</p>
         <p class="bozic-samo"><b>Božićni dar.</b> Uz pakete Komet (Premium landing), Munja (Vidljivost), Grom (Premium brend) i Rudolf (Web shop Pro) odabrane i potvrđene uplatom predujma ili prve rate do 6. 1. 2027. dobivaš 2 mjeseca Start paketa gratis (8 objava mjesečno i održavanje weba, vrijednost 398 €). Dar se ne mijenja za novac ni popust.</p>
         <p id="rate"><b>Plaćanje na rate.</b> <span data-ti="Velike pakete možeš platiti" data-vi="Velike pakete možete platiti">Velike pakete možeš platiti</span> u mjesečnim ratama od najviše 500 €, bez kamata i bez banke. <a href="/uvjeti.html#rate">Uvjeti</a></p>
-      </div>
     </div>
-  </div>
+  </div></section>
 
-  <section class="pm" id="premium" aria-label="Premium web stranice">
-    <div class="pm-st">
-      <div class="pm-glow" aria-hidden="true"></div>
-      <div class="pm-stack" aria-hidden="true">
-        <div class="pm-pl pm-sky"><i></i></div>
-        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 64 C14 58 22 52 34 56 S56 50 70 58 S96 54 108 60 S136 52 160 60 V100 H0Z" fill="#3a5670" opacity=".85"/></svg><span class="pm-tag">Pozadina</span></div>
-        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 70 H160 V100 H0Z" fill="#1b3446"/><path d="M84 72 h28 M88 76 h20 M92 80 h12" stroke="#ffd9a3" stroke-width=".8" opacity=".7"/><path d="M0 74 C20 64 34 62 52 70 S74 78 80 100 H0Z" fill="#132634"/></svg><span class="pm-tag">Subjekt</span></div>
-        <div class="pm-pl pm-txt">Maestral<span class="pm-tag">Tipografija</span></div>
-        <div class="pm-pl"><svg viewBox="0 0 160 100" preserveAspectRatio="none"><path d="M0 0 C10 18 6 40 14 56 C18 66 10 82 0 100Z" fill="#06100c"/><path d="M160 10 C146 30 154 50 146 70 C142 82 150 92 160 100Z" fill="#06100c"/></svg><span class="pm-tag">Prednji plan</span></div>
-      </div>
-      <div class="pm-copy">
-        <p class="lbl">Novo · Premium web stranice</p>
-        <h2><span>Web koji se</span><span>ne lista.</span><span>Doživljava se.</span></h2>
-        <p>Slojevi, dubina i pokret koji prati skrolanje. Upravo to vidiš na ovom dijelu stranice, samo što cijela stranica može biti ovakva.</p>
-        <div class="pm-row"><a class="pm-btn" href="/premium-web-stranice/" data-ti="Pogledaj premium stranice" data-vi="Pogledajte premium stranice">Pogledaj premium stranice</a><span class="lbl dim">u paketu Premium brend od 3.990 €</span></div>
-      </div>
+  <section class="feat" aria-labelledby="feat-n">
+    <img class="ph" src="assets/lux/parfem.webp" alt="Staklena boca parfema na vapnenačkoj litici iznad mora, AI kampanjska fotografija" width="800" height="1000" loading="lazy">
+    <div class="t rv">
+      <p class="lab" style="color:var(--gold)">Novo · AI kampanje za proizvode</p><div class="rule"></div>
+      <h2 id="feat-n">Ova fotografija <i>nikad</i> nije snimljena.</h2>
+      <p>Tvoj proizvod na litici iznad mora, na jahti ili u ateljeu. Fotorealistične kampanje za web, oglase i mreže, bez studija, putovanja i dana snimanja. Dizajnira čovjek, AI mu je alat.</p>
+      <ol><li><b>01</b><span>Start</span><em>990 €</em></li><li><b>02</b><span>Signature</span><em>1.890 €</em></li><li><b>03</b><span>Maison</span><em>3.490 €</em></li><li><b>04</b><span>Mjesečno, nove kreative</span><em>690 € / mj</em></li></ol>
+      <a class="btn" href="/ai-kampanje-za-proizvode/">Kako nastaje kampanja <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <div class="dark" id="paket">
-    <section class="paket grid">
-      <p class="lbl c1" data-scramble>TMBingo paketi</p>
-      <p class="lbl c3 dim" data-scramble>Bez obveze trajanja.<br>Pauza ili otkaz bilo kada.</p>
-      <h2 class="large" data-ti="[{vok}, ]cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidiš u Figmi." data-vi="[{vok}, ]cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidite u Figmi.">Cijeli kreativni tim za jednu mjesečnu cijenu. Svaki rad prvo vidiš u Figmi.</h2>
-      <div class="plans-l full">
-        <div class="per lbl" role="radiogroup" aria-label="Način plaćanja"><button type="button" data-per="mjesecno" class="on" aria-checked="true" role="radio">Mjesečno</button><button type="button" data-per="godisnje" aria-checked="false" role="radio">Godišnje <span>2 mjeseca gratis</span></button></div>
-        <div class="cards">
-          <a class="card" href="/paket/?p=start" data-p="start"><span class="lbl">Start</span><b class="amt" data-m="199 €" data-g="1.990 €">199 €</b><small class="lbl dim" data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="lbl dim bz" data-m="Bazna cijena 199 € (31. 10. 2026.)" data-g="Bazna cijena 1.990 € (31. 10. 2026.)">Bazna cijena 199 € (31. 10. 2026.)</small><span class="sub">Društvene mreže i održavanje weba</span><ul><li>8 objava mjesečno</li><li>Održavanje postojećeg weba</li><li>Jedan zadatak u isto vrijeme</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
-          <a class="card featured" href="/paket/?p=tmbingo" data-p="tmbingo"><span class="lbl">TMBingo paket <em>Najčešći izbor</em></span><b class="amt" data-m="399 €" data-g="3.990 €">399 €</b><small class="lbl dim" data-m="mjesečno · umjesto 1890 € plaće dizajnera" data-g="godišnje · umjesto 1890 € plaće dizajnera mjesečno">mjesečno · umjesto 1890 € plaće dizajnera</small><small class="lbl dim bz" data-m="Bazna cijena 399 € (29. 10. 2026.)" data-g="Bazna cijena 3.990 € (31. 10. 2026.)">Bazna cijena 399 € (29. 10. 2026.)</small><span class="sub">Web, dizajn i društvene mreže</span><ul><li>Web, hosting i održavanje</li><li>Logo, branding, tiskovine</li><li>Zadaci redom, jedan po jedan</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
-          <a class="card" href="/paket/?p=pro" data-p="pro"><span class="lbl">Pro</span><b class="amt" data-m="749 €" data-g="7.490 €">749 €</b><small class="lbl dim" data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="lbl dim bz" data-m="Bazna cijena 749 € (31. 10. 2026.)" data-g="Bazna cijena 7.490 € (31. 10. 2026.)">Bazna cijena 749 € (31. 10. 2026.)</small><span class="sub">Kad treba više i brže</span><ul><li>Sve iz TMBingo paketa</li><li>Dva zadatka u isto vrijeme</li><li>Prednost i mjesečni plan</li></ul><span class="go lbl" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
-        </div>
-      </div>
-      <div class="slots">
-        <p class="lbl dim" id="slotText">Najviše 10 novih klijenata mjesečno</p>
-        <p class="cta"><a class="btn light" href="/paket/" data-ti="Odaberi paket" data-vi="Odaberite paket">Odaberi paket</a><a class="btn ghost light" href="/app/">Prijava za klijente</a></p>
-      </div>
-    </section>
-  </div>
+  <section class="pak" id="paket" aria-labelledby="pak-n"><div class="wrap">
+    <div class="head rv"><div><p class="lab b">TMBingo paketi</p><div class="rule"></div><h2 id="pak-n">Cijeli kreativni tim,<br><i>jedna</i> mjesečna cijena.</h2></div><p data-ti="Bez obveze trajanja. Pauza ili otkaz bilo kada. Svaki rad prvo vidiš u Figmi." data-vi="Bez obveze trajanja. Pauza ili otkaz bilo kada. Svaki rad prvo vidite u Figmi.">Bez obveze trajanja. Pauza ili otkaz bilo kada. Svaki rad prvo vidiš u Figmi.</p></div>
+    <div class="per" role="radiogroup" aria-label="Način plaćanja"><button type="button" data-per="mjesecno" class="on" aria-checked="true" role="radio">Mjesečno</button><button type="button" data-per="godisnje" aria-checked="false" role="radio">Godišnje <span>2 mjeseca gratis</span></button></div>
+    <div class="cards rv">
+      <a class="card" href="/paket/?p=start" data-p="start"><span class="lab">Mreže i održavanje</span><h3>Start</h3><b class="amt" data-m="199 €" data-g="1.990 €">199 €</b><small data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="bz" data-m="Bazna cijena 199 € (31. 10. 2026.)" data-g="Bazna cijena 1.990 € (31. 10. 2026.)">Bazna cijena 199 € (31. 10. 2026.)</small><span class="sub">Društvene mreže i održavanje weba</span><ul><li>8 objava mjesečno</li><li>Održavanje postojećeg weba</li><li>Jedan zadatak u isto vrijeme</li></ul><span class="go lab" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
+      <a class="card featured" href="/paket/?p=tmbingo" data-p="tmbingo"><span class="lab">Najčešći izbor</span><h3>TMBingo paket</h3><b class="amt" data-m="399 €" data-g="3.990 €">399 €</b><small data-m="mjesečno · umjesto 1890 € plaće dizajnera" data-g="godišnje · umjesto 1890 € plaće dizajnera mjesečno">mjesečno · umjesto 1890 € plaće dizajnera</small><small class="bz" data-m="Bazna cijena 399 € (29. 10. 2026.)" data-g="Bazna cijena 3.990 € (31. 10. 2026.)">Bazna cijena 399 € (29. 10. 2026.)</small><span class="sub">Web, dizajn i društvene mreže</span><ul><li>Web, hosting i održavanje</li><li>Logo, branding, tiskovine</li><li>Zadaci redom, jedan po jedan</li></ul><span class="go lab" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
+      <a class="card" href="/paket/?p=pro" data-p="pro"><span class="lab">Više i brže</span><h3>Pro</h3><b class="amt" data-m="749 €" data-g="7.490 €">749 €</b><small data-m="mjesečno" data-g="godišnje">mjesečno</small><small class="bz" data-m="Bazna cijena 749 € (31. 10. 2026.)" data-g="Bazna cijena 7.490 € (31. 10. 2026.)">Bazna cijena 749 € (31. 10. 2026.)</small><span class="sub">Kad treba više i brže</span><ul><li>Sve iz TMBingo paketa</li><li>Dva zadatka u isto vrijeme</li><li>Prednost i mjesečni plan</li></ul><span class="go lab" data-ti="Odaberi →" data-vi="Odaberite →">Odaberi →</span></a>
+    </div>
+    <div class="slots">
+      <p class="lab" id="slotText">Najviše 10 novih klijenata mjesečno</p>
+      <p class="acts"><a class="btn fill" href="/paket/" data-ti="Odaberi paket" data-vi="Odaberite paket">Odaberi paket</a><a class="btn" href="/app/">Prijava za klijente</a></p>
+    </div>
+  </div></section>
 
-  <section class="work grid" id="radovi">
-    <div class="head"><p class="lbl" data-scramble>Radovi</p><p class="lbl" data-scramble>Izdvojeni projekti</p></div>
+  <section class="bng" id="bingo" aria-labelledby="bng-n"><div class="wrap"><div class="box rv">
+    <div class="st"><div class="plinth" aria-hidden="true"></div><button class="lik" type="button" data-bingo-chat aria-label="Razgovaraj s Bingom"><img src="assets/bingo-ai/bingo-ai-lik.svg" alt="Bingo, AI pomoćnik TMBinga, maše" width="276" height="330" loading="lazy"></button></div>
+    <div class="t">
+      <p class="lab b">Bingo · AI pomoćnik</p><div class="rule"></div>
+      <h2 id="bng-n">Pitanje u ponoć?<br><i>Bingo</i> odgovara.</h2>
+      <p class="l">Bingo zna sve naše usluge, cijene i rokove. Odgovara odmah, u bilo koje doba, uvijek se predstavi kao AI, a svaki upit preuzima Tonći.</p>
+      <div class="upoznaj" id="upoznaj" aria-live="polite"><p class="up-oblak">Pozdrav, ja sam Bingo! Kako se zoveš?</p><div class="up-tijelo"></div></div>
+      <button class="btn fill" type="button" data-bingo-chat>Pitaj Binga <span aria-hidden="true">→</span></button>
+    </div>
+  </div></div></section>
+
+  <section class="rad" id="radovi" aria-labelledby="rad-n"><div class="wrap">
+    <div class="head rv"><div><p class="lab b">Radovi</p><div class="rule"></div><h2 id="rad-n">Izdvojeni <i>projekti</i></h2></div><p>Web stranice, trgovine i identiteti za brendove iz Hrvatske i svijeta. Klikni na projekt i pogledaj ga uživo.</p></div>
     <ul class="cases">
-      <li><a href="https://www.focaccialab.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/focaccia.jpg" alt="Web stranica pekare Focaccia Lab na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Focaccia Lab</span><span class="lbl">Premium web · pekara i sendviči</span></a></li>
-      <li><a href="https://trifortune.net/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/trifortune.jpg" alt="Web trgovina Tri Fortune na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Tri Fortune</span><span class="lbl">Web trgovina · vlastita proizvodnja</span></a></li>
-      <li><a href="https://zdguide.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zdguide.jpg" alt="Turistički portal Zadar Region Guide na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Zadar Region Guide</span><span class="lbl">Portal · događanja i turizam</span></a></li>
-      <li><a href="https://zekitch.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zekitch.jpg" alt="Web stranica ze.kitch na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">ze.kitch</span><span class="lbl">Web · kuhinje i namještaj</span></a></li>
-      <li><a href="https://frida-zadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/frida.jpg" alt="Web stranica Frida na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Frida</span><span class="lbl">Web · upravljanje zgradama</span></a></li>
-      <li><a href="https://antuntun-zadar.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/antuntun.jpg" alt="Web stranica Antuntun na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Antuntun</span><span class="lbl">Identitet · Web</span></a></li>
-      <li><a href="https://dalmaticamobility.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/dalmatica.jpg" alt="Web stranica Dalmatica Mobility na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Dalmatica Mobility</span><span class="lbl">Web · selidbe</span></a></li>
-      <li><a href="https://protexzadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/protex.jpg" alt="Web stranica Protex na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Protex</span><span class="lbl">Web · videonadzor</span></a></li>
-      <li><a href="https://l-design.hr/en/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/ldesign.jpg" alt="Web stranica L-Design na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">L-Design</span><span class="lbl">Web · tapeciranje i nautika</span></a></li>
+      <li><a href="https://www.focaccialab.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/focaccia.jpg" alt="Web stranica pekare Focaccia Lab na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Focaccia Lab</span><span class="lab">Premium web · pekara i sendviči</span></a></li>
+      <li><a href="https://trifortune.net/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/trifortune.jpg" alt="Web trgovina Tri Fortune na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Tri Fortune</span><span class="lab">Web trgovina · vlastita proizvodnja</span></a></li>
+      <li><a href="https://zdguide.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zdguide.jpg" alt="Turistički portal Zadar Region Guide na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Zadar Region Guide</span><span class="lab">Portal · događanja i turizam</span></a></li>
+      <li><a href="https://zekitch.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/zekitch.jpg" alt="Web stranica ze.kitch na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">ze.kitch</span><span class="lab">Web · kuhinje i namještaj</span></a></li>
+      <li><a href="https://frida-zadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/frida.jpg" alt="Web stranica Frida na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Frida</span><span class="lab">Web · upravljanje zgradama</span></a></li>
+      <li><a href="https://antuntun-zadar.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/antuntun.jpg" alt="Web stranica Antuntun na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Antuntun</span><span class="lab">Identitet · Web</span></a></li>
+      <li><a href="https://dalmaticamobility.com/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/dalmatica.jpg" alt="Web stranica Dalmatica Mobility na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Dalmatica Mobility</span><span class="lab">Web · selidbe</span></a></li>
+      <li><a href="https://protexzadar.hr/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/protex.jpg" alt="Web stranica Protex na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">Protex</span><span class="lab">Web · videonadzor</span></a></li>
+      <li><a href="https://l-design.hr/en/" target="_blank" rel="noopener"><span class="case-img"><img src="assets/radovi/ldesign.jpg" alt="Web stranica L-Design na laptopu i mobitelu" width="1200" height="900" loading="lazy"></span><span class="case-t">L-Design</span><span class="lab">Web · tapeciranje i nautika</span></a></li>
     </ul>
     <div class="clients">
-      <p class="lbl dim">Klijenti</p>
+      <p class="lab b">Klijenti</p>
       <p>Focaccia Lab, Tri Fortune, Zadar Region Guide, Zekić Factory (ze.kitch), Frida, Antuntun, Riva Rafting Centar, Zrmanja Adventures, Mićanovi Dvori, DizajnPro, LanaMar, ZadarSub, Goveer, Focx, Skroće, Malta, Lastavica, Protex, SolHome, L-Design, Dalmatica Mobility, Calimero Sport, Rildo, Marco Polo's, Manhatta.</p>
     </div>
-  </section>
+  </div></section>
 
-  <section class="faq grid" id="pitanja">
-    <p class="lbl" data-scramble>Česta pitanja</p>
+  <section class="faq" id="pitanja" aria-labelledby="faq-n"><div class="wrap g">
+    <div><p class="lab b">Česta pitanja</p><div class="rule"></div><h2 id="faq-n">Prije nego <i>pitaš.</i></h2>
+      <div class="blog-mini">
+        <p class="lbl">Blog</p>
+        <ul class="posts">
+        <li><a href="/blog/redizajn-web-stranice/">Redizajn web stranice: 7 znakova da je stari web vrijeme zamijeniti<span>Novo</span></a></li>
+        <li><a href="/blog/koliko-traje-izrada-web-stranice/">Koliko traje izrada web stranice: realan raspored tjedan po tjedan<span>Web</span></a></li>
+        <li><a href="/blog/zasto-ne-radimo-u-wordpressu/">Zašto ne radimo u WordPressu: brži web na HTML-u i vlastitom CMS-u<span>Web</span></a></li>
+        <li><a href="/blog/kako-odabrati-firmu-za-izradu-web-stranice/">Kako odabrati firmu za izradu web stranice: 9 pitanja prije nego platite<span>Web</span></a></li>
+        </ul>
+        <p><a class="u" href="/blog/">Svi članci →</a></p>
+      </div>
+    </div>
     <div class="qs">
       <details><summary><span class="lbl">01</span>Koliko košta izrada web stranice u Zadru?</summary><p>Za jednu ponudu ili kampanju radimo <a href="/premium-web-stranice/#landing">premium landing stranicu</a> od 699 €: jedna stranica do 6 sekcija sa slojevitim herojem i animacijama na skrolanje, gotova za oko 2 tjedna. Cijeli web radimo kao dio paketa, jer web bez brenda i marketinga rijetko donese upite. Paket Vidljivost (vizualni identitet, web, SEO temelj, prvi mjesec oglasa i objave) je od 2.490 €, Premium brend s premium scroll stranicom od 3.990 €, a Web shop Pro s trgovinom, oglasima i vođenjem shopa od 5.490 €. Web, hosting, održavanje i dizajn za mjesečnu cijenu su u TMBingo paketu za 399 € mjesečno, bez obveze trajanja. Usporedba na stranici <a href="/paketi-za-firme/">paketi za firme</a>.</p></details>
       <details><summary><span class="lbl">02</span>Razgovaram li s čovjekom ili s AI-jem?</summary><p>Na početku s AI-jem. Upite, pitanja o paketima i cijenama i prvi dogovor vodi Bingo, naš AI asistent, koji se uvijek predstavi kao AI. Mi ga od milja zovemo AE asistent, jer je AE u Dalmaciji odgovor na sve. Ako ti sve odgovara i želiš dalje u projekt s nama, posao preuzima Tonći, voditelj projekata s 20 godina iskustva. Od tada sve dogovaraš s njim, pisanim putem, a on odobrava svaki dizajn i kod koji rade naši dizajneri i programeri uz pomoć AI-ja.</p></details>
@@ -928,43 +751,31 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
       <details><summary><span class="lbl">05</span>Radite li izradu web stranica samo za Zadar?</summary><p>Sjedište nam je u Zadru i najviše radimo za firme iz Zadra i okolice, ali radimo i za klijente iz cijele Hrvatske, jer se sve dogovara pisanim putem, e-mailom. Više o tome na stranici <a href="/izrada-web-stranica-zadar/">izrada web stranica u Zadru</a>.</p></details>
       <details><summary><span class="lbl">06</span>Što ako mi treba veći projekt?</summary><p>TMBingo je paket za male firme studija Studio23k. Za veće projekte po mjeri, poput web platformi, aplikacija, većih trgovina ili novog brenda, isti tim radi <a href="/projekti-po-mjeri/">projekte po mjeri</a>, s pisanom ponudom za svaki projekt.</p></details>
     </div>
-    <div class="blog-mini">
-      <p class="lbl dim">Blog</p>
-      <ul class="posts">
-        <li><a href="/blog/redizajn-web-stranice/">Redizajn web stranice: 7 znakova da je stari web vrijeme zamijeniti<span>Novo</span></a></li>
-        <li><a href="/blog/koliko-traje-izrada-web-stranice/">Koliko traje izrada web stranice: realan raspored tjedan po tjedan<span>Web</span></a></li>
-        <li><a href="/blog/zasto-ne-radimo-u-wordpressu/">Zašto ne radimo u WordPressu: brži web na HTML-u i vlastitom CMS-u<span>Web</span></a></li>
-        <li><a href="/blog/kako-odabrati-firmu-za-izradu-web-stranice/">Kako odabrati firmu za izradu web stranice: 9 pitanja prije nego platite<span>Web</span></a></li>
-      </ul>
-      <p class="lbl"><a class="u" href="/blog/">Svi članci →</a></p>
+  </div></section>
+
+  <section class="q" aria-labelledby="q-n">
+    <img src="assets/lux/jahta.webp" alt="" width="800" height="1000" loading="lazy">
+    <div class="wrap">
+      <p class="lab" style="color:var(--gold)">Započnimo</p><div class="rule"></div>
+      <h2 id="q-n">Pravi klijenti<br><i>ne dolaze</i> slučajno.</h2>
+      <p data-ti="Opiši što trebaš u par rečenica. Ponuda s cijenom i rokom stiže e-mailom u 24 h." data-vi="Opišite što trebate u par rečenica. Ponuda s cijenom i rokom stiže e-mailom u 24 h.">Opiši što trebaš u par rečenica. Ponuda s cijenom i rokom stiže e-mailom u 24 h.</p>
+      <p class="mail" id="mail">info@tmbingo.com</p>
+      <div class="acts"><a class="btn fill" href="/usluga/"><span data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</span> <span aria-hidden="true">→</span></a><button class="btn" type="button" id="copyMail" data-ti="Kopiraj adresu" data-vi="Kopirajte adresu">Kopiraj adresu</button></div>
     </div>
   </section>
 </main>
 
-<footer class="foot-wrap" id="kontakt">
-  <div class="ft grid">
-    <p class="lbl c1">Kontakt</p>
-    <p class="lbl c3">TMBingo je usluga obrta<br>Studio23k, vl. Tonći Morić<br>OIB 13393375189<br>Jakova Gotovca 18, 23000 Zadar<br>© 2026 TMBingo.</p>
-    <div class="c7w">
-      <p class="lbl dim" data-ti="Opiši što trebaš. Ponuda s cijenom i rokom stiže e-mailom u 24 h." data-vi="Opišite što trebate. Ponuda s cijenom i rokom stiže e-mailom u 24 h.">Opiši što trebaš. Ponuda s cijenom i rokom stiže e-mailom u 24 h.</p>
-      <p class="mail" id="mail">info@tmbingo.com</p>
-      <div class="acts">
-        <a class="btn" href="/usluga/" data-ti="Pošalji upit" data-vi="Pošaljite upit">Pošalji upit</a>
-        <button class="btn ghost" type="button" id="copyMail" data-ti="Kopiraj adresu" data-vi="Kopirajte adresu">Kopiraj adresu</button>
-      </div>
-    </div>
-    <dl class="lbl c3">
-      <div><dt>Odgovor</dt><dd>Ponuda s cijenom i rokom u 24 h</dd></div>
-      <div><dt>Voditelj projekta</dt><dd>Tonći</dd></div>
-    </dl>
-    <dl class="lbl c7">
-      <div><dt>TMBingo by Studio23k</dt><dd><a href="https://studio23k.eu" target="_blank" rel="noopener">Veći projekti: studio23k.eu ↗</a></dd></div>
-      <div class="partner"><dt>Partneri projekta</dt><dd><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide" width="400" height="148" loading="lazy" decoding="async"></a></dd></div>
-    </dl>
-    <p class="giant" aria-hidden="true"><span>tmbingo</span></p>
-    <div class="bottom lbl"><span>simple. unique.</span><span class="dim">Obveznik nije u sustavu PDV-a · bez skrivenih troškova</span><span class="links"><a href="/o-nama/">O nama</a><a href="/cjenik/">Cjenik</a><a href="/cjenik/cjenik.csv">Cjenik (CSV)</a><a href="/blog/">Blog</a><a href="/app/">Prijava za klijente</a><a href="uvjeti.html">Uvjeti</a><a href="privatnost.html">Privatnost</a><a href="kolacici.html">Kolačići</a><a href="#vrh">Natrag na vrh ↑</a></span></div>
+<footer id="kontakt"><div class="wrap">
+  <div class="g">
+    <div><a class="logo" href="#vrh"><img src="assets/logo-light.png" alt="TMBingo" width="303" height="96" loading="lazy"></a><p class="big">Web, brend i dizajn<br>koji <i>podižu</i> vrijednost.</p>
+      <p class="pravno">TMBingo je usluga obrta Studio23k, vl. Tonći Morić<br>OIB 13393375189 · Jakova Gotovca 18, 23000 Zadar<br>Obveznik nije u sustavu PDV-a · bez skrivenih troškova</p></div>
+    <div><p class="h5">Usluge</p><ul><li><a href="/premium-web-stranice/">Premium web stranice</a></li><li><a href="/izrada-web-trgovine/">Web trgovine</a></li><li><a href="/ai-kampanje-za-proizvode/">AI kampanje za proizvode</a></li><li><a href="/ai-oglasavanje/">AI oglašavanje</a></li><li><a href="/seo-optimizacija-zadar/">SEO optimizacija</a></li><li><a href="/paketi-za-firme/">Paketi za firme</a></li></ul></div>
+    <div><p class="h5">Studio</p><ul><li><a href="/o-nama/">O nama</a></li><li><a href="#radovi">Radovi</a></li><li><a href="/cjenik/">Cjenik</a> · <a href="/cjenik/cjenik.csv">CSV</a></li><li><a href="/blog/">Blog</a></li><li><a href="/app/">Prijava za klijente</a></li></ul></div>
+    <div><p class="h5">Kontakt</p><ul><li><a href="mailto:info@tmbingo.com">info@tmbingo.com</a></li><li>Ponuda s cijenom i rokom u 24 h</li><li>Voditelj projekta: Tonći</li><li><a href="https://studio23k.eu" target="_blank" rel="noopener">Veći projekti: studio23k.eu ↗</a></li></ul>
+      <div class="partner"><p class="h5" style="margin:22px 0 0">Partneri projekta</p><a href="https://zdguide.com" target="_blank" rel="noopener"><img src="assets/partner-zdr.png" alt="ZDR guide" width="400" height="148" loading="lazy" decoding="async"></a></div></div>
   </div>
-</footer>
+  <div class="bt lab"><span>© 2026 TMBingo · simple. unique.</span><span class="links"><a href="uvjeti.html">Uvjeti</a><a href="privatnost.html">Privatnost</a><a href="kolacici.html">Kolačići</a><a href="#vrh">Natrag na vrh ↑</a></span></div>
+</div></footer>
 
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/bingo-osoba.js?v=2" defer></script>
@@ -990,8 +801,8 @@ html.bozic .uk .uk-nav { overflow: hidden; border-radius: 0 0 6px 6px; }
   } catch (e) { m = n.getMonth() + 1; d = n.getDate(); }
   var sezona = (m === 12 && d >= 15) || (m === 1 && d <= 6);
   function ucitaj(src) { var s = document.createElement('script'); s.src = src; s.defer = true; document.body.appendChild(s); }
-  /* Božićno izdanje usluga (blagdanska pozadina i naslov u sekciji Usluge i cijene), isti termin kao lampice */
-  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); ucitaj('/assets/js/usluge-bozic.js?v=3'); }
+  /* Božićni dar u napomeni ispod usluga (klasa .bozic), isti termin kao lampice */
+  if (pregled || (USLUGE_BOZIC && sezona)) { document.documentElement.classList.add('bozic'); }
   if (!pregled && !(LAMPICE && sezona)) return;
   ucitaj('/assets/js/bingo-bozic.js?v=4');
 })();
@@ -1003,15 +814,15 @@ var MJESEC = 'studeni 2026';
 
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
 
-  /* slots */
+  /* slobodna mjesta */
   function slots(n, mjesec) {
     var free = Math.max(0, Math.min(10, n));
-    document.querySelectorAll('#slotGrid i').forEach(function (el, i) { el.classList.toggle('taken', i < 10 - free); el.classList.toggle('free', i >= 10 - free); });
     document.getElementById('slotText').textContent = free > 0 ? 'Slobodno za ' + mjesec + ': ' + free + ' od 10' : 'Za ' + mjesec + ' smo popunjeni · lista čekanja';
   }
   slots(SLOBODNA_MJESTA, MJESEC);
+  /* kad je CRM spojen na bazu, broj mjesta se računa iz narudžbi */
+  fetch('/api/narudzba').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && !d.demo) slots(d.slobodno, d.mjesec); }).catch(function () {});
 
   /* paketi: mjesečno ili godišnje (cijene su i u app/paketi.mjs) */
   document.querySelectorAll('.per button').forEach(function (b) {
@@ -1019,54 +830,11 @@ var MJESEC = 'studeni 2026';
       var g = b.dataset.per === 'godisnje';
       document.querySelectorAll('.per button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
       document.querySelectorAll('.cards [data-m]').forEach(function (el) { el.textContent = el.getAttribute(g ? 'data-g' : 'data-m'); });
-      document.querySelectorAll('.cards .card[data-p]').forEach(function (c) {
-        if (c.dataset.p !== 'web') c.href = '/paket/?p=' + c.dataset.p + (g ? '&period=godisnje' : '');
-      });
+      document.querySelectorAll('.cards .card[data-p]').forEach(function (c) { c.href = '/paket/?p=' + c.dataset.p + (g ? '&period=godisnje' : ''); });
     });
   });
-  /* kad je CRM spojen na bazu, broj mjesta se računa iz narudžbi */
-  fetch('/api/narudzba').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && !d.demo) slots(d.slobodno, d.mjesec); }).catch(function () {});
 
-  /* text effects: scramble labels, type the headline */
-  var chars = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
-  function scramble(el) {
-    if (el.dataset.done) return; el.dataset.done = 1;
-    var nodes = []; (function walk(n) { n.childNodes.forEach(function (c) { if (c.nodeType === 3) nodes.push([c, c.textContent]); else walk(c); }); })(el);
-    var t0 = performance.now(), dur = 700;
-    (function frame(t) {
-      var p = Math.min(1, (t - t0) / dur);
-      nodes.forEach(function (pair) {
-        var s = pair[1], n = Math.floor(s.length * p), out = s.slice(0, n);
-        for (var i = n; i < s.length; i++) out += /\s/.test(s[i]) ? s[i] : (i < n + 4 ? chars[(Math.random() * chars.length) | 0] : '');
-        pair[0].textContent = out;
-      });
-      if (p < 1) requestAnimationFrame(frame);
-    })(t0);
-  }
-  function type(el, speed) {
-    var full = el.textContent; el.textContent = ''; var i = 0;
-    (function step() { el.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(step, speed); })();
-  }
-
-  /* preloader */
-  var pre = document.getElementById('pre');
-  function startPage() {
-  }
-  if (reduce) { root.classList.add('no-pre'); }
-  else {
-    pre.querySelectorAll('[data-type]').forEach(function (el) { scramble(el); });
-    setTimeout(function () { pre.classList.add('out'); setTimeout(startPage, 250); }, 1300);
-  }
-
-  /* labels scramble on enter */
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('[data-scramble]').forEach(function (el) { io.observe(el); });
-  }
-
-
-
-  /* smooth scroll */
+  /* mekano skrolanje */
   var lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new Lenis({ lerp: 0.09 });
@@ -1080,7 +848,7 @@ var MJESEC = 'studeni 2026';
     });
   });
 
-  /* menu */
+  /* izbornik na mobitelu */
   var menu = document.getElementById('menu');
   function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); menu.inert = false; if (lenis) lenis.stop(); }
   function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); menu.inert = true; if (lenis) lenis.start(); }
@@ -1088,209 +856,20 @@ var MJESEC = 'studeni 2026';
   document.getElementById('closeMenu').addEventListener('click', closeMenu);
   addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
-  /* scroll-driven: sticky chip, services highlight, parallax */
-  var chip = document.getElementById('chip'), hero = document.querySelector('.hero');
-  var par = document.querySelectorAll('[data-parallax]');
-  function onScroll() {
-    var vh = innerHeight;
-    chip.classList.toggle('on', hero.getBoundingClientRect().bottom < 60);
-    if (!reduce) par.forEach(function (im) { var r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; var p = (r.top + r.height / 2 - vh / 2) / vh; im.style.transform = 'translate3d(0,' + (p * -8) + '%,0)'; });
-  }
-  /* fit the giant footer wordmark to the row width */
-  var giant = document.querySelector('.giant');
-  var gspan = giant.querySelector('span');
-  function fitGiant() { giant.style.fontSize = '100px'; var w = giant.clientWidth, sw = gspan.getBoundingClientRect().width; if (sw) giant.style.fontSize = Math.floor(100 * w / sw * 0.99) + 'px'; }
-  fitGiant(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGiant); addEventListener('resize', fitGiant);
-
-  /* studio video: plays only while on screen, never with reduced motion (the poster stays) */
-  var vids = document.querySelectorAll('video[data-lazyplay]');
+  /* sekcije lagano ulaze na skrolanje */
+  var rv = document.querySelectorAll('.rv');
   if (!reduce && 'IntersectionObserver' in window) {
-    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } else e.target.pause(); }); }, { rootMargin: '200px 0px' });
-    vids.forEach(function (v) { vio.observe(v); });
-  }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
 
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-
-  /* copy */
+  /* kopiraj adresu */
   document.getElementById('copyMail').addEventListener('click', function () {
     var btn = this, txt = document.getElementById('mail');
     var done = function () { btn.textContent = 'Kopirano'; setTimeout(function () { btn.textContent = document.documentElement.dataset.oblik === 'vi' ? 'Kopirajte adresu' : 'Kopiraj adresu'; }, 1600); };
     var fallback = function () { var r = document.createRange(); r.selectNodeContents(txt); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     try { navigator.clipboard.writeText(txt.textContent).then(done, fallback); } catch (err) { fallback(); }
   });
-})();
-</script>
-<script>
-(function () {
-  var pm = document.getElementById('premium'); if (!pm) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var st = pm.querySelector('.pm-st'), stack = pm.querySelector('.pm-stack'), pls = pm.querySelectorAll('.pm-pl'), spans = pm.querySelectorAll('.pm-copy h2 span'), glow = pm.querySelector('.pm-glow');
-  var c = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sg = function (p, a, b) { return c((p - a) / (b - a)); }, e = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var last = -1;
-  function tick() {
-    var r = pm.getBoundingClientRect(), span = pm.offsetHeight - innerHeight;
-    if (r.bottom > 0 && r.top < innerHeight) {
-      var p = c(-r.top / span);
-      if (p !== last) {
-        last = p;
-        var mob = innerWidth <= 800, ex = e(sg(p, .12, .55)), tilt = e(sg(p, .05, .45));
-        stack.style.transform = 'translate(-50%,-50%) rotateX(' + (tilt * 55) + 'deg) rotateZ(' + (tilt * (-22 + 30 * p)) + 'deg) scale(' + (1 - tilt * .15) + ')';
-        for (var i = 0; i < pls.length; i++) {
-          pls[i].style.transform = 'translate3d(0,0,' + ((i - 2) * (mob ? 55 : 90) * ex) + 'px)';
-          if (i) { pls[i].style.boxShadow = 'inset 0 0 0 1px rgba(143,227,189,' + (ex * .45).toFixed(3) + ')'; pls[i].style.background = i === 3 ? 'rgba(143,227,189,' + (ex * .05).toFixed(3) + ')' : ''; }
-          pls[i].style.setProperty('--to', sg(p, .45 + i * .05, .5 + i * .05).toFixed(3));
-        }
-        for (var j = 0; j < spans.length; j++) spans[j].style.setProperty('--o', (.12 + .88 * sg(p, .1 + j * .14, .22 + j * .14)).toFixed(3));
-        pm.style.setProperty('--po', sg(p, .55, .7).toFixed(3));
-        glow.style.setProperty('--g', (.6 + .6 * p).toFixed(3)); glow.style.setProperty('--go', (.35 + .5 * sg(p, 0, .6)).toFixed(3));
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
-<script>
-/* USLUGE I CIJENE: kategorije + klizač kartica (aktivna u sredini, Prethodna / Sljedeća, strelice, povlačenje) */
-(function () {
-  var tr = document.getElementById('uslTrack'); if (!tr) return;
-  var all = [].slice.call(tr.querySelectorAll('.uk')), ks = [], no = document.getElementById('uslNo'), uk = document.getElementById('uslUk'), dots = document.getElementById('uslDots');
-  var tabs = document.querySelectorAll('.usl-head .tabs [data-k]');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, cur = -1, ds = [];
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  /* pomak aktivne kartice udesno (božićno izdanje na desktopu: naslov kolekcije lijevo) */
-  function off() { var p = parseFloat(getComputedStyle(tr).scrollPaddingLeft); return p > 0 ? p / 2 : 0; }
-  function set(i) {
-    if (i === cur) return; cur = i;
-    ks.forEach(function (k, j) { k.classList.toggle('on', j === i); k.classList.toggle('prev-k', j < i); k.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = j === i ? 0 : -1; }); });
-    ds.forEach(function (d, j) { d.classList.toggle('on', j === i); });
-    no.textContent = pad(i + 1);
-  }
-  function go(i, instant) {
-    i = Math.max(0, Math.min(ks.length - 1, i));
-    var k = ks[i]; tr.scrollTo({ left: k.offsetLeft - (tr.clientWidth - k.offsetWidth) / 2 - off(), behavior: reduce || instant ? 'auto' : 'smooth' });
-    set(i);
-  }
-  var bg = document.getElementById('uslBg'), bgs = bg.querySelector('span'), bgT = 0;
-  function fitBg() { if (innerWidth <= 800) return; bgs.style.fontSize = '200px'; var w = bg.clientWidth * .94, sw = bgs.getBoundingClientRect().width, h = bg.clientHeight * .42; if (sw) bgs.style.fontSize = Math.min(Math.floor(200 * w / sw), Math.floor(h / .9)) + 'px'; }
-  addEventListener('resize', fitBg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBg);
-  function bgText(t) {
-    if (bgs.textContent === t) { fitBg(); return; }
-    clearTimeout(bgT); bg.classList.add('mijena');
-    bgT = setTimeout(function () { bgs.textContent = t; fitBg(); bg.classList.remove('mijena'); }, reduce ? 0 : 300);
-  }
-  function kat(name) {
-    tabs.forEach(function (t) { if (t.dataset.k === name) bgText(t.firstChild.textContent.trim()); });
-    tabs.forEach(function (t) { var on = t.dataset.k === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
-    ks = all.filter(function (k) { var on = k.dataset.k === name; k.hidden = !on; k.classList.remove('on'); return on; });
-    dots.innerHTML = ''; ks.forEach(function () { dots.appendChild(document.createElement('i')); }); ds = [].slice.call(dots.children);
-    uk.textContent = pad(ks.length); cur = -1; go(0, true);
-  }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { kat(t.dataset.k); }); });
-  var raf = 0;
-  tr.addEventListener('scroll', function () {
-    if (raf) return;
-    raf = requestAnimationFrame(function () {
-      raf = 0; var mid = tr.scrollLeft + tr.clientWidth / 2 + off(), best = 0, bd = Infinity;
-      ks.forEach(function (k, j) { var d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = j; } });
-      set(best);
-    });
-  }, { passive: true });
-  tr.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-dir]'); if (b) { go(cur + +b.dataset.dir); return; }
-    var k = e.target.closest('.uk'); if (!k) return;
-    if (k.classList.contains('on')) { if (!e.target.closest('a') && k.dataset.href) location.href = k.dataset.href; return; }
-    e.preventDefault(); go(ks.indexOf(k));
-  });
-  tr.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-  });
-  /* povlačenje mišem na desktopu (dodir i trackpad rade sami) */
-  var down = false, sx = 0, sl = 0, moved = false;
-  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; tr.style.scrollSnapType = 'none'; });
-  addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; tr.scrollLeft = sl - dx; });
-  addEventListener('pointerup', function () { if (!down) return; down = false; tr.style.scrollSnapType = ''; go(cur); });
-  tr.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-  kat(tabs[0].dataset.k);
-})();
-</script>
-<script>
-/* HERO POZADINA: slojevi "stranica" (okviri weba, kartice, logotip) lebde u dubini,
-   prate miš i razmiču se na skrolanje, kao premium scroll stranice. Bez animacije uz smanjeno kretanje. */
-(function () {
-  var cv = document.getElementById('heroCv'); if (!cv || !cv.getContext) return;
-  var hero = cv.parentNode, ctx = cv.getContext('2d');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, dpr = 1, mob = false, mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now();
-  var vrste = ['web', 'web', 'kartica', 'mob', 'logo', 'web', 'kartica', 'mob', 'web', 'kartica', 'logo', 'web', 'mob', 'kartica'];
-  var P = vrste.map(function (v, i) {
-    var z = .25 + (i % 7) / 7 * .75;
-    return { v: v, z: z, x: Math.random(), y: Math.random(), f: Math.random() * 6.28, r: (Math.random() - .5) * .18, s: .6 + Math.random() * .5 };
-  });
-  P.sort(function (a, b) { return a.z - b.z; });
-  function size() {
-    var r = hero.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-    W = r.width; H = r.height; mob = W <= 800;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-  function crtaj(p, w, h, a) {
-    var g = 'rgba(143,227,189,', line = g + (a * .55) + ')', soft = g + (a * .16) + ')';
-    ctx.lineWidth = 1;
-    ctx.fillStyle = 'rgba(14,32,25,' + (a * .55) + ')'; ctx.strokeStyle = line;
-    if (p.v === 'logo') {
-      ctx.beginPath(); ctx.arc(0, 0, w * .22, 0, 6.283); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, w * .12, 0, 6.283); ctx.strokeStyle = soft; ctx.stroke(); return;
-    }
-    rr(-w / 2, -h / 2, w, h, Math.min(10, w * .04)); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = soft;
-    if (p.v === 'web') {
-      ctx.fillRect(-w / 2 + 10, -h / 2 + 10, w * .18, 5);
-      for (var i = 0; i < 3; i++) ctx.fillRect(w / 2 - 10 - (i + 1) * w * .09, -h / 2 + 10, w * .06, 5);
-      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .22, w * .5, h * .07);
-      ctx.fillRect(-w / 2 + 10, -h / 2 + h * .34, w * .36, h * .035);
-      ctx.fillStyle = g + (a * .28) + ')'; ctx.fillRect(-w / 2 + 10, -h / 2 + h * .45, w * .16, h * .07);
-      ctx.fillStyle = soft; rr(w * .06, -h / 2 + h * .2, w * .38, h * .42, 6); ctx.fill();
-      for (var k = 0; k < 3; k++) ctx.fillRect(-w / 2 + 10 + k * (w - 20) / 3, h * .2, (w - 20) / 3 - 8, h * .22);
-    } else if (p.v === 'mob') {
-      ctx.fillRect(-w * .3, -h / 2 + 10, w * .6, 4);
-      rr(-w / 2 + 8, -h / 2 + 24, w - 16, h * .36, 5); ctx.fill();
-      for (var j = 0; j < 4; j++) ctx.fillRect(-w / 2 + 8, -h / 2 + h * .48 + j * h * .08, (w - 16) * (j % 2 ? .6 : .9), 4);
-    } else {
-      ctx.fillStyle = g + (a * .3) + ')'; ctx.fillRect(-w / 2 + 12, -h / 2 + 12, 8, 8);
-      ctx.fillStyle = soft; ctx.fillRect(-w / 2 + 12, -h / 2 + h * .35, w * .6, 7); ctx.fillRect(-w / 2 + 12, -h / 2 + h * .5, w * .4, 5);
-      ctx.fillStyle = g + (a * .45) + ')'; ctx.font = '500 ' + Math.round(h * .2) + 'px "Instrument Sans", sans-serif'; ctx.fillText('€', -w / 2 + 12, h / 2 - 12);
-    }
-  }
-  function frame(now) {
-    if (!vis) return;
-    var t = (now - t0) / 1000;
-    tx += (mx - tx) * .05; ty += (my - ty) * .05;
-    var sc = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / H));
-    ctx.clearRect(0, 0, W, H);
-    var cx = mob ? W * .5 : W * .7, cy = mob ? H * .28 : H * .46, sw = mob ? W * .9 : W * .58, sh = mob ? H * .42 : H * .9;
-    P.forEach(function (p) {
-      var base = mob ? 110 : 190, w = base * p.s * (.55 + p.z * .75);
-      var h = p.v === 'mob' ? w * 1.9 : p.v === 'kartica' ? w * .8 : p.v === 'logo' ? w : w * .62;
-      if (p.v === 'mob') w *= .5;
-      var drift = reduce ? 0 : t * (4 + p.z * 10);
-      var yy = ((p.y * sh - drift) % sh + sh) % sh - sh / 2;
-      var x = cx + (p.x - .5) * sw + tx * 40 * p.z, y = cy + yy + ty * 30 * p.z;
-      x += (p.x - .5) * sc * 380 * p.z; y -= sc * 260 * p.z;
-      var a = (.25 + p.z * .75) * (1 - sc * .6);
-      var edge = Math.min(1, (yy + sh / 2) / 90, (sh / 2 - yy) / 90); a *= Math.max(0, edge);
-      if (!mob) { var fy = Math.min(1, Math.max(0, (y - H * .55) / (H * .25))); a *= 1 - fy * .75; }
-      ctx.save(); ctx.translate(x, y); ctx.rotate(p.r + (reduce ? 0 : Math.sin(t * .4 + p.f) * .04));
-      crtaj(p, w, h, a); ctx.restore();
-    });
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  size(); addEventListener('resize', function () { size(); if (reduce) frame(performance.now()); });
-  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !vis) { vis = true; requestAnimationFrame(frame); } vis = v; }).observe(hero);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {});
-  requestAnimationFrame(frame);
 })();
 </script>
 <script src="/assets/js/pristanak.js?v=1" defer></script>
