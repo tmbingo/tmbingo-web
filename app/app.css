@@ -249,3 +249,25 @@ textarea.input { min-height: 140px; resize: vertical; border: 1px solid var(--li
 
 /* Plaćanje na rate */
 .rt { color: #1f7a52; margin-top: 4px; }
+
+/* Luxury stil (24. 12. 2026.): iste boje i naslovi kao naslovna. */
+:root {
+  --black: #0a1513; --ink: #1b1a17; --white: #f4efe6; --paper: #e6dfd2; --grey: #d8d0c2; --mid: #6b655b;
+  --line: rgba(27,26,23,.16); --green: #0d3f38; --gold: #d9c29a; --bronze: #6f5430;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif; --mark: var(--serif);
+}
+body { background: #efe9df; -webkit-font-smoothing: antialiased; }
+.lbl { font-weight: 500; letter-spacing: .16em; }
+.head h1, .login h1 { font-weight: 400; letter-spacing: -.015em; }
+.stat b, .big, .plan .iznos { font-weight: 400; letter-spacing: -.01em; }
+.bar nav a { color: rgba(244,239,230,.6); }
+.bar .me span { color: rgba(244,239,230,.6); }
+.bar button:hover { color: var(--gold); }
+.btn { letter-spacing: .2em; padding: 15px 20px; background: var(--green); }
+.btn:hover { background: var(--ink); }
+.btn.green { background: var(--green); }
+.drop:hover, .drop.over { background: #e6dfd2; }
+.steps li.now::before { box-shadow: 0 0 0 4px rgba(13,63,56,.18); }
+.plan { background: #f4efe7; }
+.plan .badge, .plan li::before { color: var(--bronze); }
+.plan.top { border-top-color: var(--bronze); }
