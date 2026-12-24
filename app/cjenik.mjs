@@ -17,15 +17,16 @@ export const OBRT = {
 };
 
 // verzija CSV-a: povećaj za 1 kod svake objave novog cjenika
-export const VERZIJA = 7;
+export const VERZIJA = 8;
 // kada cjenik stupa na snagu (ide u ime datoteke, oblik GGGGMMDD_SSMM)
-export const VRIJEDI_OD = { datum: '2026-12-09', vrijeme: '18:00' };
+export const VRIJEDI_OD = { datum: '2026-12-24', vrijeme: '18:00' };
 
 export const GRUPE = {
   paketi: 'TMBingo paketi (bez obveze trajanja)',
   jednokratno: 'Premium landing stranica i veliki paketi: branding, web i marketing (jednokratno; veliki paketi mogući na rate)',
   seo: 'SEO optimizacija (mjesečno bez obveze trajanja, promjene se vide nakon otprilike 3 mjeseca)',
   oglasi: 'AI oglašavanje (mjesečno, najmanje 3 mjeseca; budžet za oglase klijent plaća izravno platformama)',
+  kampanje: 'AI kampanje za proizvode (kampanjske fotografije i video; dizajnira čovjek, AI je alat)',
 };
 
 // cijena i bazna su u eurima; "od: true" znači da je to početna cijena (točan iznos u ponudi)
@@ -50,6 +51,10 @@ export const STAVKE = [
   { sifra: 'TMB-OGLASI-START', grupa: 'oglasi', naziv: 'AI oglasi Start', opseg: 'Jedna platforma (Meta ili Google), do 2 kampanje, 6 novih kreativa mjesečno, AI ciljanje i testiranje, mjesečni pisani izvještaj', jedinica: 'mjesečno', cijena: 397, bazna: 397, datum: '2026-12-04' },
   { sifra: 'TMB-OGLASI-RAST', grupa: 'oglasi', naziv: 'AI oglasi Rast', opseg: 'Meta i Google (Advantage+, Performance Max), do 5 kampanja, remarketing, A/B testovi, 12 kreativa mjesečno uključujući kratki video, izvještaj svaka 2 tjedna', jedinica: 'mjesečno', cijena: 697, bazna: 697, datum: '2026-12-04' },
   { sifra: 'TMB-OGLASI-PREMIUM', grupa: 'oglasi', naziv: 'AI oglasi Premium', opseg: 'Meta, Google i TikTok, do 10 kampanja, 20 kreativa mjesečno, testiranje landing stranica, tjedni pisani izvještaj; na dio budžeta za oglase iznad 8.000 € mjesečno dodaje se 10 %', jedinica: 'mjesečno', cijena: 1097, bazna: 1097, datum: '2026-12-04' },
+  { sifra: 'TMB-KAMP-START', grupa: 'kampanje', naziv: 'AI kampanja Start', opseg: 'Jedan proizvod, jedan koncept, 12 gotovih kadrova u tri formata (4:5, 9:16, 16:9), 2 kruga izmjena, rok 10 radnih dana', jedinica: 'jednokratno', cijena: 990, bazna: 990, datum: '2026-12-24' },
+  { sifra: 'TMB-KAMP-SIGNATURE', grupa: 'kampanje', naziv: 'AI kampanja Signature', opseg: 'Do 3 proizvoda, 2 koncepta, 24 kadra s izmišljenim modelima, video od 15 sekundi, 3 kruga izmjena, rok 15 radnih dana', jedinica: 'jednokratno', cijena: 1890, bazna: 1890, datum: '2026-12-24' },
+  { sifra: 'TMB-KAMP-MAISON', grupa: 'kampanje', naziv: 'AI kampanja Maison', opseg: 'Do 6 proizvoda, 3 koncepta, 40 kadrova, 3 videa od 15 do 20 sekundi, kadrovi za web, oglase, katalog i plakat, knjiga kampanje, rok 20 radnih dana', jedinica: 'jednokratno', cijena: 3490, bazna: 3490, datum: '2026-12-24' },
+  { sifra: 'TMB-KAMP-MJESECNO', grupa: 'kampanje', naziv: 'AI kampanja mjesečno', opseg: '15 novih kadrova i jedan video mjesečno u odobrenom stilu kampanje, najmanje 3 mjeseca', jedinica: 'mjesečno', cijena: 690, bazna: 690, datum: '2026-12-24' },
 ];
 
 export const eur = (n) => n.toLocaleString('de-DE') + ' €'; // 1490 → "1.490 €"
