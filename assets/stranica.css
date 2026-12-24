@@ -130,3 +130,14 @@ h1 i, h2 i, h3 i { font-style: italic; color: var(--green); }
   .top nav .cta { position: absolute; top: 18px; right: 0; background: var(--paper); }
   .top { position: relative; }
 }
+
+/* Popis bloga s naslovnim slikama */
+.cards a:has(.th) { grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 8px; align-items: start; }
+.cards a:has(.th) > :not(.th) { grid-column: 2; }
+.cards .th { grid-column: 1; grid-row: 1 / span 3; width: 220px; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity .3s; }
+.cards a:hover .th { opacity: .88; }
+@media (max-width: 800px) {
+  .cards a:has(.th) { grid-template-columns: 1fr; }
+  .cards a:has(.th) > :not(.th) { grid-column: 1; }
+  .cards .th { grid-row: auto; width: 100%; margin-bottom: 8px; }
+}
