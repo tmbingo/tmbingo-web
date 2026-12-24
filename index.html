@@ -513,6 +513,7 @@ body .bc-p.korisnik { background: var(--green); }
 body .bc-unos { border-top-color: var(--line); }
 body .bc-unos textarea { background: #fbf8f2; }
 body .bc-unos button { background: var(--green); }
+body .bc-gumb img { object-fit: contain; }
 
 /* ulazak sekcija */
 .rv { opacity: 0; transform: translateY(26px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
@@ -598,6 +599,8 @@ body .bc-unos button { background: var(--green); }
   footer .g > div:first-child { grid-column: span 2; }
   footer .bt { flex-direction: column; }
 }
+.up-forma input, .up-forma .btn { height: 46px; padding-top: 0; padding-bottom: 0; }
+.bng .upoznaj .btn { margin-top: 0; }
 
 </style>
 </head>
@@ -702,7 +705,7 @@ body .bc-unos button { background: var(--green); }
   </div></section>
 
   <section class="bng" id="bingo" aria-labelledby="bng-n"><div class="wrap"><div class="box rv">
-    <div class="st"><button class="lik" type="button" data-bingo-chat aria-label="Razgovaraj s Bingom"><img src="assets/bingo-ai/bingo-ai-lik.svg" alt="Bingo, AI pomoćnik TMBinga, maše" width="276" height="330" loading="lazy"></button></div>
+    <div class="st"><button class="lik" type="button" data-bingo-chat aria-label="Razgovaraj s Bingom"><img src="assets/bingo-ai/bingo-ai-stoji.webp" alt="Bingo, AI pomoćnik TMBinga" width="640" height="840" loading="lazy"></button></div>
     <div class="t">
       <p class="lab b">Bingo · AI pomoćnik</p><div class="rule"></div>
       <h2 id="bng-n">Pitanje u ponoć?<br><i>Bingo</i> odgovara.</h2>
@@ -780,7 +783,7 @@ body .bc-unos button { background: var(--green); }
 
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/bingo-osoba.js?v=2" defer></script>
-<script src="assets/js/bingo-chat.js?v=4" defer></script>
+<script src="assets/js/bingo-chat.js?v=5" defer></script>
 <script>
 /* BLAGDANSKE LAMPICE: Bingo Djed Mraz se pojavljuje od 15. 12. do 6. 1. (zagrebačko vrijeme).
    Pregled bilo kad: tmbingo.com/?bozic=1 (vrijedi do zatvaranja kartice), na Netlify pregledima uvijek, isključivanje pregleda: ?bozic=0 */
