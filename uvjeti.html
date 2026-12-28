@@ -11,24 +11,25 @@
 <style>
 html, body { margin: 0; }
 :root {
-  --ink: #0b0b0b; --white: #ffffff; --mid: #8a8a8a; --line: rgba(0,0,0,.14); --green: #3faf7f;
+  --paper: #efe9df; --paper2: #e6dfd2; --ink: #1b1a17; --white: #f4efe6; --mid: #6b655b; --line: rgba(27,26,23,.16); --green: #0d3f38; --bronze: #6f5430;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --tech: "Chakra Petch", "Eurostile", ui-monospace, monospace;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body { background: var(--white); color: var(--ink); font: 400 17px/1.6 var(--body); }
+body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; font: 400 17px/1.6 var(--body); }
 a { color: inherit; }
 a:hover { color: var(--green); }
-.lbl { font: 400 14px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; }
+.lbl { font: 500 12px/1.6 var(--tech); text-transform: uppercase; letter-spacing: .2em; }
 .dim { color: var(--mid); }
 .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
 header { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding-bottom: 120px; }
 header a { text-decoration: none; }
-h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 500 clamp(40px, 5vw, 72px)/1 var(--body); letter-spacing: -.01em; }
-.side { grid-column: 1 / span 4; }
+h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 400 clamp(42px, 5.4vw, 80px)/1.04 var(--serif); letter-spacing: -.015em; }
+.side { grid-column: 1 / span 4; color: var(--bronze); }
 .doc { grid-column: 7 / -1; max-width: 68ch; }
-.doc h2 { font: 400 14px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.doc h2 { font: 400 clamp(26px, 2.4vw, 34px)/1.2 var(--serif); letter-spacing: -.01em; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .doc h2:first-child { margin-top: 0; }
 .doc p, .doc ul { margin: 0 0 12px; }
 .doc ul { padding-left: 20px; }
@@ -38,15 +39,19 @@ h1 { grid-column: 1 / -1; margin: 0 0 80px; font: 500 clamp(40px, 5vw, 72px)/1 v
 @media (max-width: 800px) { .side, .doc { grid-column: 1 / -1; } .side { margin-bottom: 40px; } header { padding-bottom: 64px; } .doc dl { grid-template-columns: 1fr; } .doc dd { margin-bottom: 8px; } }
 .doc table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 0 0 12px; }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
-.doc th { font: 400 12px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .09em; color: var(--mid); }
+.doc th { font: 500 11px/1.4 var(--tech); text-transform: uppercase; letter-spacing: .18em; color: var(--bronze); }
 .doc .form { border: 1px solid var(--line); padding: 16px; margin: 12px 0; }
 .doc .form p { margin: 0 0 8px; }
 @media (max-width: 800px) { .doc table, .doc tbody, .doc tr, .doc td { display: block; } .doc thead { display: none; } .doc td { border: 0; padding: 2px 0; } .doc tr { border-bottom: 1px solid var(--line); padding: 8px 0; } }
+header { align-items: center; height: 92px; padding-bottom: 0 !important; margin-bottom: 88px; border-bottom: 1px solid var(--line); }
+header img { height: 30px; width: auto; display: block; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-left: max(56px, env(safe-area-inset-left, 0px)) !important; padding-right: max(56px, env(safe-area-inset-right, 0px)) !important; }
+@media (max-width: 800px) { .wrap { padding-left: 22px !important; padding-right: 22px !important; } header { margin-bottom: 52px; height: 76px; } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="lbl"><a href="index.html">TMBingo</a><a href="index.html">← Natrag na stranicu</a></header>
+  <header class="lbl"><a href="/"><img src="/assets/logo-dark.png" alt="TMBingo" width="303" height="96"></a><a href="index.html">← Natrag na stranicu</a></header>
   <h1>Uvjeti poslovanja</h1>
   <p class="side lbl dim">Vrijedi od 29. 10. 2026.</p>
   <div class="doc">
